@@ -1,0 +1,27 @@
+<div class="container-fluid p-2">
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link {#if page == 'tenants'}active{/if}" href="/console/tenants">Tenants</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {#if page == 'projects'}active{/if}" href="/console/projects">Projects</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {#if page == 'registries'}active{/if}" href="/console/registries">Registries</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {#if page == 'versions'}active{/if}" href="/console/versions">Versions</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {#if page == 'stages'}active{/if}" href="/console/stages">Stages</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {#if page == 'deployments'}active{/if}" href="/console/deployments">Deployments</a>
+        </li>
+        {#if page == 'deploymentServers'}
+        <li class="nav-item">
+            <a class="nav-link active bg-primary text-white" href="#">Deployment Servers</a>
+        </li>
+        {/if}
+    </ul>
+</div>

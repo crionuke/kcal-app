@@ -1,0 +1,15 @@
+
+quarkus:
+  http:
+    port: 8003
+  oidc:
+    auth-server-url: http://localhost:8001/realms/omgservers
+    client-id: omgconsole
+    credentials:
+      secret: omgconsole
+  rest-client:
+    omgservice:
+      url: http://localhost:8002
+    logging:
+      scope: request-response
+      body-limit: 1024

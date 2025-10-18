@@ -1,0 +1,6 @@
+quarkus:
+  oidc:
+    auth-server-url: http://localhost:8001/realms/omgservers
+    client-id: omgconsole
+    credentials:
+      secret: omgconsole

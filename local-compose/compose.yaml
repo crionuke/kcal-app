@@ -1,0 +1,60 @@
+name: starters
+
+services:
+  postgres:
+    image: "postgres:17.6"
+    container_name: "postgres"
+    restart: unless-stopped
+    profiles:
+      - localtesting
+      - standalone
+    environment:
+      POSTGRES_USER: "starters"
+      POSTGRES_PASSWORD: "starters"
+      POSTGRES_DB: "starters"
+      PAGER: "cat"
+    ports:
+      - "5432:5432"
+    networks:
+      - starters
+    volumes:
+      - ./01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:r
+  redis:
+    image: redis:8.2
+    container_name: "redis"
+    restart: unless-stopped
+    profiles:
+      - localtesting
+      - standalone
+    ports:
+      - "6379:6379"
+    networks:
+      - starters
+  keycloak:
+    image: "keycloak/keycloak:26.2"
+    container_name: "keycloak"
+    restart: unless-stopped
+    entrypoint: /opt/keycloak/bin/kc.sh start-dev --import-realm --features="docker,recovery-codes"
+    profiles:
+      - localtesting
+      - standalone
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/starters
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+      KC_DB_SCHEMA: keycloak
+      KC_LOG_LEVEL: INFO
+      KC_HEALTH_ENABLED: true
+      KC_METRICS_ENABLED: true
+      KC_BOOTSTRAP_ADMIN_USERNAME: "admin"
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "admin"
+    ports:
+      - "8001:8080"
+    networks:
+      - starters
+    volumes:
+#      - ./starters-realm.json:/opt/keycloak/data/import/starters-realm.json:r
+networks:
+  omgservers:
+    name: starters

@@ -1,0 +1,31 @@
+quarkus:
+  application:
+    name: kcal-tracker
+  log:
+    level: ${LOG_LEVEL:INFO}
+  container-image:
+    group: starters.app
+    name: kcal-tracker
+    build: true
+  oidc:
+    roles:
+      role-claim-path: realm_access/roles
+    auth-server-url: ${AUTH_SERVER_URL}/realms/${AUTH_REALM}
+    client-id: ${AUTH_CLIENT_ID}
+    credentials:
+      secret: ${AUTH_CLIENT_SECRET}
+    application-type: web-app
+    logout:
+      path: /kcal/logout
+      post-logout-path: /kcal
+  http:
+    auth:
+      permission:
+        management:
+          paths: /q/*
+          policy: permit
+        console:
+          paths: /kcal/*
+          policy: authenticated
+omgconsole:
+  service-url: ${OMG_SERVICE_URL}
