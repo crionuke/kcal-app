@@ -1,11 +1,11 @@
 quarkus:
   application:
-    name: kcal-tracker
+    name: kcal-app
   log:
     level: ${LOG_LEVEL:INFO}
   container-image:
-    group: starters.app
-    name: kcal-tracker
+    group: starters
+    name: kcal-app
     build: true
   oidc:
     roles:

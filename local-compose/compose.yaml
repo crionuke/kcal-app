@@ -54,7 +54,7 @@ services:
     networks:
       - starters
     volumes:
-#      - ./starters-realm.json:/opt/keycloak/data/import/starters-realm.json:r
+      - ./starters-realm.json:/opt/keycloak/data/import/starters-realm.json:r
 networks:
-  omgservers:
+  starters:
     name: starters

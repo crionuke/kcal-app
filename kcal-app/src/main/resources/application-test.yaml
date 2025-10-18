@@ -1,6 +1,6 @@
 quarkus:
   oidc:
-    auth-server-url: http://localhost:8001/realms/omgservers
-    client-id: omgconsole
+    auth-server-url: http://localhost:8001/realms/starters
+    client-id: kcal-app
     credentials:
-      secret: omgconsole
+      secret: kcal-app

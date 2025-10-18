@@ -1,4 +1,4 @@
 package app.starters.kcal.page;
 
-public class MainPageData {
+public class MainPageData extends PageData {
 }

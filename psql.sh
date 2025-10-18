@@ -1,2 +1,2 @@
 #!/bin/bash
-docker exec -it postgres psql -d omgservers -U omgservice
+docker exec -it postgres psql -d starters -U starters
