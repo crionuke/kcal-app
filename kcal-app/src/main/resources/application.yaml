@@ -27,14 +27,13 @@ quarkus:
         console:
           paths: /kcal/*
           policy: authenticated
-# Anonymous authentication configuration
 kcal:
   auth:
     anonymous:
-      enabled: ${ANONYMOUS_AUTH_ENABLED:false}
+      enabled: ${ANONYMOUS_AUTH_ENABLED:true}
       cookie:
         name: ${ANONYMOUS_COOKIE_NAME:anon-session}
         max-age: ${ANONYMOUS_COOKIE_MAX_AGE:2592000}
-        secret: ${ANONYMOUS_COOKIE_SECRET:}
+        secret: ${ANONYMOUS_COOKIE_SECRET}
 omgconsole:
   service-url: ${OMG_SERVICE_URL}
