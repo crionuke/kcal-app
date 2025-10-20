@@ -1,7 +1,8 @@
 package app.starters.kcal.security;
 
-import app.starters.kcal.guest.Guest;
-import app.starters.kcal.guest.GuestService;
+import app.starters.kcal.client.GuestApiClient;
+import app.starters.schema.core.guest.GuestDto;
+import app.starters.schema.core.guest.NewGuest;
 import io.quarkus.security.identity.IdentityProviderManager;
 import io.quarkus.security.identity.SecurityIdentity;
 import io.quarkus.security.identity.request.AuthenticationRequest;
@@ -18,9 +19,10 @@ import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Alternative;
 import jakarta.ws.rs.core.HttpHeaders;
-import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
 
+import java.time.ZoneId;
 import java.util.Collections;
 import java.util.Optional;
 import java.util.Set;
@@ -30,14 +32,21 @@ import java.util.UUID;
 @Alternative
 @Priority(1)
 @ApplicationScoped
-@AllArgsConstructor
 public class AnonymousAuthenticationMechanism implements HttpAuthenticationMechanism {
 
     private static final String PRINCIPAL = "Guest";
 
     final CookieSignatureService signatureService;
+    final GuestApiClient guestApiClient;
     final AnonymousAuthConfig config;
-    final GuestService guestService;
+
+    public AnonymousAuthenticationMechanism(final CookieSignatureService signatureService,
+                                            @RestClient final GuestApiClient guestApiClient,
+                                            final AnonymousAuthConfig config) {
+        this.signatureService = signatureService;
+        this.guestApiClient = guestApiClient;
+        this.config = config;
+    }
 
     @Override
     public Uni<SecurityIdentity> authenticate(final RoutingContext context,
@@ -74,9 +83,12 @@ public class AnonymousAuthenticationMechanism implements HttpAuthenticationMecha
 
         return Uni.createFrom().item(() -> {
                     try {
-                        return guestService.getOrCreateGuest(uid);
+                        final var request = new NewGuest();
+                        request.uid = uid;
+                        request.timezone = ZoneId.systemDefault();
+                        return guestApiClient.create(request);
                     } catch (Exception e) {
-                        return guestService.getByUid(uid);
+                        return guestApiClient.get(uid);
                     }
                 })
                 .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
@@ -123,11 +135,11 @@ public class AnonymousAuthenticationMechanism implements HttpAuthenticationMecha
         }
     }
 
-    SecurityIdentity createGuestIdentity(final Guest guest) {
+    SecurityIdentity createGuestIdentity(final GuestDto guest) {
         return QuarkusSecurityIdentity.builder()
-                .setPrincipal(() -> PRINCIPAL + guest.getId())
+                .setPrincipal(() -> PRINCIPAL + guest.id)
                 .addRole(RoleConstants.GUEST)
-                .addAttribute(AttributeConstants.TIMEZONE, guest.getTimezone())
+                .addAttribute(AttributeConstants.TIMEZONE, guest.timezone)
                 .build();
     }
 }

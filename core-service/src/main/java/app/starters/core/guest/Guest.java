@@ -1,7 +1,7 @@
-package app.starters.kcal.guest;
+package app.starters.core.guest;
 
-import app.starters.kcal.entity.BaseEntity;
-import app.starters.schema.kcal.guest.GuestDto;
+import app.starters.core.entity.BaseEntity;
+import app.starters.schema.core.guest.GuestDto;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -14,9 +14,12 @@ import java.time.ZoneId;
 @Entity
 @Getter
 @Setter
-@Table(name = "kcal_guest")
+@Table(name = "core_guest")
 @ToString(callSuper = true)
 public class Guest extends BaseEntity {
+
+    @Column(name = "created_by", nullable = false)
+    private String createdBy;
 
     @Column(nullable = false, unique = true)
     private String uid;
@@ -27,8 +30,8 @@ public class Guest extends BaseEntity {
     public GuestDto toDto() {
         final var dto = new GuestDto();
         dto.id = getId();
-        dto.revision = getRevision();
         dto.createdAt = getCreatedAt();
+        dto.createdBy = getCreatedBy();
         dto.updatedAt = getUpdatedAt();
         dto.deleted = getDeleted();
         dto.uid = uid;

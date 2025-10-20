@@ -9,6 +9,17 @@ quarkus:
     client-id: kcal-app
     credentials:
       secret: kcal-app
+  oidc-client:
+    core-service:
+      auth-server-url: http://localhost:8001/realms/starters
+      client-id: core-service
+      credentials:
+        secret: core-service
+      grant:
+        type: client
+  rest-client:
+    core-service:
+      url: http://localhost:8003
 kcal:
   auth:
     anonymous:

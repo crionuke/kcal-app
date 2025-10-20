@@ -1,4 +1,4 @@
-package app.starters.kcal.guest;
+package app.starters.core.guest;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;

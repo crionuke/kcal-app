@@ -1,4 +1,4 @@
-package app.starters.kcal.guest;
+package app.starters.core.guest;
 
 public class GuestNotFound extends RuntimeException {
 

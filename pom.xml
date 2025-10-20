@@ -9,6 +9,7 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>core-service</module>
         <module>kcal-app</module>
         <module>starters-schema</module>
     </modules>

@@ -1,0 +1,11 @@
+quarkus:
+  datasource:
+    username: core
+    password: core
+    jdbc:
+      url: jdbc:postgresql://localhost:5432/starters?currentSchema=core
+  oidc:
+    auth-server-url: http://localhost:8001/realms/starters
+    client-id: core-service
+    credentials:
+      secret: core-service

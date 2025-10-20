@@ -1,7 +1,11 @@
-CREATE USER keycloak WITH PASSWORD 'keycloak';
-CREATE SCHEMA IF NOT EXISTS keycloak AUTHORIZATION keycloak;
-ALTER USER keycloak SET search_path TO keycloak;
+create user keycloak with password 'keycloak';
+create schema if not exists keycloak authorization keycloak;
+alter user keycloak set search_path to keycloak;
 
-CREATE USER kcal WITH PASSWORD 'kcal';
-CREATE SCHEMA IF NOT EXISTS kcal AUTHORIZATION kcal;
-ALTER USER kcal SET search_path TO kcal;
+create user kcal with password 'kcal';
+create schema if not exists kcal authorization kcal;
+alter user kcal set search_path to kcal;
+
+create user core with password 'core';
+create schema if not exists core authorization core;
+alter user core set search_path to core;
