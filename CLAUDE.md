@@ -94,11 +94,29 @@ docker compose -f local-compose/compose.yaml --profile localtesting down -v
 
 ### Authentication & Authorization
 
+The application supports two authentication modes:
+
+#### OIDC Authentication (Default)
 - OIDC authentication via Keycloak
 - Keycloak realm configuration in `local-compose/starters-realm.json`
 - Role-based access using `realm_access/roles` claim path
 - Protected paths require authentication (e.g., `/kcal/*`)
 - Management endpoints (`/q/*`) are publicly accessible
+
+#### Anonymous Authentication (Optional)
+- Cookie-based anonymous sessions for unauthenticated users
+- HMAC-SHA256 signed cookies to prevent tampering
+- Anonymous users get unique UUID-based identifiers
+- When enabled, OIDC authentication takes precedence if present
+- Configuration via environment variables:
+  - `ANONYMOUS_AUTH_ENABLED` - enable/disable anonymous auth (default: false)
+  - `ANONYMOUS_COOKIE_NAME` - cookie name (default: anon-session)
+  - `ANONYMOUS_COOKIE_MAX_AGE` - cookie lifetime in seconds (default: 2592000 = 30 days)
+  - `ANONYMOUS_COOKIE_SECRET` - secret for HMAC signing (required when enabled)
+- Implementation in `app.starters.kcal.security` package:
+  - `AnonymousAuthenticationMechanism` - custom HTTP authentication mechanism
+  - `CookieSignatureService` - HMAC-SHA256 cookie signing/verification
+  - `AnonymousAuthConfig` - configuration properties
 
 ### Database Setup
 
@@ -148,3 +166,41 @@ The project uses:
 - PostgreSQL 17.6
 - Redis 8.2
 - Keycloak 26.2
+
+## Java Coding Best Practices
+
+### Code Style
+
+1. **No Comments in Code**
+   - Remove all code comments
+   - Code should be self-explanatory through clear naming and structure
+   - Documentation should be external (in this CLAUDE.md file)
+
+2. **Configuration Values**
+   - Never set default values using `@WithDefault` in configuration interfaces
+   - All configuration values must be explicitly set in YAML files (application.yaml, application-dev.yaml, application-test.yaml)
+   - Use environment variable placeholders in application.yaml with defaults if needed
+   - Dev and test profiles should have concrete values, not rely on annotations
+
+3. **Logging**
+   - Use Lombok's `@Slf4j` annotation for logger injection (not manual Logger.getLogger())
+   - Use `log.info()` for important events (user authentication, system state changes)
+   - Use `log.warn()` for warnings (invalid signatures, failed operations)
+   - Use `log.debug()` for detailed debugging information
+   - Use SLF4J parameterized logging: `log.info("Message: {}", value)` instead of string concatenation
+
+4. **Variable Declaration**
+   - Use `final var` pattern for all local variables
+   - Example: `final var userId = getUserId();`
+   - This makes code more concise while maintaining immutability
+
+5. **Framework APIs**
+   - Always prefer framework-provided APIs over manual implementation
+   - Use Vert.x `context.request().getCookie(name)` instead of manual cookie header parsing
+   - Leverage built-in utilities for common operations
+
+6. **YAML Configuration**
+   - Proper indentation (2 spaces per level)
+   - No trailing colons in environment variable placeholders
+   - Correct: `secret: ${ANONYMOUS_COOKIE_SECRET}`
+   - Incorrect: `secret: ${ANONYMOUS_COOKIE_SECRET:}`

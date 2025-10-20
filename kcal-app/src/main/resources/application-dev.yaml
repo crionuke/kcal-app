@@ -6,3 +6,11 @@ quarkus:
     client-id: kcal-app
     credentials:
       secret: kcal-app
+kcal:
+  auth:
+    anonymous:
+      enabled: true
+      cookie:
+        name: anon-session
+        max-age: 2592000
+        secret: dev-secret-change-in-production
