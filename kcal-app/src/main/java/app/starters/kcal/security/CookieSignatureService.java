@@ -1,7 +1,7 @@
 package app.starters.kcal.security;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
+import lombok.AllArgsConstructor;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -10,35 +10,24 @@ import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 
-/**
- * Service for signing and verifying cookie values using HMAC-SHA256.
- */
 @ApplicationScoped
+@AllArgsConstructor
 public class CookieSignatureService {
-
     private static final String HMAC_ALGORITHM = "HmacSHA256";
     private static final String DELIMITER = ".";
 
-    @Inject
-    AnonymousAuthConfig config;
+    final AnonymousAuthConfig config;
 
-    /**
-     * Signs a cookie value with HMAC-SHA256.
-     *
-     * @param value the value to sign
-     * @return signed value in format: {value}.{signature}
-     */
-    public String sign(String value) {
-        String secret = config.cookie().secret()
-                .orElseThrow(() -> new IllegalStateException("Anonymous auth cookie secret not configured"));
+    public String sign(final String value) {
+        final var secret = config.cookie().secret();
 
         try {
-            Mac mac = Mac.getInstance(HMAC_ALGORITHM);
-            SecretKeySpec secretKey = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), HMAC_ALGORITHM);
+            final var mac = Mac.getInstance(HMAC_ALGORITHM);
+            final var secretKey = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), HMAC_ALGORITHM);
             mac.init(secretKey);
 
-            byte[] signatureBytes = mac.doFinal(value.getBytes(StandardCharsets.UTF_8));
-            String signature = Base64.getUrlEncoder().withoutPadding().encodeToString(signatureBytes);
+            final var signedBytes = mac.doFinal(value.getBytes(StandardCharsets.UTF_8));
+            final var signature = Base64.getUrlEncoder().withoutPadding().encodeToString(signedBytes);
 
             return value + DELIMITER + signature;
         } catch (NoSuchAlgorithmException | InvalidKeyException e) {
@@ -46,27 +35,20 @@ public class CookieSignatureService {
         }
     }
 
-    /**
-     * Verifies a signed cookie value and extracts the original value.
-     *
-     * @param signedValue the signed value in format: {value}.{signature}
-     * @return the original value if signature is valid
-     * @throws IllegalArgumentException if signature is invalid or format is incorrect
-     */
-    public String verify(String signedValue) {
+    public String verify(final String signedValue) {
         if (signedValue == null || !signedValue.contains(DELIMITER)) {
-            throw new IllegalArgumentException("Invalid signed value format");
+            throw new IllegalArgumentException("Invalid value format");
         }
 
-        int lastDelimiterIndex = signedValue.lastIndexOf(DELIMITER);
-        String value = signedValue.substring(0, lastDelimiterIndex);
-        String providedSignature = signedValue.substring(lastDelimiterIndex + 1);
+        final var lastDelimiterIndex = signedValue.lastIndexOf(DELIMITER);
+        final var value = signedValue.substring(0, lastDelimiterIndex);
+        final var signature = signedValue.substring(lastDelimiterIndex + 1);
 
-        String expectedSignedValue = sign(value);
-        int expectedDelimiterIndex = expectedSignedValue.lastIndexOf(DELIMITER);
-        String expectedSignature = expectedSignedValue.substring(expectedDelimiterIndex + 1);
+        final var expectedSignedValue = sign(value);
+        final var expectedDelimiterIndex = expectedSignedValue.lastIndexOf(DELIMITER);
+        final var expectedSignature = expectedSignedValue.substring(expectedDelimiterIndex + 1);
 
-        if (!expectedSignature.equals(providedSignature)) {
+        if (!expectedSignature.equals(signature)) {
             throw new IllegalArgumentException("Invalid cookie signature");
         }
 

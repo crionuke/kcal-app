@@ -1,8 +1,7 @@
 package app.starters.kcal.security;
 
 import io.smallrye.config.ConfigMapping;
-
-import java.util.Optional;
+import jakarta.validation.constraints.NotBlank;
 
 @ConfigMapping(prefix = "kcal.auth.anonymous")
 public interface AnonymousAuthConfig {
@@ -12,10 +11,13 @@ public interface AnonymousAuthConfig {
     CookieConfig cookie();
 
     interface CookieConfig {
+
+        @NotBlank
         String name();
 
         int maxAge();
 
-        Optional<String> secret();
+        @NotBlank
+        String secret();
     }
 }
