@@ -1,0 +1,150 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+This is a multi-module Maven project for starters.app, containing multiple applications built with Quarkus 3.28.4 and
+Java 21. The project uses Lombok for reducing boilerplate code.
+
+### Modules
+
+- **kcal-app**: A calorie tracking application with web UI (Qute templates), OIDC authentication via Keycloak
+- **starters-schema**: Shared schema/models module used by applications
+
+## Development Commands
+
+### Building the Project
+
+```bash
+# Build all modules
+./mvnw clean install
+
+# Build specific module
+./mvnw clean install -pl kcal-app
+
+# Build in native mode (GraalVM required)
+./mvnw clean install -Pnative
+```
+
+### Running Applications
+
+```bash
+# Run kcal-app in dev mode
+./mvnw quarkus:dev -pl kcal-app
+
+# Run with specific profile
+./mvnw quarkus:dev -pl kcal-app -Dquarkus.profile=dev
+```
+
+### Testing
+
+```bash
+# Run all tests
+./mvnw test
+
+# Run tests for specific module
+./mvnw test -pl kcal-app
+
+# Run integration tests
+./mvnw verify
+```
+
+## Local Development Environment
+
+The project uses Docker Compose for local infrastructure. Two profiles are available:
+
+### Localtesting Profile
+
+Starts all infrastructure services (PostgreSQL, Redis, Keycloak) for running applications locally:
+
+```bash
+./localtesting.sh
+```
+
+This runs:
+
+- PostgreSQL on port 5432 (user: starters, db: starters)
+- Redis on port 6379
+- Keycloak on port 8001 (admin/admin)
+
+### Standalone Profile
+
+Similar to localtesting but for standalone deployments:
+
+```bash
+./standalone.sh
+```
+
+### Database Access
+
+Connect to PostgreSQL:
+
+```bash
+./psql.sh
+```
+
+### Stopping Services
+
+```bash
+docker compose -f local-compose/compose.yaml --profile localtesting down -v
+```
+
+## Architecture Notes
+
+### Authentication & Authorization
+
+- OIDC authentication via Keycloak
+- Keycloak realm configuration in `local-compose/starters-realm.json`
+- Role-based access using `realm_access/roles` claim path
+- Protected paths require authentication (e.g., `/kcal/*`)
+- Management endpoints (`/q/*`) are publicly accessible
+
+### Database Setup
+
+PostgreSQL initialization creates separate schemas and users per application:
+
+- Keycloak: schema `keycloak`, user `keycloak`
+- kcal-app: schema `kcal`, user `kcal`
+
+Each user's `search_path` is set to their respective schema.
+
+### Configuration Management
+
+Quarkus applications use profile-based configuration:
+
+- `application.yaml` - base configuration with environment variable placeholders
+- `application-dev.yaml` - local development overrides
+- `application-test.yaml` - test configuration
+
+Key environment variables for kcal-app:
+
+- `AUTH_SERVER_URL`, `AUTH_REALM`, `AUTH_CLIENT_ID`, `AUTH_CLIENT_SECRET` - OIDC configuration
+- `OMG_SERVICE_URL` - external service URL
+- `LOG_LEVEL` - logging level (default: INFO)
+
+### Module Dependencies
+
+- kcal-app depends on starters-schema
+- All modules inherit from apps-parent POM
+- Shared dependencies (Lombok, Quarkus core) are managed in parent POM
+
+### Build Artifacts
+
+The project uses:
+
+- Jandex Maven plugin for CDI bean indexing
+- Quarkus Maven plugin for code generation and builds
+- Docker image building via `quarkus-container-image-docker`
+- Container images are tagged as `starters/kcal-app`
+
+## Technology Stack
+
+- Java 21
+- Quarkus 3.28.4
+- Lombok 1.18.38
+- REST with Jackson
+- Qute templating engine
+- PostgreSQL 17.6
+- Redis 8.2
+- Keycloak 26.2
