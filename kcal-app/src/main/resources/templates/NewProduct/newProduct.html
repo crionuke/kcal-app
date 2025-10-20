@@ -44,11 +44,12 @@
 
                         <div class="col-6 col-md-3">
                             <label class="form-label" for="base">Base</label>
+
                             <select id="base" name="base" class="form-select" required>
                                 <option value="" selected disabled>Select base</option>
-                                <option value="PER_100">per 100 (g/ml)</option>
-                                <option value="PER_TOTAL">per total amount</option>
-                                <option value="PER_SERVING">per serving</option>
+                                {#for baseType in data.baseTypes}
+                                    <option value="{baseType.name()}">{baseType.name()}</option>
+                                {/for}
                             </select>
                             <div class="invalid-feedback">Please choose a base.</div>
                         </div>
@@ -76,8 +77,9 @@
                             <label class="form-label" for="unit">Unit</label>
                             <select id="unit" name="unit" class="form-select" required>
                                 <option value="" selected disabled>Select unit</option>
-                                <option value="GRAMS">grams (g)</option>
-                                <option value="MILLILITRES">milliliters (ml)</option>
+                                {#for unit in data.units}
+                                <option value="{unit.name()}">{unit.name()}</option>
+                                {/for}
                             </select>
                             <div class="invalid-feedback">Please choose a unit.</div>
                         </div>

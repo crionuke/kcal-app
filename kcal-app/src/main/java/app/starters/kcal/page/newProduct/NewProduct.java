@@ -1,6 +1,8 @@
 package app.starters.kcal.page.newProduct;
 
 import app.starters.kcal.security.UserIdentity;
+import app.starters.schema.kcal.product.BaseType;
+import app.starters.schema.kcal.product.Unit;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
 import jakarta.enterprise.context.RequestScoped;
@@ -17,6 +19,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
+import java.util.Arrays;
 
 @Slf4j
 @Path("/kcal/new-product")
@@ -38,6 +41,8 @@ public class NewProduct {
 
         final var data = new NewProductData();
         data.date = thisDay.toLocalDate();
+        data.baseTypes = Arrays.stream(BaseType.values()).toList();
+        data.units = Arrays.stream(Unit.values()).toList();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getName();
         return Templates.newProduct(data);

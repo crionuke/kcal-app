@@ -1,5 +1,7 @@
 package app.starters.kcal.page.newProduct;
 
+import app.starters.schema.kcal.product.BaseType;
+import app.starters.schema.kcal.product.Unit;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
