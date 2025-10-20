@@ -6,3 +6,11 @@ quarkus:
     client-id: kcal-app
     credentials:
       secret: kcal-app
+# Anonymous auth example configuration for local development
+# Uncomment to enable anonymous authentication instead of OIDC
+#kcal:
+#  auth:
+#    anonymous:
+#      enabled: true
+#      cookie:
+#        secret: dev-secret-change-in-production

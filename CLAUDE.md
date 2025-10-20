@@ -94,11 +94,29 @@ docker compose -f local-compose/compose.yaml --profile localtesting down -v
 
 ### Authentication & Authorization
 
+The application supports two authentication modes:
+
+#### OIDC Authentication (Default)
 - OIDC authentication via Keycloak
 - Keycloak realm configuration in `local-compose/starters-realm.json`
 - Role-based access using `realm_access/roles` claim path
 - Protected paths require authentication (e.g., `/kcal/*`)
 - Management endpoints (`/q/*`) are publicly accessible
+
+#### Anonymous Authentication (Optional)
+- Cookie-based anonymous sessions for unauthenticated users
+- HMAC-SHA256 signed cookies to prevent tampering
+- Anonymous users get unique UUID-based identifiers
+- When enabled, OIDC authentication takes precedence if present
+- Configuration via environment variables:
+  - `ANONYMOUS_AUTH_ENABLED` - enable/disable anonymous auth (default: false)
+  - `ANONYMOUS_COOKIE_NAME` - cookie name (default: anon-session)
+  - `ANONYMOUS_COOKIE_MAX_AGE` - cookie lifetime in seconds (default: 2592000 = 30 days)
+  - `ANONYMOUS_COOKIE_SECRET` - secret for HMAC signing (required when enabled)
+- Implementation in `app.starters.kcal.security` package:
+  - `AnonymousAuthenticationMechanism` - custom HTTP authentication mechanism
+  - `CookieSignatureService` - HMAC-SHA256 cookie signing/verification
+  - `AnonymousAuthConfig` - configuration properties
 
 ### Database Setup
 
