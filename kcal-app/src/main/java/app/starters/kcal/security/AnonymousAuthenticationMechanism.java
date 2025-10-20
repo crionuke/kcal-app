@@ -1,5 +1,7 @@
 package app.starters.kcal.security;
 
+import app.starters.kcal.guest.Guest;
+import app.starters.kcal.guest.GuestService;
 import io.quarkus.security.identity.IdentityProviderManager;
 import io.quarkus.security.identity.SecurityIdentity;
 import io.quarkus.security.identity.request.AuthenticationRequest;
@@ -8,6 +10,7 @@ import io.quarkus.vertx.http.runtime.security.ChallengeData;
 import io.quarkus.vertx.http.runtime.security.HttpAuthenticationMechanism;
 import io.quarkus.vertx.http.runtime.security.HttpCredentialTransport;
 import io.smallrye.mutiny.Uni;
+import io.smallrye.mutiny.infrastructure.Infrastructure;
 import io.vertx.core.http.Cookie;
 import io.vertx.core.http.CookieSameSite;
 import io.vertx.ext.web.RoutingContext;
@@ -30,10 +33,11 @@ import java.util.UUID;
 @AllArgsConstructor
 public class AnonymousAuthenticationMechanism implements HttpAuthenticationMechanism {
 
-    private static final String ANONYMOUS_PREFIX = "anonymous-";
+    private static final String PRINCIPAL = "Guest";
 
     final CookieSignatureService signatureService;
     final AnonymousAuthConfig config;
+    final GuestService guestService;
 
     @Override
     public Uni<SecurityIdentity> authenticate(final RoutingContext context,
@@ -47,31 +51,36 @@ public class AnonymousAuthenticationMechanism implements HttpAuthenticationMecha
             return Uni.createFrom().nullItem();
         }
 
-        final var userId = Optional.ofNullable(getUserIdFromCookie(context))
+        final var uid = Optional.ofNullable(getUidFromCookie(context))
                 .orElseGet(() -> {
-                    final var newUserId = UUID.randomUUID().toString();
-                    log.info("Generated new anonymous userId: {}", newUserId);
+                    final var newUid = UUID.randomUUID().toString();
+                    log.info("Generated new anonymous uid: {}", newUid);
 
                     final var cookieName = config.cookie().name();
                     final var maxAge = config.cookie().maxAge();
-                    final var signedCookie = signatureService.sign(newUserId);
+                    final var secure = config.cookie().secure();
+                    final var signedCookie = signatureService.sign(newUid);
                     final var cookie = Cookie.cookie(cookieName, signedCookie)
                             .setMaxAge(maxAge)
                             .setPath("/")
                             .setHttpOnly(true)
+                            .setSecure(secure)
                             .setSameSite(CookieSameSite.LAX);
 
                     context.response().addCookie(cookie);
 
-                    return newUserId;
+                    return newUid;
                 });
 
-        final var identity = QuarkusSecurityIdentity.builder()
-                .setPrincipal(() -> ANONYMOUS_PREFIX + userId)
-                .addRole(RoleConstants.ANONYMOUS)
-                .build();
-
-        return Uni.createFrom().item(identity);
+        return Uni.createFrom().item(() -> {
+                    try {
+                        return guestService.getOrCreateGuest(uid);
+                    } catch (Exception e) {
+                        return guestService.getByUid(uid);
+                    }
+                })
+                .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
+                .map(this::createGuestIdentity);
     }
 
     @Override
@@ -99,7 +108,7 @@ public class AnonymousAuthenticationMechanism implements HttpAuthenticationMecha
         return qSession != null;
     }
 
-    String getUserIdFromCookie(final RoutingContext context) {
+    String getUidFromCookie(final RoutingContext context) {
         final var cookie = context.request().getCookie(config.cookie().name());
         if (cookie == null) {
             return null;
@@ -112,5 +121,13 @@ public class AnonymousAuthenticationMechanism implements HttpAuthenticationMecha
             log.warn("Failed to verify cookie. {}", e.getMessage());
             return null;
         }
+    }
+
+    SecurityIdentity createGuestIdentity(final Guest guest) {
+        return QuarkusSecurityIdentity.builder()
+                .setPrincipal(() -> PRINCIPAL + guest.getId())
+                .addRole(RoleConstants.GUEST)
+                .addAttribute(AttributeConstants.TIMEZONE, guest.getTimezone())
+                .build();
     }
 }

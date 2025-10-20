@@ -19,5 +19,7 @@ public interface AnonymousAuthConfig {
 
         @NotBlank
         String secret();
+
+        boolean secure();
     }
 }

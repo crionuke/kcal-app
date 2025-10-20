@@ -18,4 +18,5 @@ kcal:
       cookie:
         name: anon-session
         max-age: 2592000
+        secure: false
         secret: dev-secret-change-in-production

@@ -1,9 +1,10 @@
 package app.starters.kcal.page;
 
+import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.TimeZoneService;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
-import io.quarkus.security.identity.SecurityIdentity;
+import jakarta.enterprise.context.RequestScoped;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -18,11 +19,12 @@ import java.time.LocalDate;
 
 @Slf4j
 @Path("/kcal")
+@RequestScoped
 @AllArgsConstructor
 public class MainPage {
 
-    final SecurityIdentity securityIdentity;
     final TimeZoneService timeZoneService;
+    final UserIdentity userIdentity;
 
     @CheckedTemplate
     public static class Templates {
@@ -49,9 +51,8 @@ public class MainPage {
         data.thisDay = thisDay.toLocalDate();
         data.nextDay = thisDay.plusDays(1).toLocalDate();
 
-        data.username = securityIdentity.getPrincipal() != null
-                ? securityIdentity.getPrincipal().getName()
-                : "Anonymous";
+        data.guest = userIdentity.isGuest();
+        data.username = userIdentity.getName();
 
         return Templates.mainPain(data);
     }

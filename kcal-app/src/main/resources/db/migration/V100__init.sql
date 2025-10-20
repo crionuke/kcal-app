@@ -8,5 +8,7 @@ create table kcal_guest (
     updated_at timestamp with time zone not null,
     deleted boolean not null,
     revision bigint not null,
-    timezone text not null
+    uid text not null,
+    timezone text not null,
+    unique(uid)
 );

@@ -16,4 +16,5 @@ kcal:
       cookie:
         name: anon-session
         max-age: 2592000
+        secure: false
         secret: test-secret-for-testing

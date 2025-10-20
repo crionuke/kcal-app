@@ -18,4 +18,5 @@ public class GuestDto {
     public OffsetDateTime updatedAt;
     public Boolean deleted;
     public ZoneId timezone;
+    public String uid;
 }

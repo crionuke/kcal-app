@@ -18,6 +18,9 @@ import java.time.ZoneId;
 @ToString(callSuper = true)
 public class Guest extends BaseEntity {
 
+    @Column(nullable = false, unique = true)
+    private String uid;
+
     @Column(nullable = false)
     private ZoneId timezone;
 
@@ -28,6 +31,7 @@ public class Guest extends BaseEntity {
         dto.createdAt = getCreatedAt();
         dto.updatedAt = getUpdatedAt();
         dto.deleted = getDeleted();
+        dto.uid = uid;
         dto.timezone = timezone;
 
         return dto;
