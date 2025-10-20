@@ -33,7 +33,7 @@ import java.util.UUID;
 @Alternative
 @Priority(1)
 @ApplicationScoped
-public class AnonymousAuthenticationMechanism implements HttpAuthenticationMechanism {
+public class AnonymousAuthentication implements HttpAuthenticationMechanism {
 
     private static final String PRINCIPAL = "Guest";
 
@@ -41,9 +41,9 @@ public class AnonymousAuthenticationMechanism implements HttpAuthenticationMecha
     final GuestApiClient guestApiClient;
     final AnonymousAuthConfig config;
 
-    public AnonymousAuthenticationMechanism(final CookieSignatureService signatureService,
-                                            @RestClient final GuestApiClient guestApiClient,
-                                            final AnonymousAuthConfig config) {
+    public AnonymousAuthentication(final CookieSignatureService signatureService,
+                                   @RestClient final GuestApiClient guestApiClient,
+                                   final AnonymousAuthConfig config) {
         this.signatureService = signatureService;
         this.guestApiClient = guestApiClient;
         this.config = config;

@@ -4,6 +4,8 @@ import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.enterprise.context.RequestScoped;
 import lombok.AllArgsConstructor;
 
+import java.time.ZoneId;
+
 @RequestScoped
 @AllArgsConstructor
 public class UserIdentity {
@@ -16,5 +18,9 @@ public class UserIdentity {
 
     public boolean isGuest() {
         return securityIdentity.getRoles().contains(RoleConstants.GUEST);
+    }
+
+    public ZoneId getZone() {
+        return securityIdentity.getAttribute(AttributeConstants.TIMEZONE);
     }
 }

@@ -39,14 +39,11 @@ public class MainPage {
     @GET
     @Path("/main-page")
     @Produces(MediaType.TEXT_HTML)
-    public TemplateInstance get(@QueryParam("date") final LocalDate date,
-                                @QueryParam("tz") final String tz) {
-        final var zoneId = timeZoneService.parseTZ(tz);
-        final var thisDay = timeZoneService.parseDate(date, zoneId);
+    public TemplateInstance get(@QueryParam("date") final LocalDate date) {
+        final var thisDay = timeZoneService.parseDate(date, userIdentity.getZone());
 
         final var data = new MainPageData();
 
-        data.tz = zoneId.toString();
         data.prevDay = thisDay.minusDays(1).toLocalDate();
         data.thisDay = thisDay.toLocalDate();
         data.nextDay = thisDay.plusDays(1).toLocalDate();

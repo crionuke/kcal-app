@@ -4,13 +4,13 @@
 <nav class="mb-3" aria-label="Day navigation">
     <ul class="nav nav-pills justify-content-center gap-2">
         <li class="nav-item">
-            <a class="nav-link" href="/kcal/main-page?tz={data.tz.toString}&date={data.prevDay}">Previous</a>
+            <a class="nav-link" href="/kcal/main-page?date={data.prevDay}">Previous</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link active" href="/kcal/main-page?tz={data.tz.toString}&date={data.thisDay}" aria-current="page">Today</a>
+            <a class="nav-link active disabled" href="/kcal/main-page?date={data.thisDay}">{data.thisDay}</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="/kcal/main-page?tz={data.tz.toString}&date={data.nextDay}">Next</a>
+            <a class="nav-link" href="/kcal/main-page?date={data.nextDay}">Next</a>
         </li>
     </ul>
 </nav>
