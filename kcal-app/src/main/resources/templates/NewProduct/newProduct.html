@@ -1,0 +1,116 @@
+{#include base page='new-product'}
+{#title}New Product{/title}
+{#content}
+<style>
+    .no-spin::-webkit-outer-spin-button,
+    .no-spin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .no-spin[type="number"] { -moz-appearance: textfield; }
+</style>
+
+<div class="card rounded-4 shadow-sm">
+    <div class="card-body p-3 p-md-4">
+        <div class="d-flex align-items-center mb-3">
+            <h1 class="h4 mb-0">New Product</h1>
+        </div>
+
+        <ul class="nav nav-tabs" id="addItemTabs">
+            <li class="nav-item">
+                <a class="nav-link active" href="/kcal/new-product">New Product</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/kcal/recent-products">Recent</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/kcal/search-product">Search</a>
+            </li>
+        </ul>
+
+        <div class="pt-3">
+            <form class="needs-validation" novalidate action="/kcal/new-product" method="post">
+                    <input type="hidden" name="date" value="{data.date}">
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label class="form-label" for="title">Title <span class="text-danger">*</span></label>
+                            <input id="title" name="title" type="text" class="form-control" placeholder="e.g., Greek yogurt, plain" required />
+                            <div class="invalid-feedback">Please enter a title.</div>
+                        </div>
+
+                        <div class="col-6 col-md-2">
+                            <label class="form-label" for="energy">Kcal <span class="text-danger">*</span></label>
+                            <input id="energy" name="energy" type="number" class="form-control no-spin" min="0" step="1" placeholder="0" required />
+                            <div class="invalid-feedback">Please provide kcal for the chosen base.</div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <label class="form-label" for="base">Base</label>
+                            <select id="base" name="base" class="form-select" required>
+                                <option value="" selected disabled>Select base</option>
+                                <option value="PER_100">per 100 (g/ml)</option>
+                                <option value="PER_TOTAL">per total amount</option>
+                                <option value="PER_SERVING">per serving</option>
+                            </select>
+                            <div class="invalid-feedback">Please choose a base.</div>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label" for="brand">Brand</label>
+                            <input id="brand" name="brand" type="text" class="form-control" placeholder="e.g., Chobani" />
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center my-3">
+                        <div class="flex-grow-1 border-top"></div>
+                        <div class="px-2 text-secondary small text-uppercase">Details</div>
+                        <div class="flex-grow-1 border-top"></div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-6 col-md-4">
+                            <label class="form-label" for="amount">Total amount</label>
+                            <input id="amount" name="amount" type="number" class="form-control no-spin" min="0" step="0.1" placeholder="e.g., 150" required />
+                            <div class="invalid-feedback">Please provide total amount.</div>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <label class="form-label" for="unit">Unit</label>
+                            <select id="unit" name="unit" class="form-select" required>
+                                <option value="" selected disabled>Select unit</option>
+                                <option value="GRAMS">grams (g)</option>
+                                <option value="MILLILITRES">milliliters (ml)</option>
+                            </select>
+                            <div class="invalid-feedback">Please choose a unit.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label class="form-label" for="servings">Total servings</label>
+                            <input id="servings" name="servings" type="number" class="form-control no-spin" min="1" step="1" placeholder="e.g., 1" />
+                            <div class="form-text">If applicable.</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-0">
+                        <div class="col-4 col-md-4">
+                            <label class="form-label" for="carbs">Carbs (g)</label>
+                            <input id="carbs" name="carbs" type="number" class="form-control no-spin" min="0" step="0.1" placeholder="0" />
+                        </div>
+                        <div class="col-4 col-md-4">
+                            <label class="form-label" for="protein">Protein (g)</label>
+                            <input id="protein" name="protein" type="number" class="form-control no-spin" min="0" step="0.1" placeholder="0" />
+                        </div>
+                        <div class="col-4 col-md-4">
+                            <label class="form-label" for="fats">Fats (g)</label>
+                            <input id="fats" name="fats" type="number" class="form-control no-spin" min="0" step="0.1" placeholder="0" />
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </div>
+                </form>
+        </div>
+
+    </div>
+</div>
+{/content}
+{/include}
