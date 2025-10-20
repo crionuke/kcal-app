@@ -33,5 +33,5 @@ quarkus:
           paths: /q/*
           policy: permit
         api:
-          paths: /guests/*
+          paths: /api/*
           policy: authenticated

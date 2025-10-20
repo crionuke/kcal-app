@@ -9,8 +9,9 @@ Java 21. The project uses Lombok for reducing boilerplate code.
 
 ### Modules
 
-- **kcal-app**: A calorie tracking application with web UI (Qute templates), OIDC authentication via Keycloak
-- **starters-schema**: Shared schema/models module used by applications
+- **core-service**: REST API backend service providing core functionality for user management. Manages Guest entities (user profiles for both anonymous and authenticated users), uses Flyway for database migrations, Panache for ORM, and OIDC-secured endpoints with role-based access control (`starters_app` role required)
+- **kcal-app**: A calorie tracking application with web UI (Qute templates), OIDC authentication via Keycloak, and REST client integration with core-service
+- **starters-schema**: Shared schema/models module used by applications, defining DTOs and API interfaces
 
 ## Development Commands
 

@@ -2,6 +2,7 @@
 
 ## Applications
 
+- core-service - core logic that supports the apps 
 - kcal-app - everyday calorie tracker
 
 ## Scripts

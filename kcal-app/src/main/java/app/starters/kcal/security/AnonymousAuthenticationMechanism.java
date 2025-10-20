@@ -18,6 +18,7 @@ import io.vertx.ext.web.RoutingContext;
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Alternative;
+import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.HttpHeaders;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
@@ -87,7 +88,7 @@ public class AnonymousAuthenticationMechanism implements HttpAuthenticationMecha
                         request.uid = uid;
                         request.timezone = ZoneId.systemDefault();
                         return guestApiClient.create(request);
-                    } catch (Exception e) {
+                    } catch (WebApplicationException e) {
                         return guestApiClient.get(uid);
                     }
                 })
