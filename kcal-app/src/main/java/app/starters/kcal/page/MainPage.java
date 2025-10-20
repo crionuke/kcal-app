@@ -28,7 +28,7 @@ public class MainPage {
 
     @CheckedTemplate
     public static class Templates {
-        public static native TemplateInstance mainPain(MainPageData data);
+        public static native TemplateInstance mainPage(MainPageData data);
     }
 
     @GET
@@ -54,6 +54,6 @@ public class MainPage {
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getName();
 
-        return Templates.mainPain(data);
+        return Templates.mainPage(data);
     }
 }
