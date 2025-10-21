@@ -12,6 +12,9 @@ public class NewProductData extends PageData {
 
     public LocalDate date;
     public List<WeightUnit> weightUnits;
+    public WeightUnit selectedWeightUnit;
     public List<ServingUnit> servingUnits;
+    public ServingUnit selectedServingUnit;
     public List<VolumeUnit> volumeUnits;
+    public VolumeUnit selectedVolumeUnit;
 }

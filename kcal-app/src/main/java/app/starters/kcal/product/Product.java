@@ -20,20 +20,21 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 @Table(name = "kcal_product")
-@ToString(callSuper = true)
+@ToString(onlyExplicitlyIncluded = true, callSuper = true)
 public class Product extends BaseEntity {
 
     @Column(name = "created_by", nullable = false)
     private String createdBy;
 
+    @ToString.Include
     @Column(nullable = false)
     private String title;
 
-    @Column
-    private String brand;
-
     @Column(nullable = false, precision = 21, scale = 4)
     private BigDecimal energy;
+
+    @Column
+    private String brand;
 
     @Column(precision = 21, scale = 4)
     private BigDecimal weight;
@@ -73,8 +74,8 @@ public class Product extends BaseEntity {
         dto.updatedAt = getUpdatedAt();
         dto.deleted = getDeleted();
         dto.title = title;
-        dto.brand = brand;
         dto.energy = energy;
+        dto.brand = brand;
         dto.weight = weight;
         dto.weightUnit = weightUnit;
         dto.servings = servings;

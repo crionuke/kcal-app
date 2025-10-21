@@ -10,6 +10,7 @@ import jakarta.persistence.Version;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.proxy.HibernateProxy;
@@ -20,9 +21,11 @@ import java.util.Objects;
 @Getter
 @Setter
 @MappedSuperclass
+@ToString(onlyExplicitlyIncluded = true)
 public abstract class BaseEntity {
 
     @Id
+    @ToString.Include
     @Setter(AccessLevel.NONE)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "kcal_slow_seq")
     @SequenceGenerator(name = "kcal_slow_seq", sequenceName = "kcal_slow_seq", allocationSize = 1)

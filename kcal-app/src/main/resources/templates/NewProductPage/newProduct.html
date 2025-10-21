@@ -10,7 +10,7 @@
 <div class="card rounded-4 shadow-sm">
     <div class="card-body p-3 p-md-4">
         <div class="d-flex align-items-center mb-3">
-            <h1 class="h4 mb-0">New Product</h1>
+            <h1 class="h4 mb-0">Add Product</h1>
         </div>
 
         <ul class="nav nav-tabs" id="addItemTabs">
@@ -63,9 +63,12 @@
                         <div class="col-6 col-md-3">
                             <label class="form-label" for="weightUnit">Weight unit</label>
                             <select id="weightUnit" name="weightUnit" class="form-select">
-                                <option value="" selected>Not specified</option>
                                 {#for unit in data.weightUnits}
-                                <option value="{unit.name()}">{unit.name()}</option>
+                                    {#if unit == data.selectedWeightUnit }
+                                        <option value="{unit.name()} selected">{unit.name()}</option>
+                                    {#else}
+                                        <option value="{unit.name()}">{unit.name()}</option>
+                                    {/if}
                                 {/for}
                             </select>
                         </div>
@@ -78,9 +81,12 @@
                         <div class="col-6 col-md-3">
                             <label class="form-label" for="servingUnit">Serving unit</label>
                             <select id="servingUnit" name="servingUnit" class="form-select">
-                                <option value="" selected>Not specified</option>
                                 {#for unit in data.servingUnits}
-                                <option value="{unit.name()}">{unit.name()}</option>
+                                    {#if unit == data.selectedServingUnit }
+                                        <option value="{unit.name()} selected">{unit.name()}</option>
+                                    {#else}
+                                        <option value="{unit.name()}">{unit.name()}</option>
+                                    {/if}
                                 {/for}
                             </select>
                         </div>
@@ -95,9 +101,12 @@
                         <div class="col-6 col-md-6">
                             <label class="form-label" for="volumeUnit">Volume unit</label>
                             <select id="volumeUnit" name="volumeUnit" class="form-select">
-                                <option value="" selected>Not specified</option>
                                 {#for unit in data.volumeUnits}
-                                <option value="{unit.name()}">{unit.name()}</option>
+                                    {#if unit == data.selectedVolumeUnit }
+                                        <option value="{unit.name()} selected">{unit.name()}</option>
+                                    {#else}
+                                        <option value="{unit.name()}">{unit.name()}</option>
+                                    {/if}
                                 {/for}
                             </select>
                         </div>

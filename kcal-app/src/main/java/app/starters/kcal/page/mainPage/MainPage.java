@@ -1,4 +1,4 @@
-package app.starters.kcal.page;
+package app.starters.kcal.page.mainPage;
 
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.TimeZoneService;

@@ -23,10 +23,10 @@ import java.time.OffsetDateTime;
 import java.util.Arrays;
 
 @Slf4j
-@Path("/kcal/new-product")
 @RequestScoped
 @AllArgsConstructor
-public class NewProduct {
+@Path("/kcal/new-product")
+public class NewProductPage {
 
     final UserIdentity userIdentity;
 
@@ -43,8 +43,11 @@ public class NewProduct {
         final var data = new NewProductData();
         data.date = thisDay.toLocalDate();
         data.weightUnits = Arrays.stream(WeightUnit.values()).toList();
+        data.selectedWeightUnit = WeightUnit.GRAMS;
         data.servingUnits = Arrays.stream(ServingUnit.values()).toList();
+        data.selectedServingUnit = ServingUnit.ITEMS;
         data.volumeUnits = Arrays.stream(VolumeUnit.values()).toList();
+        data.selectedVolumeUnit = VolumeUnit.MILLILITRES;
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getName();
         return Templates.newProduct(data);
