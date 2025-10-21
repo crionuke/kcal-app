@@ -13,8 +13,18 @@ public class ProductRepository implements PanacheRepository<Product> {
                 .singleResultOptional();
     }
 
+    public Optional<Product> findByIdNotDeleted(final Long id) {
+        return find("id = ?1 and deleted = false", id)
+                .singleResultOptional();
+    }
+
     public Product findByIdRequired(final Long id) {
         return findByIdOptional(id)
+                .orElseThrow(() -> new ProductNotFound(id));
+    }
+
+    public Product findByIdNotDeletedRequired(final Long id) {
+        return findByIdNotDeleted(id)
                 .orElseThrow(() -> new ProductNotFound(id));
     }
 }

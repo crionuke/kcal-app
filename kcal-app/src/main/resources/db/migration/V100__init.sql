@@ -22,3 +22,16 @@ create table kcal_product (
     proteins numeric(21, 4),
     fats numeric(21, 4)
 );
+
+create table kcal_record (
+    id bigint primary key default nextval('kcal_slow_seq'),
+    revision bigint not null,
+    created_at timestamp with time zone not null,
+    updated_at timestamp with time zone not null,
+    deleted boolean not null,
+    created_by text not null,
+    product_id bigint not null references kcal_product(id),
+    quantity numeric(21, 4) not null,
+    day_date date not null,
+    meal_type text not null
+);
