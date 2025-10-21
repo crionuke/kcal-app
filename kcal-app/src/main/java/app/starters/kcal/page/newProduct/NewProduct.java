@@ -1,8 +1,9 @@
 package app.starters.kcal.page.newProduct;
 
 import app.starters.kcal.security.UserIdentity;
-import app.starters.schema.kcal.product.BaseType;
-import app.starters.schema.kcal.product.Unit;
+import app.starters.schema.kcal.product.ServingUnit;
+import app.starters.schema.kcal.product.VolumeUnit;
+import app.starters.schema.kcal.product.WeightUnit;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
 import jakarta.enterprise.context.RequestScoped;
@@ -41,8 +42,9 @@ public class NewProduct {
 
         final var data = new NewProductData();
         data.date = thisDay.toLocalDate();
-        data.baseTypes = Arrays.stream(BaseType.values()).toList();
-        data.units = Arrays.stream(Unit.values()).toList();
+        data.weightUnits = Arrays.stream(WeightUnit.values()).toList();
+        data.servingUnits = Arrays.stream(ServingUnit.values()).toList();
+        data.volumeUnits = Arrays.stream(VolumeUnit.values()).toList();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getName();
         return Templates.newProduct(data);

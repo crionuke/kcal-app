@@ -36,25 +36,13 @@
                             <div class="invalid-feedback">Please enter a title.</div>
                         </div>
 
-                        <div class="col-6 col-md-2">
+                        <div class="col-6 col-md-4">
                             <label class="form-label" for="energy">Kcal <span class="text-danger">*</span></label>
-                            <input id="energy" name="energy" type="number" class="form-control no-spin" min="0" step="1" placeholder="0" required />
-                            <div class="invalid-feedback">Please provide kcal for the chosen base.</div>
+                            <input id="energy" name="energy" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" required />
+                            <div class="invalid-feedback">Please provide kcal.</div>
                         </div>
 
-                        <div class="col-6 col-md-3">
-                            <label class="form-label" for="base">Base</label>
-
-                            <select id="base" name="base" class="form-select" required>
-                                <option value="" selected disabled>Select base</option>
-                                {#for baseType in data.baseTypes}
-                                    <option value="{baseType.name()}">{baseType.name()}</option>
-                                {/for}
-                            </select>
-                            <div class="invalid-feedback">Please choose a base.</div>
-                        </div>
-
-                        <div class="col-12 col-md-3">
+                        <div class="col-6 col-md-4">
                             <label class="form-label" for="brand">Brand</label>
                             <input id="brand" name="brand" type="text" class="form-control" placeholder="e.g., Chobani" />
                         </div>
@@ -67,42 +55,66 @@
                     </div>
 
                     <div class="row g-3">
-                        <div class="col-6 col-md-4">
-                            <label class="form-label" for="amount">Total amount</label>
-                            <input id="amount" name="amount" type="number" class="form-control no-spin" min="0" step="0.1" placeholder="e.g., 150" required />
-                            <div class="invalid-feedback">Please provide total amount.</div>
+                        <div class="col-6 col-md-3">
+                            <label class="form-label" for="weight">Weight</label>
+                            <input id="weight" name="weight" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="e.g., 150" />
                         </div>
 
-                        <div class="col-6 col-md-4">
-                            <label class="form-label" for="unit">Unit</label>
-                            <select id="unit" name="unit" class="form-select" required>
-                                <option value="" selected disabled>Select unit</option>
-                                {#for unit in data.units}
+                        <div class="col-6 col-md-3">
+                            <label class="form-label" for="weightUnit">Weight unit</label>
+                            <select id="weightUnit" name="weightUnit" class="form-select">
+                                <option value="" selected>Not specified</option>
+                                {#for unit in data.weightUnits}
                                 <option value="{unit.name()}">{unit.name()}</option>
                                 {/for}
                             </select>
-                            <div class="invalid-feedback">Please choose a unit.</div>
                         </div>
 
-                        <div class="col-12 col-md-4">
-                            <label class="form-label" for="servings">Total servings</label>
+                        <div class="col-6 col-md-3">
+                            <label class="form-label" for="servings">Servings</label>
                             <input id="servings" name="servings" type="number" class="form-control no-spin" min="1" step="1" placeholder="e.g., 1" />
-                            <div class="form-text">If applicable.</div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <label class="form-label" for="servingUnit">Serving unit</label>
+                            <select id="servingUnit" name="servingUnit" class="form-select">
+                                <option value="" selected>Not specified</option>
+                                {#for unit in data.servingUnits}
+                                <option value="{unit.name()}">{unit.name()}</option>
+                                {/for}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-0">
+                        <div class="col-6 col-md-6">
+                            <label class="form-label" for="volume">Volume</label>
+                            <input id="volume" name="volume" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" />
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <label class="form-label" for="volumeUnit">Volume unit</label>
+                            <select id="volumeUnit" name="volumeUnit" class="form-select">
+                                <option value="" selected>Not specified</option>
+                                {#for unit in data.volumeUnits}
+                                <option value="{unit.name()}">{unit.name()}</option>
+                                {/for}
+                            </select>
                         </div>
                     </div>
 
                     <div class="row g-3 mt-0">
                         <div class="col-4 col-md-4">
                             <label class="form-label" for="carbs">Carbs (g)</label>
-                            <input id="carbs" name="carbs" type="number" class="form-control no-spin" min="0" step="0.1" placeholder="0" />
+                            <input id="carbs" name="carbs" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" />
                         </div>
                         <div class="col-4 col-md-4">
-                            <label class="form-label" for="protein">Protein (g)</label>
-                            <input id="protein" name="protein" type="number" class="form-control no-spin" min="0" step="0.1" placeholder="0" />
+                            <label class="form-label" for="proteins">Protein (g)</label>
+                            <input id="proteins" name="proteins" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" />
                         </div>
                         <div class="col-4 col-md-4">
                             <label class="form-label" for="fats">Fats (g)</label>
-                            <input id="fats" name="fats" type="number" class="form-control no-spin" min="0" step="0.1" placeholder="0" />
+                            <input id="fats" name="fats" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" />
                         </div>
                     </div>
 

@@ -1,13 +1,16 @@
 package app.starters.kcal.page.newProduct;
 
-import app.starters.schema.kcal.product.BaseType;
-import app.starters.schema.kcal.product.Unit;
+import app.starters.schema.kcal.product.ServingUnit;
+import app.starters.schema.kcal.product.VolumeUnit;
+import app.starters.schema.kcal.product.WeightUnit;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.FormParam;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Data
@@ -21,39 +24,43 @@ public class NewProductForm {
     private String title;
 
     @NotNull
-    @Min(0)
+    @DecimalMin("0")
     @FormParam("energy")
-    private Integer energy;
-
-    @NotNull
-    @FormParam("base")
-    private BaseType base;
+    private BigDecimal energy;
 
     @FormParam("brand")
     private String brand;
 
-    @NotNull
-    @Min(0)
-    @FormParam("amount")
-    private Double amount;
+    @DecimalMin("0")
+    @FormParam("weight")
+    private BigDecimal weight;
 
-    @NotNull
-    @FormParam("unit")
-    private Unit unit;
+    @FormParam("weightUnit")
+    private WeightUnit weightUnit;
 
     @Min(1)
     @FormParam("servings")
     private Integer servings;
 
-    @Min(0)
+    @FormParam("servingUnit")
+    private ServingUnit servingUnit;
+
+    @DecimalMin("0")
+    @FormParam("volume")
+    private BigDecimal volume;
+
+    @FormParam("volumeUnit")
+    private VolumeUnit volumeUnit;
+
+    @DecimalMin("0")
     @FormParam("carbs")
-    private Double carbs;
+    private BigDecimal carbs;
 
-    @Min(0)
-    @FormParam("protein")
-    private Double protein;
+    @DecimalMin("0")
+    @FormParam("proteins")
+    private BigDecimal proteins;
 
-    @Min(0)
+    @DecimalMin("0")
     @FormParam("fats")
-    private Double fats;
+    private BigDecimal fats;
 }
