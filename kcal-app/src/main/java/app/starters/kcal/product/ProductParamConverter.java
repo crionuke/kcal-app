@@ -1,5 +1,6 @@
 package app.starters.kcal.product;
 
+import app.starters.schema.kcal.product.ProductSortBy;
 import jakarta.ws.rs.ext.ParamConverter;
 import jakarta.ws.rs.ext.ParamConverterProvider;
 import jakarta.ws.rs.ext.Provider;

@@ -1,5 +1,6 @@
 package app.starters.kcal.product;
 
+import app.starters.schema.kcal.product.NewProduct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;

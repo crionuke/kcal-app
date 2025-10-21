@@ -1,4 +1,4 @@
-package app.starters.kcal.product;
+package app.starters.schema.kcal.product;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

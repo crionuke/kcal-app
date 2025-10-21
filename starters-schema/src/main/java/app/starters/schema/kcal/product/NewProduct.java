@@ -1,8 +1,5 @@
-package app.starters.kcal.product;
+package app.starters.schema.kcal.product;
 
-import app.starters.schema.kcal.product.ServingUnit;
-import app.starters.schema.kcal.product.VolumeUnit;
-import app.starters.schema.kcal.product.WeightUnit;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

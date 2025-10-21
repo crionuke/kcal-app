@@ -1,6 +1,8 @@
 package app.starters.kcal.product;
 
 import app.starters.schema.common.PageResponse;
+import app.starters.schema.kcal.product.ProductFilter;
+import app.starters.schema.kcal.product.ProductSortBy;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -10,6 +12,7 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @ApplicationScoped
@@ -54,9 +57,9 @@ public class ProductFilterRepository implements PanacheRepository<Product> {
     }
 
     Predicate buildWherePredicate(final CriteriaBuilder criteriaBuilder,
-                                   final Root<Product> root,
-                                   final ProductFilter filter,
-                                   final ProductAuthorizationFilter authorizationFilter) {
+                                  final Root<Product> root,
+                                  final ProductFilter filter,
+                                  final ProductAuthorizationFilter authorizationFilter) {
         final var anyPredicates = new ArrayList<Predicate>();
         if (authorizationFilter != null) {
             anyPredicates.add(criteriaBuilder.equal(root.get("createdBy"), authorizationFilter.createdBy));
@@ -82,8 +85,8 @@ public class ProductFilterRepository implements PanacheRepository<Product> {
     }
 
     Order[] buildOrderExpressions(final CriteriaBuilder criteriaBuilder,
-                                   final Root<Product> root,
-                                   final List<ProductSortBy> sortBy) {
+                                  final Root<Product> root,
+                                  final List<ProductSortBy> sortBy) {
         final Order[] orderExpressions;
         if (sortBy != null && !sortBy.isEmpty()) {
             orderExpressions = sortBy.stream().map(value -> {
@@ -93,7 +96,7 @@ public class ProductFilterRepository implements PanacheRepository<Product> {
                     .toArray(Order[]::new);
         } else {
             final var defaultPath = getSortPath(root, ProductSortBy.ID_ASC);
-            orderExpressions = new Order[]{criteriaBuilder.asc(defaultPath)};
+            orderExpressions = new Order[] {criteriaBuilder.asc(defaultPath)};
         }
 
         return orderExpressions;
