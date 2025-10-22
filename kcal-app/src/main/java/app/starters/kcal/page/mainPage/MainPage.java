@@ -1,5 +1,6 @@
 package app.starters.kcal.page.mainPage;
 
+import app.starters.kcal.goal.GoalService;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.TimeZoneService;
@@ -33,6 +34,7 @@ public class MainPage {
     final RecordService recordService;
     final UserIdentity userIdentity;
     final MealService mealService;
+    final GoalService goalService;
 
     @CheckedTemplate
     public static class Templates {
@@ -51,24 +53,29 @@ public class MainPage {
         final var thisDay = timeZoneService.parseDate(date, userIdentity.getZone());
 
         final var data = new MainPageData();
+        data.guest = userIdentity.isGuest();
+        data.username = userIdentity.getUsername();
 
         data.prevDay = thisDay.minusDays(1).toLocalDate();
         data.thisDay = thisDay.toLocalDate();
         data.nextDay = thisDay.plusDays(1).toLocalDate();
-
-        data.guest = userIdentity.isGuest();
-        data.username = userIdentity.getUsername();
 
         final var filter = new RecordFilter();
         filter.deleted = false;
         filter.fromDay = data.thisDay;
         filter.toDay = data.thisDay;
         filter.sortBy = List.of(RecordSortBy.MEAL_TYPE_ASC, RecordSortBy.CREATED_AT_ASC);
-
         final var records = recordService.filter(userIdentity.getUserId(), filter);
         data.meals = mealService.buildMealList(records.items);
 
-        final var dailyGoal = new BigDecimal("2200");
+        final BigDecimal dailyGoal;
+        final var goalOptional = goalService.getForDay(userIdentity.getUserId(), data.thisDay);
+        if (goalOptional.isPresent()) {
+            dailyGoal = goalOptional.get().getGoalValue();
+        } else {
+            final var goal = goalService.updateOrCreate(userIdentity.getUserId(), data.thisDay, new BigDecimal("2000"));
+            dailyGoal = goal.getGoalValue();
+        }
         data.stats = statsService.buildStats(records.items, dailyGoal);
 
         return Templates.mainPage(data);

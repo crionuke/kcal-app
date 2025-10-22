@@ -35,3 +35,15 @@ create table kcal_record (
     day_date date not null,
     meal_type text not null
 );
+
+create table kcal_goal (
+    id bigint primary key default nextval('kcal_slow_seq'),
+    revision bigint not null,
+    created_at timestamp with time zone not null,
+    created_by text not null,
+    updated_at timestamp with time zone not null,
+    deleted boolean not null,
+    day_date date not null,
+    goal_value numeric(21, 4) not null,
+    constraint kcal_goal_created_by_day_date_unique unique (created_by, day_date)
+);
