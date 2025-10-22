@@ -1,6 +1,8 @@
 package app.starters.kcal.page.newProduct;
 
+import app.starters.kcal.product.ProductService;
 import app.starters.kcal.security.UserIdentity;
+import app.starters.schema.kcal.product.NewProduct;
 import app.starters.schema.kcal.product.ServingUnit;
 import app.starters.schema.kcal.product.VolumeUnit;
 import app.starters.schema.kcal.product.WeightUnit;
@@ -32,7 +34,7 @@ import java.util.Arrays;
 public class NewProductPage {
 
     final UserIdentity userIdentity;
-    final NewProductService newProductService;
+    final ProductService productService;
 
     @CheckedTemplate
     public static class Templates {
@@ -61,7 +63,24 @@ public class NewProductPage {
 
     @POST
     public Response post(@Valid @BeanParam final NewProductForm form) {
-        newProductService.recordNewProduct(userIdentity.getUserId(), form);
-        return Response.seeOther(URI.create("/kcal/main-page?date=" + form.getDate())).build();
+        final var newProduct = new NewProduct();
+        newProduct.title = form.getTitle();
+        newProduct.energy = form.getEnergy();
+        newProduct.brand = form.getBrand();
+        newProduct.weight = form.getWeight();
+        newProduct.weightUnit = form.getWeightUnit();
+        newProduct.servings = form.getServings();
+        newProduct.servingUnit = form.getServingUnit();
+        newProduct.volume = form.getVolume();
+        newProduct.volumeUnit = form.getVolumeUnit();
+        newProduct.carbs = form.getCarbs();
+        newProduct.proteins = form.getProteins();
+        newProduct.fats = form.getFats();
+
+        final var product = productService.create(userIdentity.getUserId(), newProduct);
+
+        final var redirectUrl = "/kcal/add-product/new-record?date=%s&meal=%s&productId=%d"
+                .formatted(form.getDate(), form.getMeal(), product.getId());
+        return Response.seeOther(URI.create(redirectUrl)).build();
     }
 }
