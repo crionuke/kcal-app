@@ -10,4 +10,10 @@ public class RecordRepository implements PanacheRepository<Record> {
         return findByIdOptional(id)
                 .orElseThrow(() -> new RecordNotFound(id));
     }
+
+    public Record findByIdAndCreatedByRequired(final Long id, final String createdBy) {
+        return find("id = ?1 and createdBy = ?2", id, createdBy)
+                .singleResultOptional()
+                .orElseThrow(() -> new RecordNotFound(id));
+    }
 }

@@ -5,8 +5,10 @@ import app.starters.kcal.product.ProductRepository;
 import app.starters.schema.common.PageResponse;
 import app.starters.schema.kcal.record.NewRecord;
 import app.starters.schema.kcal.record.RecordFilter;
+import app.starters.schema.kcal.record.UpdateRecord;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.ForbiddenException;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -22,6 +24,10 @@ public class RecordService {
 
     public Record getById(final Long id) {
         return recordRepository.findByIdRequired(id);
+    }
+
+    public Record getByIdAndCreatedByRequired(final Long id, final String createdBy) {
+        return recordRepository.findByIdAndCreatedByRequired(id, createdBy);
     }
 
     public PageResponse<Record> filter(final String createdBy, final RecordFilter filter) {
@@ -60,5 +66,18 @@ public class RecordService {
         recordRepository.persist(record);
         log.info("Created new record: {}", record);
         return record;
+    }
+
+    public Record updateById(final Record record, final UpdateRecord updateRecord) {
+        record.setQuantity(updateRecord.quantity);
+        recordRepository.persist(record);
+        log.info("Updated record: {}", record);
+        return record;
+    }
+
+    public void deleteById(final Record record) {
+        record.setDeleted(true);
+        recordRepository.persist(record);
+        log.info("Deleted record: {}", record);
     }
 }
