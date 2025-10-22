@@ -28,8 +28,9 @@ import java.net.URI;
 @Path("/kcal/edit-record")
 public class EditRecordPage {
 
-    final UserIdentity userIdentity;
+    final EditRecordService editRecordService;
     final RecordService recordService;
+    final UserIdentity userIdentity;
 
     @CheckedTemplate
     public static class Templates {
@@ -57,19 +58,20 @@ public class EditRecordPage {
     @Path("/{id}/update")
     public Response update(@NotNull @PathParam("id") final Long id,
                           @Valid @BeanParam final EditRecordForm form) {
-        final var record = recordService.getByIdAndCreatedByRequired(id, userIdentity.getUserId());
+        final var userId = userIdentity.getUserId();
+
         final var updateRecord = new UpdateRecord();
         updateRecord.quantity = form.getQuantity();
 
-        recordService.updateById(record, updateRecord);
+        final var record = editRecordService.update(id, userId, updateRecord);
         return Response.seeOther(URI.create("/kcal/main-page?date=" + record.getDayDate())).build();
     }
 
     @POST
     @Path("/{id}/delete")
     public Response delete(@NotNull @PathParam("id") final Long id) {
-        final var record = recordService.getByIdAndCreatedByRequired(id, userIdentity.getUserId());
-        recordService.deleteById(record);
+        final var userId = userIdentity.getUserId();
+        final var record = editRecordService.delete(id, userId);
         return Response.seeOther(URI.create("/kcal/main-page?date=" + record.getDayDate())).build();
     }
 }
