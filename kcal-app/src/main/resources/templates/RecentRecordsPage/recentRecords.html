@@ -23,7 +23,7 @@
             {#if data.records.size > 0}
             <div class="list-group">
                 {#for record in data.records}
-                <a href="/kcal/new-record?date={data.date}&meal={data.meal}&copyFrom={record.id}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <a href="/kcal/add-product/new-record?date={data.date}&meal={data.meal}&copyFrom={record.id}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                     <span>
                         <span class="fw-semibold">{record.product}</span>
                         <span class="text-secondary small ms-2">
