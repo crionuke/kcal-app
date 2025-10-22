@@ -17,6 +17,7 @@ import jakarta.ws.rs.core.Response;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+import java.math.BigDecimal;
 import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
@@ -27,9 +28,10 @@ import java.util.List;
 @AllArgsConstructor
 public class MainPage {
 
+    final StatsService statsService;
     final TimeZoneService timeZoneService;
-    final UserIdentity userIdentity;
     final RecordService recordService;
+    final UserIdentity userIdentity;
     final MealService mealService;
 
     @CheckedTemplate
@@ -65,6 +67,9 @@ public class MainPage {
 
         final var records = recordService.filter(userIdentity.getUserId(), filter);
         data.meals = mealService.buildMealList(records.items);
+
+        final var dailyGoal = new BigDecimal("2200");
+        data.stats = statsService.buildStats(records.items, dailyGoal);
 
         return Templates.mainPage(data);
     }

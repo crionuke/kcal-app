@@ -14,6 +14,7 @@ public class MainPageData extends PageData {
     public LocalDate nextDay;
 
     public List<MealData> meals;
+    public StatsData stats;
 
     public static class MealData {
         public MealType type;
@@ -28,5 +29,18 @@ public class MainPageData extends PageData {
         public BigDecimal quantity;
         public BigDecimal energy;
         public BigDecimal total;
+    }
+
+    public static class StatsData {
+        public BigDecimal consumed;
+        public BigDecimal dailyGoal;
+        public BigDecimal remaining;
+        public BigDecimal remainingPercent;
+        public BigDecimal carbsGrams;
+        public BigDecimal carbsPercent;
+        public BigDecimal proteinGrams;
+        public BigDecimal proteinPercent;
+        public BigDecimal fatGrams;
+        public BigDecimal fatPercent;
     }
 }
