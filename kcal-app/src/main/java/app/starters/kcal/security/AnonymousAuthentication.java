@@ -23,6 +23,7 @@ import jakarta.ws.rs.core.HttpHeaders;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
+import java.security.Principal;
 import java.time.ZoneId;
 import java.util.Collections;
 import java.util.Optional;
@@ -34,8 +35,6 @@ import java.util.UUID;
 @Priority(1)
 @ApplicationScoped
 public class AnonymousAuthentication implements HttpAuthenticationMechanism {
-
-    private static final String PRINCIPAL = "Guest";
 
     final CookieSignatureService signatureService;
     final GuestApiClient guestApiClient;
@@ -137,9 +136,10 @@ public class AnonymousAuthentication implements HttpAuthenticationMechanism {
 
     SecurityIdentity createGuestIdentity(final GuestDto guest) {
         return QuarkusSecurityIdentity.builder()
-                .setPrincipal(() -> PRINCIPAL + guest.id)
+                .setPrincipal(() -> guest.uid)
                 .addRole(RoleConstants.GUEST)
                 .addAttribute(AttributeConstants.TIMEZONE, guest.timezone)
+                .addAttribute(AttributeConstants.USERNAME, "Guest" + guest.id)
                 .build();
     }
 }

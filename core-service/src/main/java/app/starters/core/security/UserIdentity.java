@@ -10,7 +10,7 @@ public class UserIdentity {
 
     final SecurityIdentity securityIdentity;
 
-    public String getName() {
+    public String getUserId() {
         return securityIdentity.getPrincipal().getName();
     }
 

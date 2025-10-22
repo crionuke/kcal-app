@@ -15,9 +15,6 @@ import java.time.LocalDate;
 public class NewRecord {
 
     @NotNull
-    public Long productId;
-
-    @NotNull
     @Positive
     public BigDecimal quantity;
 

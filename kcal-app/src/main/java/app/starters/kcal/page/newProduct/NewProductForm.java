@@ -3,6 +3,7 @@ package app.starters.kcal.page.newProduct;
 import app.starters.schema.kcal.product.ServingUnit;
 import app.starters.schema.kcal.product.VolumeUnit;
 import app.starters.schema.kcal.product.WeightUnit;
+import app.starters.schema.kcal.record.MealType;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -15,9 +16,14 @@ import java.time.LocalDate;
 
 @Data
 public class NewProductForm {
+
     @NotNull
     @FormParam("date")
     private LocalDate date;
+
+    @NotNull
+    @FormParam("mealType")
+    private MealType mealType;
 
     @NotBlank
     @FormParam("title")
@@ -31,7 +37,7 @@ public class NewProductForm {
     @FormParam("brand")
     private String brand;
 
-    @DecimalMin("0")
+    @DecimalMin(value = "0", inclusive = false)
     @FormParam("weight")
     private BigDecimal weight;
 
@@ -45,7 +51,7 @@ public class NewProductForm {
     @FormParam("servingUnit")
     private ServingUnit servingUnit;
 
-    @DecimalMin("0")
+    @DecimalMin(value = "0", inclusive = false)
     @FormParam("volume")
     private BigDecimal volume;
 

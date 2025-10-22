@@ -28,6 +28,7 @@
         <div class="pt-3">
             <form class="needs-validation" novalidate action="/kcal/new-product" method="post">
                     <input type="hidden" name="date" value="{data.date}">
+                    <input type="hidden" name="mealType" value="{data.mealType}">
 
                     <div class="row g-3">
                         <div class="col-12 col-md-4">
@@ -65,7 +66,7 @@
                             <select id="weightUnit" name="weightUnit" class="form-select">
                                 {#for unit in data.weightUnits}
                                     {#if unit == data.selectedWeightUnit }
-                                        <option value="{unit.name()} selected">{unit.name()}</option>
+                                        <option value="{unit.name()}" selected>{unit.name()}</option>
                                     {#else}
                                         <option value="{unit.name()}">{unit.name()}</option>
                                     {/if}
@@ -83,7 +84,7 @@
                             <select id="servingUnit" name="servingUnit" class="form-select">
                                 {#for unit in data.servingUnits}
                                     {#if unit == data.selectedServingUnit }
-                                        <option value="{unit.name()} selected">{unit.name()}</option>
+                                        <option value="{unit.name()}" selected>{unit.name()}</option>
                                     {#else}
                                         <option value="{unit.name()}">{unit.name()}</option>
                                     {/if}
@@ -103,7 +104,7 @@
                             <select id="volumeUnit" name="volumeUnit" class="form-select">
                                 {#for unit in data.volumeUnits}
                                     {#if unit == data.selectedVolumeUnit }
-                                        <option value="{unit.name()} selected">{unit.name()}</option>
+                                        <option value="{unit.name()}"selected>{unit.name()}</option>
                                     {#else}
                                         <option value="{unit.name()}">{unit.name()}</option>
                                     {/if}

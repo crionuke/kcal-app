@@ -12,15 +12,19 @@ public class UserIdentity {
 
     final SecurityIdentity securityIdentity;
 
-    public String getName() {
+    public String getUserId() {
         return securityIdentity.getPrincipal().getName();
     }
 
-    public boolean isGuest() {
-        return securityIdentity.getRoles().contains(RoleConstants.GUEST);
+    public String getUsername() {
+        return securityIdentity.getAttribute(AttributeConstants.USERNAME);
     }
 
     public ZoneId getZone() {
         return securityIdentity.getAttribute(AttributeConstants.TIMEZONE);
+    }
+
+    public boolean isGuest() {
+        return securityIdentity.getRoles().contains(RoleConstants.GUEST);
     }
 }

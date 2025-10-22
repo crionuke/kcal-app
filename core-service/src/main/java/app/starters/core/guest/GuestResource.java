@@ -21,7 +21,7 @@ public class GuestResource implements GuestApi {
     @Override
     @RolesAllowed(RoleConstants.STARTERS_APP)
     public GuestDto create(final NewGuest request) {
-        return guestService.create(request.uid, request.timezone, userIdentity.getName())
+        return guestService.create(request.uid, request.timezone, userIdentity.getUserId())
                 .toDto();
     }
 

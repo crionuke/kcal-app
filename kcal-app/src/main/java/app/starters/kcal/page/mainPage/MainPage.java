@@ -49,7 +49,7 @@ public class MainPage {
         data.nextDay = thisDay.plusDays(1).toLocalDate();
 
         data.guest = userIdentity.isGuest();
-        data.username = userIdentity.getName();
+        data.username = userIdentity.getUsername();
 
         return Templates.mainPage(data);
     }

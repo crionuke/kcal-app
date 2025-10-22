@@ -17,9 +17,6 @@ quarkus:
     migrate-at-start: ${MIGRATION_ENABLED:true}
     baseline-on-migrate: true
     locations: classpath:db/migration
-  hibernate-orm:
-    database:
-      generation: none
   oidc:
     auth-server-url: ${AUTH_SERVER_URL}/realms/${AUTH_REALM}
     client-id: ${AUTH_CLIENT_ID}
