@@ -30,7 +30,7 @@ public class MainPage {
     final TimeZoneService timeZoneService;
     final UserIdentity userIdentity;
     final RecordService recordService;
-    final MainPageMealService mainPageMealService;
+    final MealService mealService;
 
     @CheckedTemplate
     public static class Templates {
@@ -64,7 +64,7 @@ public class MainPage {
         filter.sortBy = List.of(RecordSortBy.MEAL_TYPE_ASC, RecordSortBy.CREATED_AT_ASC);
 
         final var records = recordService.filter(userIdentity.getUserId(), filter);
-        data.meals = mainPageMealService.buildMealSections(records.items);
+        data.meals = mealService.buildMealList(records.items);
 
         return Templates.mainPage(data);
     }

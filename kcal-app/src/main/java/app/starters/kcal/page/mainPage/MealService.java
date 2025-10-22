@@ -10,25 +10,25 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @ApplicationScoped
-public class MainPageMealService {
+public class MealService {
 
-    public List<MainPageData.MealData> buildMealSections(final List<Record> records) {
+    public List<MainPageData.MealData> buildMealList(final List<Record> records) {
         final var recordsByMealType = records.stream()
                 .collect(Collectors.groupingBy(Record::getMealType));
 
         final var mealSections = new ArrayList<MainPageData.MealData>();
         for (final var mealType : MealType.values()) {
             final var mealRecords = recordsByMealType.getOrDefault(mealType, List.of());
-            final var mealSection = buildMealSection(mealType, mealRecords);
+            final var mealSection = buildMeal(mealType, mealRecords);
             mealSections.add(mealSection);
         }
 
         return mealSections;
     }
 
-    MainPageData.MealData buildMealSection(final MealType mealType, final List<Record> records) {
+    MainPageData.MealData buildMeal(final MealType type, final List<Record> records) {
         final var mealSection = new MainPageData.MealData();
-        mealSection.type = mealType;
+        mealSection.type = type;
         mealSection.records = records.stream()
                 .map(this::buildMealRecord)
                 .toList();
