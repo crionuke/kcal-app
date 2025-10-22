@@ -1,7 +1,10 @@
 package app.starters.kcal.page.mainPage;
 
+import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.TimeZoneService;
+import app.starters.schema.kcal.record.RecordFilter;
+import app.starters.schema.kcal.record.RecordSortBy;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
 import jakarta.enterprise.context.RequestScoped;
@@ -16,6 +19,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.net.URI;
 import java.time.LocalDate;
+import java.util.List;
 
 @Slf4j
 @Path("/kcal")
@@ -25,6 +29,8 @@ public class MainPage {
 
     final TimeZoneService timeZoneService;
     final UserIdentity userIdentity;
+    final RecordService recordService;
+    final MainPageMealService mainPageMealService;
 
     @CheckedTemplate
     public static class Templates {
@@ -50,6 +56,15 @@ public class MainPage {
 
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
+
+        final var filter = new RecordFilter();
+        filter.deleted = false;
+        filter.fromDay = data.thisDay;
+        filter.toDay = data.thisDay;
+        filter.sortBy = List.of(RecordSortBy.MEAL_TYPE_ASC, RecordSortBy.CREATED_AT_ASC);
+
+        final var records = recordService.filter(userIdentity.getUserId(), filter);
+        data.meals = mainPageMealService.buildMealSections(records.items);
 
         return Templates.mainPage(data);
     }

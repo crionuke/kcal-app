@@ -1,7 +1,7 @@
 {#include base page='main-page'}
 {#title}{/title}
 {#content}
-<nav class="mb-3" aria-label="Day navigation">
+<nav class="mb-3">
     <ul class="nav nav-pills justify-content-center gap-2">
         <li class="nav-item">
             <a class="nav-link" href="/kcal/main-page?date={data.prevDay}">Previous</a>
@@ -14,5 +14,44 @@
         </li>
     </ul>
 </nav>
+
+<section class="row g-3">
+    {#for meal in data.meals}
+    <div class="col-12 col-md-6">
+        <div class="card rounded-4 shadow-lg">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="card-title mb-0">{meal.type}</h5>
+                    <a class="btn-icon" href="/kcal/new-product?date={data.thisDay}&meal={meal.type}">
+                        <i class="bi bi-plus-lg fs-5"></i>
+                    </a>
+                </div>
+
+                {#if meal.records.size > 0}
+                <div class="list-group list-group-flush">
+                    {#for record in meal.records}
+                    <a href="/kcal/edit-item?id={record.id}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                        <i class="bi bi-egg-fried food-ico flex-shrink-0" role="img"></i>
+                        <div class="flex-fill">
+                            <div class="fw-semibold">{record.product}</div>
+                            <div class="small text-secondary">
+                                Qty: {record.quantity.display()} · {record.energy.display()} kcal/unit
+                            </div>
+                        </div>
+                        <span class="fw-semibold">{record.total.display()}</span>
+                    </a>
+                    {/for}
+                </div>
+
+                <div class="d-flex justify-content-end subtotal">
+                    <span class="me-2 text-secondary">Subtotal</span>
+                    <strong>{meal.subtotal.display()}</strong>
+                </div>
+                {/if}
+            </div>
+        </div>
+    </div>
+    {/for}
+</section>
 {/content}
 {/include}

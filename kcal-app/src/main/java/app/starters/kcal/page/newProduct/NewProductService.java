@@ -44,7 +44,7 @@ public class NewProductService {
         final var newRecord = new NewRecord();
         newRecord.quantity = quantity;
         newRecord.dayDate = form.getDate();
-        newRecord.mealType = form.getMealType();
+        newRecord.mealType = form.getMeal();
 
         final var record = recordService.create(createdBy, product, newRecord);
 

@@ -22,8 +22,8 @@ public class NewProductForm {
     private LocalDate date;
 
     @NotNull
-    @FormParam("mealType")
-    private MealType mealType;
+    @FormParam("meal")
+    private MealType meal;
 
     @NotBlank
     @FormParam("title")

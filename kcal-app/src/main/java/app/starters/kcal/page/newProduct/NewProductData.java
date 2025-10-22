@@ -12,7 +12,7 @@ import java.util.List;
 public class NewProductData extends PageData {
 
     public LocalDate date;
-    public MealType mealType;
+    public MealType meal;
     public List<WeightUnit> weightUnits;
     public WeightUnit selectedWeightUnit;
     public List<ServingUnit> servingUnits;

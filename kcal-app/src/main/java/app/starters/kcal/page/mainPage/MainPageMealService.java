@@ -1,0 +1,54 @@
+package app.starters.kcal.page.mainPage;
+
+import app.starters.kcal.record.Record;
+import app.starters.schema.kcal.record.MealType;
+import jakarta.enterprise.context.ApplicationScoped;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@ApplicationScoped
+public class MainPageMealService {
+
+    public List<MainPageData.MealData> buildMealSections(final List<Record> records) {
+        final var recordsByMealType = records.stream()
+                .collect(Collectors.groupingBy(Record::getMealType));
+
+        final var mealSections = new ArrayList<MainPageData.MealData>();
+        for (final var mealType : MealType.values()) {
+            final var mealRecords = recordsByMealType.getOrDefault(mealType, List.of());
+            final var mealSection = buildMealSection(mealType, mealRecords);
+            mealSections.add(mealSection);
+        }
+
+        return mealSections;
+    }
+
+    MainPageData.MealData buildMealSection(final MealType mealType, final List<Record> records) {
+        final var mealSection = new MainPageData.MealData();
+        mealSection.type = mealType;
+        mealSection.records = records.stream()
+                .map(this::buildMealRecord)
+                .toList();
+        mealSection.subtotal = mealSection.records.stream()
+                .map(record -> record.total)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        return mealSection;
+    }
+
+    MainPageData.RecordData buildMealRecord(final Record record) {
+        final var product = record.getProduct();
+        final var mealRecord = new MainPageData.RecordData();
+        mealRecord.id = record.getId();
+        mealRecord.product = product.getTitle();
+        mealRecord.brand = product.getBrand();
+        mealRecord.quantity = record.getQuantity();
+        mealRecord.energy = product.getEnergy();
+        mealRecord.total = mealRecord.quantity.multiply(mealRecord.energy);
+
+        return mealRecord;
+    }
+}

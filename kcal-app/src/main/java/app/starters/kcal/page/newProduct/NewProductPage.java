@@ -42,12 +42,12 @@ public class NewProductPage {
     @GET
     @Produces(MediaType.TEXT_HTML)
     public TemplateInstance get(@NotNull @QueryParam("date") final LocalDate date,
-                                @NotNull @QueryParam("mealType") final MealType mealType) {
+                                @NotNull @QueryParam("meal") final MealType meal) {
         final var thisDay = date.atStartOfDay(userIdentity.getZone()).toOffsetDateTime();
 
         final var data = new NewProductData();
         data.date = thisDay.toLocalDate();
-        data.mealType = mealType;
+        data.meal = meal;
         data.weightUnits = Arrays.stream(WeightUnit.values()).toList();
         data.selectedWeightUnit = WeightUnit.GRAMS;
         data.servingUnits = Arrays.stream(ServingUnit.values()).toList();
