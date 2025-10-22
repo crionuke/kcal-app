@@ -60,6 +60,3 @@ kcal:
         max-age: ${ANONYMOUS_COOKIE_MAX_AGE:2592000}
         secure: ${ANONYMOUS_COOKIE_SECURE:true}
         secret: ${ANONYMOUS_COOKIE_SECRET}
-
-omgconsole:
-  service-url: ${OMG_SERVICE_URL}

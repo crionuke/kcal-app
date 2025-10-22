@@ -4,13 +4,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a multi-module Maven project for starters.app, containing multiple applications built with Quarkus 3.28.4 and
-Java 21. The project uses Lombok for reducing boilerplate code.
+This is a multi-module Maven project for starters.app, containing multiple applications built with Quarkus and Java 21.
+The project uses Lombok for reducing boilerplate code.
+
+### Technology Stack
+
+- Java 21
+- Quarkus 3.28.4
+- Lombok 1.18.38
+- REST with Jackson
+- Qute templating engine
+- PostgreSQL 17.6
+- Redis 8.2
+- Keycloak 26.2
 
 ### Modules
 
-- **core-service**: REST API backend service providing core functionality for user management. Manages Guest entities (user profiles for both anonymous and authenticated users), uses Flyway for database migrations, Panache for ORM, and OIDC-secured endpoints with role-based access control (`starters_app` role required)
-- **kcal-app**: A calorie tracking application with web UI (Qute templates), OIDC authentication via Keycloak, and REST client integration with core-service
+- **core-service**: Backend service providing core functionality. Manages Guest entities for anonymous users, uses
+  Flyway for database migrations, Panache for ORM, and OIDC-secured endpoints with role-based access control (
+  `starters_app` role required)
+- **kcal-app**: A calorie tracking application with web UI (Qute templates), OIDC authentication via Keycloak, and REST
+  client integration with core-service
 - **starters-schema**: Shared schema/models module used by applications, defining DTOs and API interfaces
 
 ## Development Commands
@@ -57,7 +71,7 @@ The project uses Docker Compose for local infrastructure. Two profiles are avail
 
 ### Localtesting Profile
 
-Starts all infrastructure services (PostgreSQL, Redis, Keycloak) for running applications locally:
+Starts all dependent infrastructure services (PostgreSQL, Redis, Keycloak) for running applications locally:
 
 ```bash
 ./localtesting.sh
@@ -71,7 +85,7 @@ This runs:
 
 ### Standalone Profile
 
-Similar to localtesting but for standalone deployments:
+Similar to localtesting but it starts all starters.app applications together with all dependent services:
 
 ```bash
 ./standalone.sh
@@ -82,51 +96,18 @@ Similar to localtesting but for standalone deployments:
 Connect to PostgreSQL:
 
 ```bash
-./psql.sh
+./psql_core.sh
+./psql_kcal.sh
 ```
 
 ### Stopping Services
 
 ```bash
 docker compose -f local-compose/compose.yaml --profile localtesting down -v
+docker compose -f local-compose/compose.yaml --profile standalone down -v
 ```
 
 ## Architecture Notes
-
-### Authentication & Authorization
-
-The application supports two authentication modes:
-
-#### OIDC Authentication (Default)
-- OIDC authentication via Keycloak
-- Keycloak realm configuration in `local-compose/starters-realm.json`
-- Role-based access using `realm_access/roles` claim path
-- Protected paths require authentication (e.g., `/kcal/*`)
-- Management endpoints (`/q/*`) are publicly accessible
-
-#### Anonymous Authentication (Optional)
-- Cookie-based anonymous sessions for unauthenticated users
-- HMAC-SHA256 signed cookies to prevent tampering
-- Anonymous users get unique UUID-based identifiers
-- When enabled, OIDC authentication takes precedence if present
-- Configuration via environment variables:
-  - `ANONYMOUS_AUTH_ENABLED` - enable/disable anonymous auth (default: false)
-  - `ANONYMOUS_COOKIE_NAME` - cookie name (default: anon-session)
-  - `ANONYMOUS_COOKIE_MAX_AGE` - cookie lifetime in seconds (default: 2592000 = 30 days)
-  - `ANONYMOUS_COOKIE_SECRET` - secret for HMAC signing (required when enabled)
-- Implementation in `app.starters.kcal.security` package:
-  - `AnonymousAuthenticationMechanism` - custom HTTP authentication mechanism
-  - `CookieSignatureService` - HMAC-SHA256 cookie signing/verification
-  - `AnonymousAuthConfig` - configuration properties
-
-### Database Setup
-
-PostgreSQL initialization creates separate schemas and users per application:
-
-- Keycloak: schema `keycloak`, user `keycloak`
-- kcal-app: schema `kcal`, user `kcal`
-
-Each user's `search_path` is set to their respective schema.
 
 ### Configuration Management
 
@@ -136,37 +117,70 @@ Quarkus applications use profile-based configuration:
 - `application-dev.yaml` - local development overrides
 - `application-test.yaml` - test configuration
 
-Key environment variables for kcal-app:
-
-- `AUTH_SERVER_URL`, `AUTH_REALM`, `AUTH_CLIENT_ID`, `AUTH_CLIENT_SECRET` - OIDC configuration
-- `OMG_SERVICE_URL` - external service URL
-- `LOG_LEVEL` - logging level (default: INFO)
-
 ### Module Dependencies
 
 - kcal-app depends on starters-schema
 - All modules inherit from apps-parent POM
 - Shared dependencies (Lombok, Quarkus core) are managed in parent POM
 
-### Build Artifacts
+### Authentication & Authorization
 
-The project uses:
+The application supports two authentication modes:
 
-- Jandex Maven plugin for CDI bean indexing
-- Quarkus Maven plugin for code generation and builds
-- Docker image building via `quarkus-container-image-docker`
-- Container images are tagged as `starters/kcal-app`
+#### OIDC Authentication (Default)
 
-## Technology Stack
+- OIDC authentication via Keycloak
+- Keycloak realm configuration in `local-compose/starters-realm.json`
+- Role-based access using `realm_access/roles` claim path
+- Protected paths require authentication (e.g., `/kcal/*`)
+- Management endpoints (`/q/*`) are publicly accessible
 
-- Java 21
-- Quarkus 3.28.4
-- Lombok 1.18.38
-- REST with Jackson
-- Qute templating engine
-- PostgreSQL 17.6
-- Redis 8.2
-- Keycloak 26.2
+#### Anonymous Authentication (Optional)
+
+- Cookie-based anonymous sessions for guest users
+- HMAC-SHA256 signed cookies to prevent tampering
+- Anonymous users get unique UUID-based identifiers
+- When enabled, OIDC authentication takes precedence if present
+
+## Implementation Guides
+
+### Adding a New Entity to the Project
+
+Use the following classes as examples of what needs to be done to add a new entity.
+
+- [NewProduct.java](starters-schema/src/main/java/app/starters/schema/kcal/product/NewProduct.java)
+- [ProductDto.java](starters-schema/src/main/java/app/starters/schema/kcal/product/ProductDto.java)
+- [Product.java](kcal-app/src/main/java/app/starters/kcal/product/Product.java)
+- [ProductNotFound.java](kcal-app/src/main/java/app/starters/kcal/product/ProductNotFound.java)
+- [ProductParamConverter.java](kcal-app/src/main/java/app/starters/kcal/product/ProductParamConverter.java)
+- [ProductRepository.java](kcal-app/src/main/java/app/starters/kcal/product/ProductRepository.java)
+- [ProductService.java](kcal-app/src/main/java/app/starters/kcal/product/ProductService.java)
+
+### Implement entity filter mechanism
+
+Use the following classes as examples of what needs to be done to add an entity filter.
+
+- [ProductFilter.java](starters-schema/src/main/java/app/starters/schema/kcal/product/ProductFilter.java)
+- [ProductSortBy.java](starters-schema/src/main/java/app/starters/schema/kcal/product/ProductSortBy.java)
+- [ProductAuthorizationFilter.java](kcal-app/src/main/java/app/starters/kcal/product/ProductAuthorizationFilter.java)
+- [ProductFilterRepository.java](kcal-app/src/main/java/app/starters/kcal/product/ProductFilterRepository.java)
+
+### Adding a New Plain Page
+
+Use the following classes as examples of what needs to be done to add a new page.
+
+- [MainPage.java](kcal-app/src/main/java/app/starters/kcal/page/mainPage/MainPage.java)
+- [MainPageData.java](kcal-app/src/main/java/app/starters/kcal/page/mainPage/MainPageData.java)
+- [mainPage.html](kcal-app/src/main/resources/templates/MainPage/mainPage.html)
+
+### Adding a New Form-Based Page
+
+Use the following classes as examples of what needs to be done to add a new page.
+
+- [NewProductData.java](kcal-app/src/main/java/app/starters/kcal/page/newProduct/NewProductData.java)
+- [NewProductForm.java](kcal-app/src/main/java/app/starters/kcal/page/newProduct/NewProductForm.java)
+- [NewProductPage.java](kcal-app/src/main/java/app/starters/kcal/page/newProduct/NewProductPage.java)
+- [newProduct.html](kcal-app/src/main/resources/templates/NewProductPage/newProduct.html)
 
 ## Java Coding Best Practices
 
@@ -179,7 +193,8 @@ The project uses:
 
 2. **Configuration Values**
    - Never set default values using `@WithDefault` in configuration interfaces
-   - All configuration values must be explicitly set in YAML files (application.yaml, application-dev.yaml, application-test.yaml)
+   - All configuration values must be explicitly set in YAML files (application.yaml, application-dev.yaml,
+     application-test.yaml)
    - Use environment variable placeholders in application.yaml with defaults if needed
    - Dev and test profiles should have concrete values, not rely on annotations
 
@@ -197,11 +212,8 @@ The project uses:
 
 5. **Framework APIs**
    - Always prefer framework-provided APIs over manual implementation
-   - Use Vert.x `context.request().getCookie(name)` instead of manual cookie header parsing
    - Leverage built-in utilities for common operations
 
 6. **YAML Configuration**
    - Proper indentation (2 spaces per level)
    - No trailing colons in environment variable placeholders
-   - Correct: `secret: ${ANONYMOUS_COOKIE_SECRET}`
-   - Incorrect: `secret: ${ANONYMOUS_COOKIE_SECRET:}`

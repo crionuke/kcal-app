@@ -56,8 +56,7 @@ public class AnonymousAuthentication implements HttpAuthenticationMechanism {
             return Uni.createFrom().nullItem();
         }
 
-        if (hasAuthentication(context)) {
-            log.debug("OIDC authentication detected, skipping anonymous auth");
+        if (isOIDC(context)) {
             return Uni.createFrom().nullItem();
         }
 
@@ -111,7 +110,7 @@ public class AnonymousAuthentication implements HttpAuthenticationMechanism {
         return Uni.createFrom().nullItem();
     }
 
-    private boolean hasAuthentication(final RoutingContext context) {
+    private boolean isOIDC(final RoutingContext context) {
         final var authHeader = context.request().getHeader(HttpHeaders.AUTHORIZATION);
         if (authHeader != null) {
             return true;
