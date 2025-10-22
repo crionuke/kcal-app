@@ -28,7 +28,7 @@ import java.util.Arrays;
 @Slf4j
 @RequestScoped
 @AllArgsConstructor
-@Path("/kcal/new-product")
+@Path("/kcal/add-product/new-product")
 public class NewProductPage {
 
     final UserIdentity userIdentity;

@@ -18,7 +18,7 @@
 
         <ul class="nav nav-tabs" id="addItemTabs">
             <li class="nav-item">
-                <a class="nav-link active" href="/kcal/add-product/new-product">New Product</a>
+                <a class="nav-link active disabled" href="/kcal/add-product/new-product">New Product</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="/kcal/add-product/recent-records?date={data.date}&meal={data.meal}">Recent</a>
@@ -29,7 +29,7 @@
         </ul>
 
         <div class="pt-3">
-            <form class="needs-validation" novalidate action="/kcal/new-product" method="post">
+            <form class="needs-validation" novalidate action="/kcal/add-product/new-product" method="post">
                     <input type="hidden" name="date" value="{data.date}">
                     <input type="hidden" name="meal" value="{data.meal}">
 
