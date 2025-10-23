@@ -2,11 +2,9 @@ package app.starters.kcal.page.newRecord;
 
 import app.starters.schema.kcal.record.MealType;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 import jakarta.ws.rs.FormParam;
 import lombok.Data;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Data
@@ -24,8 +22,6 @@ public class NewRecordForm {
     @FormParam("productId")
     private Long productId;
 
-    @NotNull
-    @Positive
     @FormParam("quantity")
-    private BigDecimal quantity;
+    private String quantity;
 }

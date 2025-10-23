@@ -17,6 +17,16 @@
         </div>
 
         <div class="pt-3">
+            {#if data.errors}
+            <div class="alert alert-danger" role="alert">
+                <ul class="mb-0">
+                    {#for error in data.errors}
+                    <li>{error}</li>
+                    {/for}
+                </ul>
+            </div>
+            {/if}
+
             <form class="needs-validation" novalidate action="/kcal/add-product/new-record" method="post">
                 <input type="hidden" name="date" value="{data.date}">
                 <input type="hidden" name="meal" value="{data.meal}">
@@ -40,7 +50,7 @@
 
                     <div class="col-12">
                         <label class="form-label" for="quantity">Quantity <span class="text-danger">*</span></label>
-                        <input id="quantity" name="quantity" type="number" class="form-control no-spin" min="0" step="0.01" value="{data.quantity.display()}" required />
+                        <input id="quantity" name="quantity" type="text" class="form-control" value="{data.quantity}" required />
                         <div class="invalid-feedback">Please enter a quantity.</div>
                     </div>
                 </div>

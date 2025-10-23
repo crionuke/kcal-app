@@ -11,6 +11,13 @@ public class NewProductData extends PageData {
 
     public LocalDate date;
     public MealType meal;
+    public String title;
+    public String energy;
     public List<EnergyBase> energyBases;
     public EnergyBase selectedEnergyBase;
+    public String brand;
+    public String carbs;
+    public String proteins;
+    public String fats;
+    public List<NewProductError> errors;
 }

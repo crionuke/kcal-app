@@ -29,6 +29,16 @@
         </ul>
 
         <div class="pt-3">
+            {#if data.errors}
+            <div class="alert alert-danger" role="alert">
+                <ul class="mb-0">
+                    {#for error in data.errors}
+                    <li>{error}</li>
+                    {/for}
+                </ul>
+            </div>
+            {/if}
+
             <form class="needs-validation" novalidate action="/kcal/add-product/new-product" method="post">
                     <input type="hidden" name="date" value="{data.date}">
                     <input type="hidden" name="meal" value="{data.meal}">
@@ -38,16 +48,16 @@
                             <div class="row g-3">
                                 <div class="col-12">
                                     <label class="form-label" for="title">Title <span class="text-danger">*</span></label>
-                                    <input id="title" name="title" type="text" class="form-control" placeholder="e.g., Greek yogurt, plain" required />
+                                    <input id="title" name="title" type="text" class="form-control" value="{data.title}" placeholder="e.g., Greek yogurt, plain" required />
                                     <div class="invalid-feedback">Please enter a title.</div>
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label" for="brand">Brand</label>
-                                    <input id="brand" name="brand" type="text" class="form-control" placeholder="e.g., Chobani" />
+                                    <input id="brand" name="brand" type="text" class="form-control" value="{data.brand}" placeholder="e.g., Chobani" />
                                 </div>
                                 <div class="col-6">
                                     <label class="form-label" for="energy">Energy <span class="text-danger">*</span></label>
-                                    <input id="energy" name="energy" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" required />
+                                    <input id="energy" name="energy" type="text" class="form-control" value="{data.energy}" placeholder="0" required />
                                     <div class="invalid-feedback">Please provide kcal.</div>
                                 </div>
                                 <div class="col-6">
@@ -70,15 +80,15 @@
                             <div class="row g-3">
                                 <div class="col-12">
                                     <label class="form-label" for="carbs">Carbs (g)</label>
-                                    <input id="carbs" name="carbs" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" />
+                                    <input id="carbs" name="carbs" type="text" class="form-control" value="{data.carbs}" placeholder="0" />
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label" for="proteins">Protein (g)</label>
-                                    <input id="proteins" name="proteins" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" />
+                                    <input id="proteins" name="proteins" type="text" class="form-control" value="{data.proteins}" placeholder="0" />
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label" for="fats">Fats (g)</label>
-                                    <input id="fats" name="fats" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" />
+                                    <input id="fats" name="fats" type="text" class="form-control" value="{data.fats}" placeholder="0" />
                                 </div>
                             </div>
                         </div>

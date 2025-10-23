@@ -2,13 +2,10 @@ package app.starters.kcal.page.newProduct;
 
 import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.record.MealType;
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.FormParam;
 import lombok.Data;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Data
@@ -22,14 +19,11 @@ public class NewProductForm {
     @FormParam("meal")
     private MealType meal;
 
-    @NotBlank
     @FormParam("title")
     private String title;
 
-    @NotNull
-    @DecimalMin("0")
     @FormParam("energy")
-    private BigDecimal energy;
+    private String energy;
 
     @NotNull
     @FormParam("base")
@@ -38,15 +32,12 @@ public class NewProductForm {
     @FormParam("brand")
     private String brand;
 
-    @DecimalMin("0")
     @FormParam("carbs")
-    private BigDecimal carbs;
+    private String carbs;
 
-    @DecimalMin("0")
     @FormParam("proteins")
-    private BigDecimal proteins;
+    private String proteins;
 
-    @DecimalMin("0")
     @FormParam("fats")
-    private BigDecimal fats;
+    private String fats;
 }

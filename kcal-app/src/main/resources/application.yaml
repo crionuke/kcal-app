@@ -39,6 +39,9 @@ quarkus:
   rest-client:
     core-service:
       url: ${CORE_SERVICE_URL}
+  redis:
+    hosts: ${REDIS_HOST:redis://localhost:6379}
+    timeout: ${REDIS_TIMEOUT:10s}
   http:
     auth:
       permission:

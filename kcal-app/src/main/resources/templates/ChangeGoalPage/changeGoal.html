@@ -17,13 +17,23 @@
         </div>
 
         <div class="pt-3">
+            {#if data.errors}
+            <div class="alert alert-danger" role="alert">
+                <ul class="mb-0">
+                    {#for error in data.errors}
+                    <li>{error}</li>
+                    {/for}
+                </ul>
+            </div>
+            {/if}
+
             <form class="needs-validation" novalidate action="/kcal/change-goal" method="post">
                 <input type="hidden" name="date" value="{data.date}">
 
                 <div class="row g-3">
                     <div class="col-12">
                         <label class="form-label" for="goalValue">Goal Value (kcal) <span class="text-danger">*</span></label>
-                        <input id="goalValue" name="goalValue" type="number" class="form-control no-spin" min="0" step="0.01" value="{data.currentGoal.display()}" placeholder="Enter goal value" required />
+                        <input id="goalValue" name="goalValue" type="text" class="form-control" value="{data.goalValue}" placeholder="Enter goal value" required />
                         <div class="invalid-feedback">Please enter a goal value.</div>
                     </div>
                 </div>

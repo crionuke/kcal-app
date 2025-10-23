@@ -22,6 +22,9 @@ quarkus:
   rest-client:
     core-service:
       url: http://localhost:8003
+  redis:
+    hosts: redis://localhost:6379
+    timeout: 10s
 kcal:
   auth:
     anonymous:
