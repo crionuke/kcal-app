@@ -34,13 +34,13 @@
                 {#if data.products.size > 0}
                 <div class="list-group">
                     {#for product in data.products}
-                    <a href="/kcal/add-product/new-record?date={data.date}&meal={data.meal}&product={product.id}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <a href="/kcal/add-product/new-record?date={data.date}&meal={data.meal}&productId={product.id}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                         <span>
                             <span class="fw-semibold">{product.title}</span>
                             <span class="text-secondary small ms-2">
                                 {#if product.brand}{product.brand} · {/if}
                                 {#if product.weight}{product.weight.display()} {product.weightUnit}{/if}
-                                {#if product.servings} · {product.servings.display()} {product.servingUnit}{/if}
+                                {#if product.servings} · {product.servings} {product.servingUnit}{/if}
                                 {#if product.volume} · {product.volume.display()} {product.volumeUnit}{/if}
                             </span>
                         </span>
