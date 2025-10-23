@@ -1,6 +1,8 @@
 package app.starters.kcal.product;
 
+import app.starters.schema.common.PageResponse;
 import app.starters.schema.kcal.product.NewProduct;
+import app.starters.schema.kcal.product.ProductSearch;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
@@ -13,6 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 public class ProductService {
 
     final ProductRepository productRepository;
+    final ProductSearchRepository productSearchRepository;
 
     public Product getById(final Long id) {
         return productRepository.findByIdRequired(id);
@@ -38,5 +41,9 @@ public class ProductService {
         productRepository.persist(product);
         log.info("Created new product: {}", product);
         return product;
+    }
+
+    public PageResponse<Product> search(final ProductSearch search) {
+        return productSearchRepository.search(search);
     }
 }

@@ -20,8 +20,11 @@ create table kcal_product (
     volume_unit text,
     carbs numeric(21, 4),
     proteins numeric(21, 4),
-    fats numeric(21, 4)
+    fats numeric(21, 4),
+    search_vector tsvector generated always as (to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(brand, ''))) stored
 );
+
+create index kcal_product_search_vector_idx on kcal_product using gin(search_vector);
 
 create table kcal_record (
     id bigint primary key default nextval('kcal_slow_seq'),
