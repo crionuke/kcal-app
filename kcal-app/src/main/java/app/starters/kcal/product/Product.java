@@ -1,10 +1,8 @@
 package app.starters.kcal.product;
 
 import app.starters.kcal.entity.BaseEntity;
+import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.product.ProductDto;
-import app.starters.schema.kcal.product.ServingUnit;
-import app.starters.schema.kcal.product.VolumeUnit;
-import app.starters.schema.kcal.product.WeightUnit;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -33,29 +31,12 @@ public class Product extends BaseEntity {
     @Column(nullable = false, precision = 21, scale = 4)
     private BigDecimal energy;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EnergyBase base;
+
     @Column
     private String brand;
-
-    @Column(precision = 21, scale = 4)
-    private BigDecimal weight;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "weight_unit")
-    private WeightUnit weightUnit;
-
-    @Column
-    private Integer servings;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "serving_unit")
-    private ServingUnit servingUnit;
-
-    @Column(precision = 21, scale = 4)
-    private BigDecimal volume;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "volume_unit")
-    private VolumeUnit volumeUnit;
 
     @Column(precision = 21, scale = 4)
     private BigDecimal carbs;
@@ -75,13 +56,8 @@ public class Product extends BaseEntity {
         dto.deleted = getDeleted();
         dto.title = title;
         dto.energy = energy;
+        dto.base = base;
         dto.brand = brand;
-        dto.weight = weight;
-        dto.weightUnit = weightUnit;
-        dto.servings = servings;
-        dto.servingUnit = servingUnit;
-        dto.volume = volume;
-        dto.volumeUnit = volumeUnit;
         dto.carbs = carbs;
         dto.proteins = proteins;
         dto.fats = fats;

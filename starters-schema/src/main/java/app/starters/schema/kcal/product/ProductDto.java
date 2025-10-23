@@ -20,12 +20,7 @@ public class ProductDto {
     public String title;
     public String brand;
     public BigDecimal energy;
-    public BigDecimal weight;
-    public WeightUnit weightUnit;
-    public Integer servings;
-    public ServingUnit servingUnit;
-    public BigDecimal volume;
-    public VolumeUnit volumeUnit;
+    public EnergyBase base;
     public BigDecimal carbs;
     public BigDecimal proteins;
     public BigDecimal fats;

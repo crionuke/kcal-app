@@ -60,12 +60,7 @@ public class SearchProductsPage {
                         productData.title = product.getTitle();
                         productData.brand = product.getBrand();
                         productData.energy = product.getEnergy();
-                        productData.weight = product.getWeight();
-                        productData.weightUnit = product.getWeightUnit();
-                        productData.servings = product.getServings();
-                        productData.servingUnit = product.getServingUnit();
-                        productData.volume = product.getVolume();
-                        productData.volumeUnit = product.getVolumeUnit();
+                        productData.base = product.getBase();
                         return productData;
                     })
                     .toList();

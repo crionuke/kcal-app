@@ -1,11 +1,8 @@
 package app.starters.kcal.page.newProduct;
 
-import app.starters.schema.kcal.product.ServingUnit;
-import app.starters.schema.kcal.product.VolumeUnit;
-import app.starters.schema.kcal.product.WeightUnit;
+import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.record.MealType;
 import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.FormParam;
@@ -34,29 +31,12 @@ public class NewProductForm {
     @FormParam("energy")
     private BigDecimal energy;
 
+    @NotNull
+    @FormParam("base")
+    private EnergyBase base;
+
     @FormParam("brand")
     private String brand;
-
-    @DecimalMin(value = "0", inclusive = false)
-    @FormParam("weight")
-    private BigDecimal weight;
-
-    @FormParam("weightUnit")
-    private WeightUnit weightUnit;
-
-    @Min(1)
-    @FormParam("servings")
-    private Integer servings;
-
-    @FormParam("servingUnit")
-    private ServingUnit servingUnit;
-
-    @DecimalMin(value = "0", inclusive = false)
-    @FormParam("volume")
-    private BigDecimal volume;
-
-    @FormParam("volumeUnit")
-    private VolumeUnit volumeUnit;
 
     @DecimalMin("0")
     @FormParam("carbs")

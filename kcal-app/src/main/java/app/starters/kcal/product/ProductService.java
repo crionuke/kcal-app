@@ -28,12 +28,7 @@ public class ProductService {
         product.setTitle(newProduct.title);
         product.setBrand(newProduct.brand);
         product.setEnergy(newProduct.energy);
-        product.setWeight(newProduct.weight);
-        product.setWeightUnit(newProduct.weightUnit);
-        product.setServings(newProduct.servings);
-        product.setServingUnit(newProduct.servingUnit);
-        product.setVolume(newProduct.volume);
-        product.setVolumeUnit(newProduct.volumeUnit);
+        product.setBase(newProduct.base);
         product.setCarbs(newProduct.carbs);
         product.setProteins(newProduct.proteins);
         product.setFats(newProduct.fats);

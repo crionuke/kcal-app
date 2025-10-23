@@ -39,9 +39,7 @@
                             <span class="fw-semibold">{product.title}</span>
                             <span class="text-secondary small ms-2">
                                 {#if product.brand}{product.brand} · {/if}
-                                {#if product.weight}{product.weight.display()} {product.weightUnit}{/if}
-                                {#if product.servings} · {product.servings} {product.servingUnit}{/if}
-                                {#if product.volume} · {product.volume.display()} {product.volumeUnit}{/if}
+                                {product.base}
                             </span>
                         </span>
                         <span class="fw-semibold">{product.energy.display()} kcal</span>

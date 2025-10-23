@@ -47,6 +47,22 @@
                         </div>
 
                         <div class="col-6 col-md-4">
+                            <label class="form-label" for="base">Energy Base <span class="text-danger">*</span></label>
+                            <select id="base" name="base" class="form-select" required>
+                                {#for base in data.energyBases}
+                                    {#if base == data.selectedEnergyBase }
+                                        <option value="{base.name()}" selected>{base.name()}</option>
+                                    {#else}
+                                        <option value="{base.name()}">{base.name()}</option>
+                                    {/if}
+                                {/for}
+                            </select>
+                            <div class="invalid-feedback">Please select an energy base.</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-0">
+                        <div class="col-12 col-md-4">
                             <label class="form-label" for="brand">Brand</label>
                             <input id="brand" name="brand" type="text" class="form-control" placeholder="e.g., Chobani" />
                         </div>
@@ -54,69 +70,11 @@
 
                     <div class="d-flex align-items-center my-3">
                         <div class="flex-grow-1 border-top"></div>
-                        <div class="px-2 text-secondary small text-uppercase">Details</div>
+                        <div class="px-2 text-secondary small text-uppercase">Macronutrients</div>
                         <div class="flex-grow-1 border-top"></div>
                     </div>
 
                     <div class="row g-3">
-                        <div class="col-6 col-md-3">
-                            <label class="form-label" for="weight">Weight</label>
-                            <input id="weight" name="weight" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="e.g., 150" />
-                        </div>
-
-                        <div class="col-6 col-md-3">
-                            <label class="form-label" for="weightUnit">Weight unit</label>
-                            <select id="weightUnit" name="weightUnit" class="form-select">
-                                {#for unit in data.weightUnits}
-                                    {#if unit == data.selectedWeightUnit }
-                                        <option value="{unit.name()}" selected>{unit.name()}</option>
-                                    {#else}
-                                        <option value="{unit.name()}">{unit.name()}</option>
-                                    {/if}
-                                {/for}
-                            </select>
-                        </div>
-
-                        <div class="col-6 col-md-3">
-                            <label class="form-label" for="servings">Servings</label>
-                            <input id="servings" name="servings" type="number" class="form-control no-spin" min="1" step="1" placeholder="e.g., 1" />
-                        </div>
-
-                        <div class="col-6 col-md-3">
-                            <label class="form-label" for="servingUnit">Serving unit</label>
-                            <select id="servingUnit" name="servingUnit" class="form-select">
-                                {#for unit in data.servingUnits}
-                                    {#if unit == data.selectedServingUnit }
-                                        <option value="{unit.name()}" selected>{unit.name()}</option>
-                                    {#else}
-                                        <option value="{unit.name()}">{unit.name()}</option>
-                                    {/if}
-                                {/for}
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="row g-3 mt-0">
-                        <div class="col-6 col-md-6">
-                            <label class="form-label" for="volume">Volume</label>
-                            <input id="volume" name="volume" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" />
-                        </div>
-
-                        <div class="col-6 col-md-6">
-                            <label class="form-label" for="volumeUnit">Volume unit</label>
-                            <select id="volumeUnit" name="volumeUnit" class="form-select">
-                                {#for unit in data.volumeUnits}
-                                    {#if unit == data.selectedVolumeUnit }
-                                        <option value="{unit.name()}"selected>{unit.name()}</option>
-                                    {#else}
-                                        <option value="{unit.name()}">{unit.name()}</option>
-                                    {/if}
-                                {/for}
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="row g-3 mt-0">
                         <div class="col-4 col-md-4">
                             <label class="form-label" for="carbs">Carbs (g)</label>
                             <input id="carbs" name="carbs" type="number" class="form-control no-spin" min="0" step="0.01" placeholder="0" />

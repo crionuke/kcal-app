@@ -1,9 +1,7 @@
 package app.starters.kcal.page.searchProducts;
 
 import app.starters.kcal.page.PageData;
-import app.starters.schema.kcal.product.ServingUnit;
-import app.starters.schema.kcal.product.VolumeUnit;
-import app.starters.schema.kcal.product.WeightUnit;
+import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.record.MealType;
 
 import java.math.BigDecimal;
@@ -22,11 +20,6 @@ public class SearchProductsData extends PageData {
         public String title;
         public String brand;
         public BigDecimal energy;
-        public BigDecimal weight;
-        public WeightUnit weightUnit;
-        public Integer servings;
-        public ServingUnit servingUnit;
-        public BigDecimal volume;
-        public VolumeUnit volumeUnit;
+        public EnergyBase base;
     }
 }
