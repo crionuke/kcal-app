@@ -7,7 +7,7 @@
             <a class="nav-link" href="/kcal/main-page?date={data.prevDay}">Previous</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link active disabled" href="/kcal/main-page?date={data.thisDay}">{data.thisDay}</a>
+            <a class="nav-link active" href="/kcal/main-page">{data.thisDay}</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href="/kcal/main-page?date={data.nextDay}">Next</a>
@@ -23,8 +23,8 @@
             <div class="input-group">
                 <span class="input-group-text">kcal</span>
                 <input id="consumedGoal" type="text" class="form-control no-spin mono-nums"
-                       value="{data.stats.consumed.display()} / {data.stats.dailyGoal.display()}" readonly aria-label="Consumed out of daily goal in kilocalories" />
-                <a href="/kcal/change-goal?date={data.thisDay}" class="btn btn-outline-secondary" title="Change daily goal">
+                       value="{data.stats.consumed.display()} / {data.stats.dailyGoal.display()}" disabled aria-label="Consumed out of daily goal in kilocalories" />
+                <a href="/kcal/change-goal?date={data.thisDay}" class="btn btn-outline-primary" title="Change daily goal">
                     <i class="bi bi-pencil"></i>
                 </a>
             </div>
@@ -36,7 +36,7 @@
             <div class="input-group">
                 <span class="input-group-text">kcal</span>
                 <input id="remaining" type="number" class="form-control text-success no-spin mono-nums"
-                       value="{data.stats.remaining.display()}" readonly aria-label="Remaining calories" />
+                       value="{data.stats.remaining.display()}" disabled aria-label="Remaining calories" />
             </div>
             <small class="text-muted">≈ {data.stats.remainingPercent.display()}% remaining</small>
         </div>

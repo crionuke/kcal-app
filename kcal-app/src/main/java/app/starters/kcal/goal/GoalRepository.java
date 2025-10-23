@@ -35,7 +35,7 @@ public class GoalRepository implements PanacheRepository<Goal> {
     }
 
     public Optional<Goal> findLatestForDay(final String createdBy, final LocalDate dayDate) {
-        return find("createdBy = ?1 and dayDate <= ?2 and deleted = false order by createdAt desc", createdBy, dayDate)
+        return find("createdBy = ?1 and dayDate <= ?2 and deleted = false order by dayDate desc", createdBy, dayDate)
                 .firstResultOptional();
     }
 }
