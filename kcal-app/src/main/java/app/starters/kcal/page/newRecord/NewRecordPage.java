@@ -3,6 +3,7 @@ package app.starters.kcal.page.newRecord;
 import app.starters.kcal.product.ProductService;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
+import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.record.MealType;
 import app.starters.schema.kcal.record.NewRecord;
 import io.quarkus.qute.CheckedTemplate;
@@ -68,7 +69,9 @@ public class NewRecordPage {
             final var product = productService.getById(productId);
             data.product = product.getTitle();
             data.productId = product.getId();
-            data.quantity = calculateQuantity(product);
+            data.quantity = product.getBase().equals(EnergyBase.TOTAL) ?
+                    new BigDecimal(1) :
+                    new BigDecimal(100);
         }
 
         return Templates.newRecord(data);
@@ -83,21 +86,5 @@ public class NewRecordPage {
 
         recordService.create(userIdentity.getUserId(), form.getProductId(), newRecord);
         return Response.seeOther(URI.create("/kcal/main-page?date=" + form.getDate())).build();
-    }
-
-    private BigDecimal calculateQuantity(final app.starters.kcal.product.Product product) {
-        if (product.getServings() != null && product.getServings() > 0) {
-            return BigDecimal.ONE;
-        }
-
-        if (product.getWeight() != null && product.getWeight().compareTo(BigDecimal.ZERO) > 0) {
-            return product.getWeight();
-        }
-
-        if (product.getVolume() != null && product.getVolume().compareTo(BigDecimal.ZERO) > 0) {
-            return product.getVolume();
-        }
-
-        return new BigDecimal("1");
     }
 }
