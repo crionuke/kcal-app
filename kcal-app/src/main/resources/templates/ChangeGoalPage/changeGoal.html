@@ -1,0 +1,41 @@
+{#include base page='change-goal'}
+{#title}Change Goal{/title}
+{#content}
+<style>
+    .no-spin::-webkit-outer-spin-button,
+    .no-spin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .no-spin[type="number"] { -moz-appearance: textfield; }
+</style>
+
+<div class="card rounded-4 shadow-sm">
+    <div class="card-body p-3 p-md-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h4 mb-0">Change Goal</h1>
+            <a class="btn-icon" href="/kcal/main-page?date={data.date}">
+                <i class="bi bi-x-lg fs-5"></i>
+            </a>
+        </div>
+
+        <div class="pt-3">
+            <form class="needs-validation" novalidate action="/kcal/change-goal" method="post">
+                <input type="hidden" name="date" value="{data.date}">
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label" for="goalValue">Goal Value (kcal) <span class="text-danger">*</span></label>
+                        <input id="goalValue" name="goalValue" type="number" class="form-control no-spin" min="0" step="0.01" value="{data.currentGoal.display()}" placeholder="Enter goal value" required />
+                        <div class="invalid-feedback">Please enter a goal value.</div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <a href="/kcal/main-page?date={data.date}" class="btn btn-secondary">Close</a>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{/content}
+{/include}

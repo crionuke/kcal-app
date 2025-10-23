@@ -24,7 +24,7 @@
                 <span class="input-group-text">kcal</span>
                 <input id="consumedGoal" type="text" class="form-control no-spin mono-nums"
                        value="{data.stats.consumed.display()} / {data.stats.dailyGoal.display()}" readonly aria-label="Consumed out of daily goal in kilocalories" />
-                <a href="#" class="btn btn-outline-secondary" title="Change daily goal">
+                <a href="/kcal/change-goal?date={data.thisDay}" class="btn btn-outline-secondary" title="Change daily goal">
                     <i class="bi bi-pencil"></i>
                 </a>
             </div>
