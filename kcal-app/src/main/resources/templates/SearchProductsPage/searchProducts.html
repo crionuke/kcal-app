@@ -30,30 +30,28 @@
                 <button class="btn btn-outline-primary" type="submit">{common:search}</button>
             </form>
 
-            {#if data.phrase != null && !data.phrase.isBlank()}
-                {#if data.products.size > 0}
-                <div class="list-group">
-                    {#for product in data.products}
-                    <a href="/kcal/add-product/new-record?date={data.date}&meal={data.meal}&productId={product.id}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                        <span>
-                            <span class="fw-semibold">{product.title}</span>
-                            <span class="text-secondary small ms-2">
-                                {#if product.brand}{product.brand} · {/if}
-                                {product.base}
-                            </span>
+            {#if data.products.size > 0}
+            <div class="list-group">
+                {#for product in data.products}
+                <a href="/kcal/add-product/new-record?date={data.date}&meal={data.meal}&productId={product.id}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <span>
+                        <span class="fw-semibold">{product.title}</span>
+                        <span class="text-secondary small ms-2">
+                            {#if product.brand}{product.brand} · {/if}
+                            {product.base}
                         </span>
-                        <span class="fw-semibold">{product.energy.display()} {mainPage:kcal}</span>
-                    </a>
-                    {/for}
-                </div>
-                {#else}
-                <div class="text-center text-secondary py-5">
-                    <p class="mb-0">{searchProducts:noProductsFound(data.phrase)}</p>
-                </div>
-                {/if}
+                    </span>
+                    <span class="fw-semibold">{product.energy.display()} {mainPage:kcal}</span>
+                </a>
+                {/for}
+            </div>
             {#else}
             <div class="text-center text-secondary py-5">
+                {#if data.phrase != null && !data.phrase.isBlank()}
+                <p class="mb-0">{searchProducts:noProductsFound(data.phrase)}</p>
+                {#else}
                 <p class="mb-0">{searchProducts:enterSearchPhrase}</p>
+                {/if}
             </div>
             {/if}
         </div>

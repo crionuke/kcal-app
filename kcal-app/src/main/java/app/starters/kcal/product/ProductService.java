@@ -2,6 +2,7 @@ package app.starters.kcal.product;
 
 import app.starters.schema.common.PageResponse;
 import app.starters.schema.kcal.product.NewProduct;
+import app.starters.schema.kcal.product.ProductFilter;
 import app.starters.schema.kcal.product.ProductIcon;
 import app.starters.schema.kcal.product.ProductSearch;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -19,6 +20,7 @@ public class ProductService {
 
     final ProductRepository productRepository;
     final ProductSearchRepository productSearchRepository;
+    final ProductFilterRepository productFilterRepository;
 
     public Product getById(final Long id) {
         return productRepository.findByIdRequired(id);
@@ -50,5 +52,11 @@ public class ProductService {
 
     public PageResponse<Product> search(final ProductSearch search) {
         return productSearchRepository.search(search);
+    }
+
+    public PageResponse<Product> filter(final String createdBy, final ProductFilter filter) {
+        final var authorizationFilter = new ProductAuthorizationFilter();
+        authorizationFilter.createdBy = createdBy;
+        return productFilterRepository.filter(filter, authorizationFilter);
     }
 }
