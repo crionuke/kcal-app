@@ -50,11 +50,11 @@ quarkus:
         management:
           paths: /q/*
           policy: permit
-        root:
-          paths: /kcal
-          policy: permit
-        console:
+        pages:
           paths: /kcal/*
+          policy: permit
+        login:
+          paths: /kcal/login
           policy: authenticated
 kcal:
   guests:

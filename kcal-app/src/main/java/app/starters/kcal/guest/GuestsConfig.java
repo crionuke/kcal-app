@@ -1,4 +1,4 @@
-package app.starters.kcal.security;
+package app.starters.kcal.guest;
 
 import io.smallrye.config.ConfigMapping;
 import jakarta.validation.constraints.NotBlank;

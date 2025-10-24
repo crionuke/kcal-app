@@ -1,4 +1,4 @@
-package app.starters.kcal.security;
+package app.starters.kcal.guest;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.AllArgsConstructor;
@@ -12,13 +12,13 @@ import java.util.Base64;
 
 @ApplicationScoped
 @AllArgsConstructor
-public class GuestCookieService {
+public class GuestService {
     private static final String HMAC_ALGORITHM = "HmacSHA256";
     private static final String DELIMITER = ".";
 
     final GuestsConfig config;
 
-    public String sign(final String value) {
+    public String signCookie(final String value) {
         final var secret = config.cookie().secret();
 
         try {
@@ -35,7 +35,7 @@ public class GuestCookieService {
         }
     }
 
-    public String verify(final String signedValue) {
+    public String verifyCookie(final String signedValue) {
         if (signedValue == null || !signedValue.contains(DELIMITER)) {
             throw new IllegalArgumentException("Invalid value format");
         }
@@ -44,7 +44,7 @@ public class GuestCookieService {
         final var value = signedValue.substring(0, lastDelimiterIndex);
         final var signature = signedValue.substring(lastDelimiterIndex + 1);
 
-        final var expectedSignedValue = sign(value);
+        final var expectedSignedValue = signCookie(value);
         final var expectedDelimiterIndex = expectedSignedValue.lastIndexOf(DELIMITER);
         final var expectedSignature = expectedSignedValue.substring(expectedDelimiterIndex + 1);
 

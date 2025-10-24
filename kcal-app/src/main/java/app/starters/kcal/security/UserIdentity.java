@@ -1,30 +1,46 @@
 package app.starters.kcal.security;
 
+import app.starters.kcal.guest.GuestContext;
 import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.enterprise.context.RequestScoped;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import java.time.ZoneId;
 
+@Slf4j
 @RequestScoped
 @AllArgsConstructor
 public class UserIdentity {
 
     final SecurityIdentity securityIdentity;
+    final GuestContext guestContext;
 
     public String getUserId() {
-        return securityIdentity.getPrincipal().getName();
+        if (securityIdentity.isAnonymous()) {
+            return guestContext.getUid();
+        } else {
+            return securityIdentity.getPrincipal().getName();
+        }
     }
 
     public String getUsername() {
-        return securityIdentity.getAttribute(AttributeConstants.USERNAME);
+        if (securityIdentity.isAnonymous()) {
+            return guestContext.getUsername();
+        } else {
+            return securityIdentity.getAttribute(AttributeConstants.USERNAME);
+        }
     }
 
     public ZoneId getZone() {
-        return securityIdentity.getAttribute(AttributeConstants.TIMEZONE);
+        if (securityIdentity.isAnonymous()) {
+            return guestContext.getTimezone();
+        } else {
+            return securityIdentity.getAttribute(AttributeConstants.TIMEZONE);
+        }
     }
 
     public boolean isGuest() {
-        return securityIdentity.getRoles().contains(RoleConstants.GUEST);
+        return securityIdentity.isAnonymous();
     }
 }
