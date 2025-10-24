@@ -3,6 +3,8 @@ quarkus:
     name: kcal-app
   log:
     level: ${LOG_LEVEL:INFO}
+  default-locale: en
+  locales: en,ru
   container-image:
     group: starters
     name: kcal-app

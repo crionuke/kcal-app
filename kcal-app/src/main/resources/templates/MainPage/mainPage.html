@@ -4,13 +4,13 @@
 <nav class="mb-3">
     <ul class="nav nav-pills justify-content-center gap-2">
         <li class="nav-item">
-            <a class="nav-link" href="/kcal/main-page?date={data.prevDay}">Previous</a>
+            <a class="nav-link" href="/kcal/main-page?date={data.prevDay}">{common:previous}</a>
         </li>
         <li class="nav-item">
             <a class="nav-link active" href="/kcal/main-page">{data.thisDay}</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="/kcal/main-page?date={data.nextDay}">Next</a>
+            <a class="nav-link" href="/kcal/main-page?date={data.nextDay}">{common:next}</a>
         </li>
     </ul>
 </nav>
@@ -19,53 +19,53 @@
     <div class="row row-cols-1 row-cols-md-3 g-3 align-items-start">
 
         <div class="col">
-            <label class="form-label mb-1" for="consumedGoal">Consumed / Goal</label>
+            <label class="form-label mb-1" for="consumedGoal">{mainPage:consumedGoal}</label>
             <div class="input-group">
-                <span class="input-group-text">kcal</span>
+                <span class="input-group-text">{mainPage:kcal}</span>
                 <input id="consumedGoal" type="text" class="form-control no-spin mono-nums"
-                       value="{data.stats.consumed.display()} / {data.stats.dailyGoal.display()}" disabled aria-label="Consumed out of daily goal in kilocalories" />
-                <a href="/kcal/change-goal?date={data.thisDay}" class="btn btn-outline-primary" title="Change daily goal">
+                       value="{data.stats.consumed.display()} / {data.stats.dailyGoal.display()}" disabled aria-label="{mainPage:consumedGoalAriaLabel}" />
+                <a href="/kcal/change-goal?date={data.thisDay}" class="btn btn-outline-primary" title="{mainPage:changeGoalTitle}">
                     <i class="bi bi-pencil"></i>
                 </a>
             </div>
-            <small class="text-muted">Consumed today out of your daily target.</small>
+            <small class="text-muted">{mainPage:consumedGoalHint}</small>
         </div>
 
         <div class="col">
-            <label class="form-label mb-1" for="remaining">Remaining</label>
+            <label class="form-label mb-1" for="remaining">{mainPage:remaining}</label>
             <div class="input-group">
-                <span class="input-group-text">kcal</span>
+                <span class="input-group-text">{mainPage:kcal}</span>
                 <input id="remaining" type="number" class="form-control text-success no-spin mono-nums"
-                       value="{data.stats.remaining.display()}" disabled aria-label="Remaining calories" />
+                       value="{data.stats.remaining.display()}" disabled aria-label="{mainPage:remainingAriaLabel}" />
             </div>
-            <small class="text-muted">≈ {data.stats.remainingPercent.display()}% remaining</small>
+            <small class="text-muted">≈ {data.stats.remainingPercent.display()}% {mainPage:remainingText}</small>
         </div>
 
         <div class="col">
-            <label class="form-label mb-1">Macronutrient Ratio</label>
+            <label class="form-label mb-1">{mainPage:macronutrientRatio}</label>
 
             <ul class="list-unstyled mb-2 small">
                 <li class="d-flex justify-content-between">
-                    <span>Carbs</span>
-                    <span><strong class="mono-nums">{data.stats.carbsGrams.display()} g</strong> · <span class="mono-nums">{data.stats.carbsPercent.display()}%</span></span>
+                    <span>{mainPage:carbs}</span>
+                    <span><strong class="mono-nums">{data.stats.carbsGrams.display()} {mainPage:grams}</strong> · <span class="mono-nums">{data.stats.carbsPercent.display()}%</span></span>
                 </li>
                 <li class="d-flex justify-content-between">
-                    <span>Protein</span>
-                    <span><strong class="mono-nums">{data.stats.proteinGrams.display()} g</strong> · <span class="mono-nums">{data.stats.proteinPercent.display()}%</span></span>
+                    <span>{mainPage:protein}</span>
+                    <span><strong class="mono-nums">{data.stats.proteinGrams.display()} {mainPage:grams}</strong> · <span class="mono-nums">{data.stats.proteinPercent.display()}%</span></span>
                 </li>
                 <li class="d-flex justify-content-between">
-                    <span>Fat</span>
-                    <span><strong class="mono-nums">{data.stats.fatGrams.display()} g</strong> · <span class="mono-nums">{data.stats.fatPercent.display()}%</span></span>
+                    <span>{mainPage:fat}</span>
+                    <span><strong class="mono-nums">{data.stats.fatGrams.display()} {mainPage:grams}</strong> · <span class="mono-nums">{data.stats.fatPercent.display()}%</span></span>
                 </li>
             </ul>
 
-            <div class="progress" role="progressbar" aria-label="Macronutrient distribution" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar bg-info" style="width: {data.stats.carbsPercent.display()}%" title="Carbs {data.stats.carbsPercent.display()}%"></div>
-                <div class="progress-bar bg-success" style="width: {data.stats.proteinPercent.display()}%" title="Protein {data.stats.proteinPercent.display()}%"></div>
-                <div class="progress-bar bg-warning text-dark" style="width: {data.stats.fatPercent.display()}%" title="Fat {data.stats.fatPercent.display()}%"></div>
+            <div class="progress" role="progressbar" aria-label="{mainPage:macronutrientDistributionAriaLabel}" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-info" style="width: {data.stats.carbsPercent.display()}%" title="{mainPage:carbs} {data.stats.carbsPercent.display()}%"></div>
+                <div class="progress-bar bg-success" style="width: {data.stats.proteinPercent.display()}%" title="{mainPage:protein} {data.stats.proteinPercent.display()}%"></div>
+                <div class="progress-bar bg-warning text-dark" style="width: {data.stats.fatPercent.display()}%" title="{mainPage:fat} {data.stats.fatPercent.display()}%"></div>
             </div>
 
-            <small class="text-muted d-block mt-1">Based on total consumed: <span class="mono-nums">{data.stats.consumed.display()}</span> kcal.</small>
+            <small class="text-muted d-block mt-1">{mainPage:basedOnTotalConsumed} <span class="mono-nums">{data.stats.consumed.display()}</span> {mainPage:kcal}.</small>
         </div>
     </div>
 </section>
@@ -76,7 +76,7 @@
         <div class="card rounded-4 shadow-lg">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="card-title mb-0">{meal.type}</h5>
+                    <h5 class="card-title mb-0">{common:display(meal.type)}</h5>
                     <a class="btn-icon" href="/kcal/add-product/new-product?date={data.thisDay}&meal={meal.type}">
                         <i class="bi bi-plus-lg fs-5"></i>
                     </a>
@@ -90,7 +90,7 @@
                         <div class="flex-fill">
                             <div class="fw-semibold">{record.product}</div>
                             <div class="small text-secondary">
-                                Qty: {record.quantity.display()} · {record.energy.display()} kcal/unit
+                                {mainPage:qty} {record.quantity.display()} · {record.energy.display()} {mainPage:kcalPerUnit}
                             </div>
                         </div>
                         <span class="fw-semibold">{record.total.display()}</span>
@@ -99,7 +99,7 @@
                 </div>
 
                 <div class="d-flex justify-content-end subtotal">
-                    <span class="me-2 text-secondary">Subtotal</span>
+                    <span class="me-2 text-secondary">{mainPage:subtotal}</span>
                     <strong>{meal.subtotal.display()}</strong>
                 </div>
                 {/if}
