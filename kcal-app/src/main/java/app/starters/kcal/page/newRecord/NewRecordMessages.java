@@ -4,7 +4,7 @@ import io.quarkus.qute.i18n.Message;
 import io.quarkus.qute.i18n.MessageBundle;
 
 @MessageBundle("newRecord")
-public interface NewRecordPageMessages {
+public interface NewRecordMessages {
 
     @Message
     String title();

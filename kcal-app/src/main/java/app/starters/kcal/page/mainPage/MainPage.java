@@ -38,7 +38,7 @@ public class MainPage {
 
     @CheckedTemplate
     public static class Templates {
-        public static native TemplateInstance mainPage(MainPageData data);
+        public static native TemplateInstance mainPage(MainData data);
     }
 
     @GET
@@ -52,7 +52,7 @@ public class MainPage {
     public TemplateInstance get(@QueryParam("date") final LocalDate date) {
         final var thisDay = timeZoneService.parseDate(date, userIdentity.getZone());
 
-        final var data = new MainPageData();
+        final var data = new MainData();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
 

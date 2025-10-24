@@ -4,7 +4,7 @@ import io.quarkus.qute.i18n.Message;
 import io.quarkus.qute.i18n.MessageBundle;
 
 @MessageBundle("changeGoal")
-public interface ChangeGoalPageMessages {
+public interface ChangeGoalMessages {
 
     @Message
     String title();

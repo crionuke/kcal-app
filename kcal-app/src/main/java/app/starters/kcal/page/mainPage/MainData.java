@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-public class MainPageData extends PageData {
+public class MainData extends PageData {
 
     public LocalDate prevDay;
     public LocalDate thisDay;

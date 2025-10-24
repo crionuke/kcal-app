@@ -4,7 +4,7 @@ import io.quarkus.qute.i18n.Message;
 import io.quarkus.qute.i18n.MessageBundle;
 
 @MessageBundle("mainPage")
-public interface MainPageMessages {
+public interface MainMessages {
 
     @Message
     String consumedGoal();

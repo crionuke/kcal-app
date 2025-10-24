@@ -17,11 +17,11 @@ public class MealService {
 
     final EnergyCalculationService energyCalculationService;
 
-    public List<MainPageData.MealData> buildMealList(final List<Record> records) {
+    public List<MainData.MealData> buildMealList(final List<Record> records) {
         final var recordsByMealType = records.stream()
                 .collect(Collectors.groupingBy(Record::getMealType));
 
-        final var mealSections = new ArrayList<MainPageData.MealData>();
+        final var mealSections = new ArrayList<MainData.MealData>();
         for (final var mealType : MealType.values()) {
             final var mealRecords = recordsByMealType.getOrDefault(mealType, List.of());
             final var mealSection = buildMeal(mealType, mealRecords);
@@ -31,8 +31,8 @@ public class MealService {
         return mealSections;
     }
 
-    MainPageData.MealData buildMeal(final MealType type, final List<Record> records) {
-        final var mealSection = new MainPageData.MealData();
+    MainData.MealData buildMeal(final MealType type, final List<Record> records) {
+        final var mealSection = new MainData.MealData();
         mealSection.type = type;
         mealSection.records = records.stream()
                 .map(this::buildMealRecord)
@@ -44,9 +44,9 @@ public class MealService {
         return mealSection;
     }
 
-    MainPageData.RecordData buildMealRecord(final Record record) {
+    MainData.RecordData buildMealRecord(final Record record) {
         final var product = record.getProduct();
-        final var mealRecord = new MainPageData.RecordData();
+        final var mealRecord = new MainData.RecordData();
         mealRecord.id = record.getId();
         mealRecord.product = product.getTitle();
         mealRecord.brand = product.getBrand();

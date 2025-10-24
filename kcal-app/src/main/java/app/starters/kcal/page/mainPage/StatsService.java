@@ -21,8 +21,8 @@ public class StatsService {
     private static final BigDecimal FAT_KCAL_PER_GRAM = new BigDecimal("9");
     private static final BigDecimal ONE_HUNDRED = new BigDecimal("100");
 
-    public MainPageData.StatsData buildStats(final List<Record> records, final BigDecimal dailyGoal) {
-        final var stats = new MainPageData.StatsData();
+    public MainData.StatsData buildStats(final List<Record> records, final BigDecimal dailyGoal) {
+        final var stats = new MainData.StatsData();
         stats.dailyGoal = dailyGoal;
 
         stats.consumed = calculateTotalEnergy(records);

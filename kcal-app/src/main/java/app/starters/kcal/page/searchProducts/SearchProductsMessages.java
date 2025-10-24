@@ -4,7 +4,7 @@ import io.quarkus.qute.i18n.Message;
 import io.quarkus.qute.i18n.MessageBundle;
 
 @MessageBundle("searchProducts")
-public interface SearchProductsPageMessages {
+public interface SearchProductsMessages {
 
     @Message
     String title();
