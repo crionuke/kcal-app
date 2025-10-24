@@ -71,7 +71,7 @@ public class SearchProductsPage {
             filter.sortBy = List.of(ProductSortBy.CREATED_AT_DESC);
             filter.size = 50;
 
-            final var results = productService.filter(userIdentity.getUsername(), filter);
+            final var results = productService.filter(userIdentity.getUserId(), filter);
 
             data.products = results.items.stream()
                     .map(product -> {
