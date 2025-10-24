@@ -119,9 +119,19 @@ Quarkus applications use profile-based configuration:
 
 ### Module Dependencies
 
-- kcal-app depends on starters-schema
+- Module kcal-app depends on starters-schema
 - All modules inherit from apps-parent POM
 - Shared dependencies (Lombok, Quarkus core) are managed in parent POM
+
+### Database Migrations
+
+The project uses Flyway for database schema migrations:
+
+- Migration files are located in `src/main/resources/db/migration/`
+- **IMPORTANT**: Unless explicitly asked to create a new migration file, always update the latest existing migration file
+- Only create a new migration file when specifically requested or when the latest migration has already been applied to production
+- Migration files follow the naming pattern: `V{version}__{description}.sql`
+- During development, it's preferred to iterate on the latest migration rather than creating many small migrations
 
 ### Authentication & Authorization
 
