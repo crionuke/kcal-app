@@ -1,8 +1,10 @@
 package app.starters.kcal.page.mainPage;
 
 import app.starters.kcal.record.Record;
+import app.starters.kcal.service.EnergyCalculationService;
 import app.starters.schema.kcal.record.MealType;
 import jakarta.enterprise.context.ApplicationScoped;
+import lombok.AllArgsConstructor;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -10,7 +12,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @ApplicationScoped
+@AllArgsConstructor
 public class MealService {
+
+    final EnergyCalculationService energyCalculationService;
 
     public List<MainPageData.MealData> buildMealList(final List<Record> records) {
         final var recordsByMealType = records.stream()
@@ -47,7 +52,11 @@ public class MealService {
         mealRecord.brand = product.getBrand();
         mealRecord.quantity = record.getQuantity();
         mealRecord.energy = product.getEnergy();
-        mealRecord.total = mealRecord.quantity.multiply(mealRecord.energy);
+        mealRecord.total = energyCalculationService.calculateEnergy(
+                mealRecord.quantity,
+                product.getEnergy(),
+                product.getBase()
+        );
         mealRecord.icon = product.getIcon();
 
         return mealRecord;

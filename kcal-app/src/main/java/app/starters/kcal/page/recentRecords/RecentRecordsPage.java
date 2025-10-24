@@ -2,6 +2,7 @@ package app.starters.kcal.page.recentRecords;
 
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
+import app.starters.kcal.service.EnergyCalculationService;
 import app.starters.schema.kcal.record.MealType;
 import app.starters.schema.kcal.record.RecordFilter;
 import app.starters.schema.kcal.record.RecordSortBy;
@@ -28,6 +29,7 @@ public class RecentRecordsPage {
 
     final RecordService recordService;
     final UserIdentity userIdentity;
+    final EnergyCalculationService energyCalculationService;
 
     @CheckedTemplate
     public static class Templates {
@@ -54,13 +56,18 @@ public class RecentRecordsPage {
 
         data.records = records.items.stream()
                 .map(record -> {
+                    final var product = record.getProduct();
                     final var recordData = new RecentRecordsData.RecordData();
                     recordData.id = record.getId();
-                    recordData.product = record.getProduct().getTitle();
-                    recordData.brand = record.getProduct().getBrand();
+                    recordData.product = product.getTitle();
+                    recordData.brand = product.getBrand();
                     recordData.quantity = record.getQuantity();
-                    recordData.energy = record.getProduct().getEnergy();
-                    recordData.total = record.getQuantity().multiply(record.getProduct().getEnergy());
+                    recordData.energy = product.getEnergy();
+                    recordData.total = energyCalculationService.calculateEnergy(
+                            record.getQuantity(),
+                            product.getEnergy(),
+                            product.getBase()
+                    );
                     recordData.dayDate = record.getDayDate();
                     recordData.mealType = record.getMealType();
                     return recordData;

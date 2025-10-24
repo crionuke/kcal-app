@@ -1,7 +1,9 @@
 package app.starters.kcal.page.mainPage;
 
 import app.starters.kcal.record.Record;
+import app.starters.kcal.service.EnergyCalculationService;
 import jakarta.enterprise.context.ApplicationScoped;
+import lombok.AllArgsConstructor;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -9,7 +11,10 @@ import java.util.List;
 import java.util.function.Function;
 
 @ApplicationScoped
+@AllArgsConstructor
 public class StatsService {
+
+    final EnergyCalculationService energyCalculationService;
 
     private static final BigDecimal CARBS_KCAL_PER_GRAM = new BigDecimal("4");
     private static final BigDecimal PROTEIN_KCAL_PER_GRAM = new BigDecimal("4");
@@ -49,12 +54,12 @@ public class StatsService {
     private BigDecimal calculateTotalEnergy(final List<Record> records) {
         return records.stream()
                 .map(record -> {
-                    final var quantity = record.getQuantity();
-                    final var energy = record.getProduct().getEnergy();
-                    if (quantity == null || energy == null) {
-                        return BigDecimal.ZERO;
-                    }
-                    return quantity.multiply(energy);
+                    final var product = record.getProduct();
+                    return energyCalculationService.calculateEnergy(
+                            record.getQuantity(),
+                            product.getEnergy(),
+                            product.getBase()
+                    );
                 })
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
@@ -63,12 +68,12 @@ public class StatsService {
                                            final Function<Record, BigDecimal> macroExtractor) {
         return records.stream()
                 .map(record -> {
-                    final var quantity = record.getQuantity();
-                    final var macroValue = macroExtractor.apply(record);
-                    if (quantity == null || macroValue == null) {
-                        return BigDecimal.ZERO;
-                    }
-                    return quantity.multiply(macroValue);
+                    final var product = record.getProduct();
+                    return energyCalculationService.calculateMacro(
+                            record.getQuantity(),
+                            macroExtractor.apply(record),
+                            product.getBase()
+                    );
                 })
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
