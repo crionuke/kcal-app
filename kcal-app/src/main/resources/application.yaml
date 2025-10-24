@@ -54,11 +54,10 @@ quarkus:
           paths: /kcal/*
           policy: authenticated
 kcal:
-  auth:
-    anonymous:
-      enabled: ${ANONYMOUS_AUTH_ENABLED:true}
-      cookie:
-        name: ${ANONYMOUS_COOKIE_NAME:anon-session}
-        max-age: ${ANONYMOUS_COOKIE_MAX_AGE:2592000}
-        secure: ${ANONYMOUS_COOKIE_SECURE:true}
-        secret: ${ANONYMOUS_COOKIE_SECRET}
+  guests:
+    enabled: ${GUEST_ENABLED:true}
+    cookie:
+      name: ${GUESTS_COOKIE_NAME:guest-session}
+      max-age: ${GUESTS_COOKIE_MAX_AGE:2592000}
+      secure: ${GUESTS_COOKIE_SECURE:true}
+      secret: ${GUESTS_COOKIE_SECRET}

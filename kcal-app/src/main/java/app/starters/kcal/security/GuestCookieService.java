@@ -12,11 +12,11 @@ import java.util.Base64;
 
 @ApplicationScoped
 @AllArgsConstructor
-public class CookieSignatureService {
+public class GuestCookieService {
     private static final String HMAC_ALGORITHM = "HmacSHA256";
     private static final String DELIMITER = ".";
 
-    final AnonymousAuthConfig config;
+    final GuestsConfig config;
 
     public String sign(final String value) {
         final var secret = config.cookie().secret();

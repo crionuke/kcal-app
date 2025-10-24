@@ -24,11 +24,10 @@ quarkus:
     hosts: redis://localhost:6379
     timeout: 10s
 kcal:
-  auth:
-    anonymous:
-      enabled: true
-      cookie:
-        name: anon-session
-        max-age: 2592000
-        secure: false
-        secret: test-secret-for-testing
+  guests:
+    enabled: true
+    cookie:
+      name: guest-session
+      max-age: 2592000
+      secure: false
+      secret: test-secret

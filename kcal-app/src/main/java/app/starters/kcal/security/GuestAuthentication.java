@@ -23,7 +23,6 @@ import jakarta.ws.rs.core.HttpHeaders;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
-import java.security.Principal;
 import java.time.ZoneId;
 import java.util.Collections;
 import java.util.Optional;
@@ -34,15 +33,15 @@ import java.util.UUID;
 @Alternative
 @Priority(1)
 @ApplicationScoped
-public class AnonymousAuthentication implements HttpAuthenticationMechanism {
+public class GuestAuthentication implements HttpAuthenticationMechanism {
 
-    final CookieSignatureService signatureService;
+    final GuestCookieService signatureService;
     final GuestApiClient guestApiClient;
-    final AnonymousAuthConfig config;
+    final GuestsConfig config;
 
-    public AnonymousAuthentication(final CookieSignatureService signatureService,
-                                   @RestClient final GuestApiClient guestApiClient,
-                                   final AnonymousAuthConfig config) {
+    public GuestAuthentication(final GuestCookieService signatureService,
+                               @RestClient final GuestApiClient guestApiClient,
+                               final GuestsConfig config) {
         this.signatureService = signatureService;
         this.guestApiClient = guestApiClient;
         this.config = config;
@@ -55,14 +54,14 @@ public class AnonymousAuthentication implements HttpAuthenticationMechanism {
             return Uni.createFrom().nullItem();
         }
 
-        if (isOIDC(context)) {
+        if (isOIDC(context) || context.request().path().equals("/kcal/login")) {
             return Uni.createFrom().nullItem();
         }
 
         final var uid = Optional.ofNullable(getUidFromCookie(context))
                 .orElseGet(() -> {
                     final var newUid = UUID.randomUUID().toString();
-                    log.info("Generated new anonymous uid: {}", newUid);
+                    log.info("Generated new guests uid: {}", newUid);
 
                     final var cookieName = config.cookie().name();
                     final var maxAge = config.cookie().maxAge();

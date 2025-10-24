@@ -29,9 +29,9 @@ import java.util.List;
 @AllArgsConstructor
 public class MainPage {
 
-    final StatsService statsService;
     final TimeZoneService timeZoneService;
     final RecordService recordService;
+    final StatsService statsService;
     final UserIdentity userIdentity;
     final MealService mealService;
     final GoalService goalService;

@@ -3,8 +3,8 @@ package app.starters.kcal.security;
 import io.smallrye.config.ConfigMapping;
 import jakarta.validation.constraints.NotBlank;
 
-@ConfigMapping(prefix = "kcal.auth.anonymous")
-public interface AnonymousAuthConfig {
+@ConfigMapping(prefix = "kcal.guests")
+public interface GuestsConfig {
 
     boolean enabled();
 
