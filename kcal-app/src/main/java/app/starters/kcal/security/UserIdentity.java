@@ -18,7 +18,7 @@ public class UserIdentity {
 
     public String getUserId() {
         if (securityIdentity.isAnonymous()) {
-            return guestContext.getUid();
+            return guestContext.get().uid();
         } else {
             return securityIdentity.getPrincipal().getName();
         }
@@ -26,7 +26,7 @@ public class UserIdentity {
 
     public String getUsername() {
         if (securityIdentity.isAnonymous()) {
-            return guestContext.getUsername();
+            return guestContext.get().username();
         } else {
             return securityIdentity.getAttribute(AttributeConstants.USERNAME);
         }
@@ -34,7 +34,7 @@ public class UserIdentity {
 
     public ZoneId getZone() {
         if (securityIdentity.isAnonymous()) {
-            return guestContext.getTimezone();
+            return guestContext.get().timezone();
         } else {
             return securityIdentity.getAttribute(AttributeConstants.TIMEZONE);
         }
