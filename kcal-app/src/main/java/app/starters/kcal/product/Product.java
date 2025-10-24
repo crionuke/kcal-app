@@ -3,6 +3,7 @@ package app.starters.kcal.product;
 import app.starters.kcal.entity.BaseEntity;
 import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.product.ProductDto;
+import app.starters.schema.kcal.product.ProductIcon;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -47,6 +48,10 @@ public class Product extends BaseEntity {
     @Column(precision = 21, scale = 4)
     private BigDecimal fats;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ProductIcon icon;
+
     public ProductDto toDto() {
         final var dto = new ProductDto();
         dto.id = getId();
@@ -61,6 +66,7 @@ public class Product extends BaseEntity {
         dto.carbs = carbs;
         dto.proteins = proteins;
         dto.fats = fats;
+        dto.icon = icon;
 
         return dto;
     }

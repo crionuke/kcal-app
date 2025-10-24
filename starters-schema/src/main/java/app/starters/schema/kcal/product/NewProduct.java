@@ -34,4 +34,6 @@ public class NewProduct {
 
     @DecimalMin("0")
     public BigDecimal fats;
+
+    public ProductIcon icon;
 }

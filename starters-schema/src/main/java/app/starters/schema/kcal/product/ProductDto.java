@@ -24,4 +24,5 @@ public class ProductDto {
     public BigDecimal carbs;
     public BigDecimal proteins;
     public BigDecimal fats;
+    public ProductIcon icon;
 }

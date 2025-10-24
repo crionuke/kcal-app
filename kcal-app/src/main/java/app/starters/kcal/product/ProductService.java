@@ -2,11 +2,14 @@ package app.starters.kcal.product;
 
 import app.starters.schema.common.PageResponse;
 import app.starters.schema.kcal.product.NewProduct;
+import app.starters.schema.kcal.product.ProductIcon;
 import app.starters.schema.kcal.product.ProductSearch;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
+import java.util.concurrent.ThreadLocalRandom;
 
 @Slf4j
 @Transactional
@@ -32,10 +35,17 @@ public class ProductService {
         product.setCarbs(newProduct.carbs);
         product.setProteins(newProduct.proteins);
         product.setFats(newProduct.fats);
+        product.setIcon(newProduct.icon != null ? newProduct.icon : getRandomIcon());
 
         productRepository.persist(product);
         log.info("Created new product: {}", product);
         return product;
+    }
+
+    ProductIcon getRandomIcon() {
+        final var icons = ProductIcon.values();
+        final var randomIndex = ThreadLocalRandom.current().nextInt(icons.length);
+        return icons[randomIndex];
     }
 
     public PageResponse<Product> search(final ProductSearch search) {

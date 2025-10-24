@@ -48,6 +48,7 @@ public class MealService {
         mealRecord.quantity = record.getQuantity();
         mealRecord.energy = product.getEnergy();
         mealRecord.total = mealRecord.quantity.multiply(mealRecord.energy);
+        mealRecord.icon = product.getIcon();
 
         return mealRecord;
     }

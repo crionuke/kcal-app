@@ -1,6 +1,7 @@
 package app.starters.kcal.page.mainPage;
 
 import app.starters.kcal.page.PageData;
+import app.starters.schema.kcal.product.ProductIcon;
 import app.starters.schema.kcal.record.MealType;
 
 import java.math.BigDecimal;
@@ -31,6 +32,7 @@ public class MainPageData extends PageData {
         public BigDecimal quantity;
         public BigDecimal energy;
         public BigDecimal total;
+        public ProductIcon icon;
     }
 
     public static class StatsData {
