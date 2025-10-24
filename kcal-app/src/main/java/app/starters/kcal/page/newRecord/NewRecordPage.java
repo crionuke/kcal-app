@@ -73,11 +73,15 @@ public class NewRecordPage {
             final var record = recordService.getById(copyFrom);
             data.product = record.getProduct().getTitle();
             data.productId = record.getProduct().getId();
+            data.energy = record.getProduct().getEnergy();
+            data.base = record.getProduct().getBase();
             data.quantity = record.getQuantity().toPlainString();
         } else {
             final var product = productService.getById(productId);
             data.product = product.getTitle();
             data.productId = product.getId();
+            data.energy = product.getEnergy();
+            data.base = product.getBase();
             data.quantity = product.getBase().equals(EnergyBase.TOTAL) ? "1" : "100";
         }
 

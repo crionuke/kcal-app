@@ -60,6 +60,8 @@ public class EditRecordPage {
         data.recordId = record.getId();
         data.product = record.getProduct().getTitle();
         data.meal = record.getMealType();
+        data.energy = record.getProduct().getEnergy();
+        data.base = record.getProduct().getBase();
         data.quantity = BigDecimalExtensions.display(record.getQuantity());
 
         final var cachedForm = cacheService.getFormDraft(userIdentity.getUserId(), FormType.EDIT_RECORD,
