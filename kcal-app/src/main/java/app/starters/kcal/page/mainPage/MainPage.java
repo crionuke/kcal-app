@@ -14,12 +14,10 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import java.math.BigDecimal;
-import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -39,11 +37,6 @@ public class MainPage {
     @CheckedTemplate
     public static class Templates {
         public static native TemplateInstance mainPage(MainData data);
-    }
-
-    @GET
-    public Response root() {
-        return Response.seeOther(URI.create("/kcal/main-page")).build();
     }
 
     @GET
