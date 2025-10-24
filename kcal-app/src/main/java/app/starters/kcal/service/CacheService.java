@@ -1,5 +1,6 @@
 package app.starters.kcal.service;
 
+import app.starters.kcal.page.FormType;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkus.redis.datasource.RedisDataSource;

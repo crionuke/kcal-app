@@ -65,9 +65,9 @@
                                     <select id="base" name="base" class="form-select" required>
                                         {#for base in data.energyBases}
                                         {#if base == data.selectedEnergyBase }
-                                        <option value="{base.name()}" selected>{base.name()}</option>
+                                        <option value="{base.name()}" selected>{enum:energyBase(base)}</option>
                                         {#else}
-                                        <option value="{base.name()}">{base.name()}</option>
+                                        <option value="{base.name()}">{enum:energyBase(base)}</option>
                                         {/if}
                                         {/for}
                                     </select>

@@ -63,6 +63,7 @@ public class RecentRecordsPage {
                     recordData.brand = product.getBrand();
                     recordData.quantity = record.getQuantity();
                     recordData.energy = product.getEnergy();
+                    recordData.base = product.getBase();
                     recordData.total = energyCalculationService.calculateEnergy(
                             record.getQuantity(),
                             product.getEnergy(),

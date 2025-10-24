@@ -4,7 +4,7 @@ import app.starters.kcal.extenstion.BigDecimalExtensions;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.CacheService;
-import app.starters.kcal.service.FormType;
+import app.starters.kcal.page.FormType;
 import app.starters.schema.kcal.record.UpdateRecord;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;

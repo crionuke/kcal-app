@@ -37,8 +37,7 @@
                     <span>
                         <span class="fw-semibold">{product.title}</span>
                         <span class="text-secondary small ms-2">
-                            {#if product.brand}{product.brand} · {/if}
-                            {product.base}
+                            {#if product.brand}{product.brand} · {/if} {product.energy.display(product.base)}
                         </span>
                     </span>
                     <span class="fw-semibold">{product.energy.display()} {mainPage:kcal}</span>

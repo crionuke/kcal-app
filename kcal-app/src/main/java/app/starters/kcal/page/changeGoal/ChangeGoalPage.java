@@ -5,7 +5,7 @@ import app.starters.kcal.goal.GoalNotFound;
 import app.starters.kcal.goal.GoalService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.CacheService;
-import app.starters.kcal.service.FormType;
+import app.starters.kcal.page.FormType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;

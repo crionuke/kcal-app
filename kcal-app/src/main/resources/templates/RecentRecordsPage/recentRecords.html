@@ -30,8 +30,7 @@
                     <span>
                         <span class="fw-semibold">{record.product}</span>
                         <span class="text-secondary small ms-2">
-                            {#if record.brand}{record.brand} · {/if}
-                            {record.quantity.display()} · {record.energy.display()} {mainPage:kcalPerUnit} · {record.dayDate} · {record.mealType}
+                            {#if record.brand}{record.brand} · {/if}{record.quantity.display()} · {record.energy.display(record.base)} · {record.dayDate} · {enum:mealType(record.mealType)}
                         </span>
                     </span>
                     <span class="fw-semibold">{record.total.display()}</span>

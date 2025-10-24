@@ -3,7 +3,7 @@ package app.starters.kcal.page.newProduct;
 import app.starters.kcal.product.ProductService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.CacheService;
-import app.starters.kcal.service.FormType;
+import app.starters.kcal.page.FormType;
 import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.product.NewProduct;
 import app.starters.schema.kcal.record.MealType;

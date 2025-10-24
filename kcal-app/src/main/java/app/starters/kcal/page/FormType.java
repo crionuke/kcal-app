@@ -1,4 +1,4 @@
-package app.starters.kcal.service;
+package app.starters.kcal.page;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

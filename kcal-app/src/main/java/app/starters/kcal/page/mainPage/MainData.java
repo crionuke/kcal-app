@@ -1,6 +1,7 @@
 package app.starters.kcal.page.mainPage;
 
 import app.starters.kcal.page.PageData;
+import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.product.ProductIcon;
 import app.starters.schema.kcal.record.MealType;
 
@@ -31,6 +32,7 @@ public class MainData extends PageData {
         public String brand;
         public BigDecimal quantity;
         public BigDecimal energy;
+        public EnergyBase base;
         public BigDecimal total;
         public ProductIcon icon;
     }

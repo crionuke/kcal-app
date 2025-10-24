@@ -76,7 +76,7 @@
         <div class="card rounded-4 shadow-lg">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="card-title mb-0">{common:display(meal.type)}</h5>
+                    <h5 class="card-title mb-0">{enum:mealType(meal.type)}</h5>
                     <a class="btn-icon" href="/kcal/add-product/new-product?date={data.thisDay}&meal={meal.type}">
                         <i class="bi bi-plus-lg fs-5"></i>
                     </a>
@@ -90,7 +90,7 @@
                         <div class="flex-fill">
                             <div class="fw-semibold">{record.product}</div>
                             <div class="small text-secondary">
-                                {mainPage:qty} {record.quantity.display()} · {record.energy.display()} {mainPage:kcalPerUnit}
+                                {mainPage:qty} {record.quantity.display()} · {record.energy.display(record.base)}
                             </div>
                         </div>
                         <span class="fw-semibold">{record.total.display()}</span>

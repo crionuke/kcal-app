@@ -52,6 +52,7 @@ public class MealService {
         mealRecord.brand = product.getBrand();
         mealRecord.quantity = record.getQuantity();
         mealRecord.energy = product.getEnergy();
+        mealRecord.base = product.getBase();
         mealRecord.total = energyCalculationService.calculateEnergy(
                 mealRecord.quantity,
                 product.getEnergy(),
