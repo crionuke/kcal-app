@@ -78,7 +78,7 @@ public class GuestFilter {
 
         guestContext.set(new GuestContext.Context.ContextBuilder()
                 .uid(guest.uid)
-                .username("Guest" + guest.id)
+                .username("Guest")
                 .timezone(guest.timezone)
                 .build());
     }
