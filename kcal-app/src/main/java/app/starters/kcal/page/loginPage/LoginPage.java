@@ -29,7 +29,7 @@ public class LoginPage {
 
         final var guestContext = userIdentity.getGuestContext().get();
         if (guestContext != null) {
-            log.info("Guest context exists, ask to merge data");
+            log.info("Guest context exists, asking to merge data");
             return Response.seeOther(URI.create("/kcal/merge-guest")).build();
         } else {
             return Response.seeOther(URI.create("/kcal/main-page")).build();
