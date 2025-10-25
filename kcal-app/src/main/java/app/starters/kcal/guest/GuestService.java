@@ -20,27 +20,16 @@ public class GuestService {
     final GuestsConfig config;
 
     public NewCookie createGuestCookie(final String guestUid) {
-        final var cookieName = config.cookie().name();
-        final var maxAge = config.cookie().maxAge();
-        final var secure = config.cookie().secure();
+        final var draftCookie = createDraftCookie();
         final var signedCookie = signCookie(guestUid);
-        return new NewCookie.Builder(cookieName)
-                .value(signedCookie)
-                .maxAge(maxAge)
-                .path("/")
-                .httpOnly(true)
-                .secure(secure)
-                .sameSite(NewCookie.SameSite.LAX)
+        return draftCookie.value(signedCookie)
                 .build();
     }
 
     public NewCookie createExpiredCookie() {
-        final var cookieName = config.cookie().name();
-        return new NewCookie.Builder(cookieName)
-                .value("")
+        final var draftCookie = createDraftCookie();
+        return draftCookie.value("")
                 .maxAge(0)
-                .path("/")
-                .httpOnly(true)
                 .build();
     }
 
@@ -62,6 +51,18 @@ public class GuestService {
         }
 
         return value;
+    }
+
+    NewCookie.Builder createDraftCookie() {
+        final var cookieName = config.cookie().name();
+        final var maxAge = config.cookie().maxAge();
+        final var secure = config.cookie().secure();
+        return new NewCookie.Builder(cookieName)
+                .maxAge(maxAge)
+                .path("/")
+                .httpOnly(true)
+                .secure(secure)
+                .sameSite(NewCookie.SameSite.LAX);
     }
 
     String signCookie(final String value) {
