@@ -4,21 +4,24 @@ import app.starters.kcal.client.GuestApiClient;
 import app.starters.schema.core.guest.GuestDto;
 import app.starters.schema.core.guest.NewGuest;
 import io.quarkus.security.identity.SecurityIdentity;
-import io.vertx.core.http.Cookie;
-import io.vertx.core.http.CookieSameSite;
-import io.vertx.core.http.HttpServerRequest;
-import io.vertx.ext.web.RoutingContext;
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.ws.rs.container.ContainerRequestContext;
+import jakarta.ws.rs.container.ContainerRequestFilter;
+import jakarta.ws.rs.container.ContainerResponseContext;
+import jakarta.ws.rs.container.ContainerResponseFilter;
+import jakarta.ws.rs.core.HttpHeaders;
+import jakarta.ws.rs.ext.Provider;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
-import org.jboss.resteasy.reactive.server.ServerRequestFilter;
 
+import java.io.IOException;
 import java.time.ZoneId;
 import java.util.UUID;
 
 @Slf4j
 @RequestScoped
-public class GuestFilter {
+@Provider
+public class GuestFilter implements ContainerRequestFilter, ContainerResponseFilter {
 
     final SecurityIdentity securityIdentity;
     final GuestApiClient guestApiClient;
@@ -38,22 +41,24 @@ public class GuestFilter {
         this.guestContext = guestContext;
     }
 
-    @ServerRequestFilter
-    public void filter(final RoutingContext routingContext) {
+    @Override
+    public void filter(final ContainerRequestContext requestContext) throws IOException {
         if (!guestsConfig.enabled()) {
             return;
         }
 
-        if (!securityIdentity.isAnonymous()) {
-            return;
-        }
-
         final GuestDto guest;
+        final boolean newlyCreated;
 
-        final var guestUid = getGuestUid(routingContext.request());
+        final var guestUid = getGuestUid(requestContext);
         if (guestUid != null) {
             guest = guestApiClient.get(guestUid);
+            newlyCreated = false;
         } else {
+            if (!securityIdentity.isAnonymous()) {
+                return;
+            }
+
             final var newUid = UUID.randomUUID().toString();
             log.info("Generated new guests uid: {}", newUid);
 
@@ -61,30 +66,31 @@ public class GuestFilter {
             newGuest.uid = newUid;
             newGuest.timezone = ZoneId.systemDefault();
             guest = guestApiClient.create(newGuest);
-
-            final var cookieName = guestsConfig.cookie().name();
-            final var maxAge = guestsConfig.cookie().maxAge();
-            final var secure = guestsConfig.cookie().secure();
-            final var signedCookie = guestService.signCookie(newUid);
-            final var cookie = Cookie.cookie(cookieName, signedCookie)
-                    .setMaxAge(maxAge)
-                    .setPath("/")
-                    .setHttpOnly(true)
-                    .setSecure(secure)
-                    .setSameSite(CookieSameSite.LAX);
-
-            routingContext.response().addCookie(cookie);
+            newlyCreated = true;
         }
 
         guestContext.set(new GuestContext.Context.ContextBuilder()
                 .uid(guest.uid)
                 .username("Guest")
                 .timezone(guest.timezone)
+                .newlyCreated(newlyCreated)
                 .build());
     }
 
-    String getGuestUid(final HttpServerRequest request) {
-        final var cookie = request.getCookie(guestsConfig.cookie().name());
+    @Override
+    public void filter(final ContainerRequestContext requestContext,
+                       final ContainerResponseContext responseContext) throws IOException {
+        final var context = guestContext.get();
+        if (context != null && context.newlyCreated()) {
+            final var guestCookie = guestService.createGuestCookie(context.uid());
+            responseContext.getHeaders().add(HttpHeaders.SET_COOKIE, guestCookie);
+        }
+    }
+
+    String getGuestUid(final ContainerRequestContext requestContext) {
+        final var requestCookies = requestContext.getCookies();
+
+        final var cookie = requestCookies.get(guestsConfig.cookie().name());
         if (cookie == null) {
             return null;
         }

@@ -16,6 +16,14 @@ public class UserIdentity {
     final SecurityIdentity securityIdentity;
     final GuestContext guestContext;
 
+    public SecurityIdentity getSecurityIdentity() {
+        return securityIdentity;
+    }
+
+    public GuestContext getGuestContext() {
+        return guestContext;
+    }
+
     public String getUserId() {
         if (securityIdentity.isAnonymous()) {
             return guestContext.get().uid();

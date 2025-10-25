@@ -1,0 +1,25 @@
+{#include base page='merge-guest'}
+{#title}{mergeGuest:title}{/title}
+{#content}
+
+<div class="card rounded-4 shadow-sm">
+    <div class="card-body p-3 p-md-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h4 mb-0">{mergeGuest:title}</h1>
+        </div>
+
+        <div class="pt-3">
+            <p class="mb-4">{mergeGuest:question}</p>
+
+            <form action="/kcal/merge-guest" method="post">
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="submit" name="transfer" value="false" class="btn btn-outline-secondary">{mergeGuest:no}</button>
+                    <button type="submit" name="transfer" value="true" class="btn btn-primary">{mergeGuest:yes}</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{/content}
+{/include}

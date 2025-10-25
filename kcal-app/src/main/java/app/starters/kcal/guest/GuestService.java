@@ -1,6 +1,7 @@
 package app.starters.kcal.guest;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.ws.rs.core.NewCookie;
 import lombok.AllArgsConstructor;
 
 import javax.crypto.Mac;
@@ -18,21 +19,29 @@ public class GuestService {
 
     final GuestsConfig config;
 
-    public String signCookie(final String value) {
-        final var secret = config.cookie().secret();
+    public NewCookie createGuestCookie(final String guestUid) {
+        final var cookieName = config.cookie().name();
+        final var maxAge = config.cookie().maxAge();
+        final var secure = config.cookie().secure();
+        final var signedCookie = signCookie(guestUid);
+        return new NewCookie.Builder(cookieName)
+                .value(signedCookie)
+                .maxAge(maxAge)
+                .path("/")
+                .httpOnly(true)
+                .secure(secure)
+                .sameSite(NewCookie.SameSite.LAX)
+                .build();
+    }
 
-        try {
-            final var mac = Mac.getInstance(HMAC_ALGORITHM);
-            final var secretKey = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), HMAC_ALGORITHM);
-            mac.init(secretKey);
-
-            final var signedBytes = mac.doFinal(value.getBytes(StandardCharsets.UTF_8));
-            final var signature = Base64.getUrlEncoder().withoutPadding().encodeToString(signedBytes);
-
-            return value + DELIMITER + signature;
-        } catch (NoSuchAlgorithmException | InvalidKeyException e) {
-            throw new RuntimeException("Failed to sign cookie value", e);
-        }
+    public NewCookie createExpiredCookie() {
+        final var cookieName = config.cookie().name();
+        return new NewCookie.Builder(cookieName)
+                .value("")
+                .maxAge(0)
+                .path("/")
+                .httpOnly(true)
+                .build();
     }
 
     public String verifyCookie(final String signedValue) {
@@ -53,5 +62,22 @@ public class GuestService {
         }
 
         return value;
+    }
+
+    String signCookie(final String value) {
+        final var secret = config.cookie().secret();
+
+        try {
+            final var mac = Mac.getInstance(HMAC_ALGORITHM);
+            final var secretKey = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), HMAC_ALGORITHM);
+            mac.init(secretKey);
+
+            final var signedBytes = mac.doFinal(value.getBytes(StandardCharsets.UTF_8));
+            final var signature = Base64.getUrlEncoder().withoutPadding().encodeToString(signedBytes);
+
+            return value + DELIMITER + signature;
+        } catch (NoSuchAlgorithmException | InvalidKeyException e) {
+            throw new RuntimeException("Failed to sign cookie value", e);
+        }
     }
 }

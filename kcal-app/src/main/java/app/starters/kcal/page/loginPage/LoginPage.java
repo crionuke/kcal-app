@@ -1,5 +1,7 @@
 package app.starters.kcal.page.loginPage;
 
+import app.starters.kcal.security.UserIdentity;
+import io.quarkus.security.Authenticated;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -17,9 +19,20 @@ import java.net.URI;
 @Path("/kcal/login")
 public class LoginPage {
 
+    final UserIdentity userIdentity;
+
     @GET
+    @Authenticated
     @Produces(MediaType.TEXT_HTML)
-    public Response test() {
-        return Response.seeOther(URI.create("/kcal/main-page")).build();
+    public Response get() {
+        log.info("Logged in as {}", userIdentity.getUsername());
+
+        final var guestContext = userIdentity.getGuestContext().get();
+        if (guestContext != null) {
+            log.info("Guest context exists, ask to merge data");
+            return Response.seeOther(URI.create("/kcal/merge-guest")).build();
+        } else {
+            return Response.seeOther(URI.create("/kcal/main-page")).build();
+        }
     }
 }
