@@ -11,11 +11,11 @@ import lombok.extern.slf4j.Slf4j;
 public class ServerExceptionMapper implements ExceptionMapper<Exception> {
 
     @Override
-    public Response toResponse(final Exception exception) {
-        log.error("Unhandled exception occurred", exception);
+    public Response toResponse(final Exception e) {
+        log.error("Unhandled exception occurred. {}", e.getMessage(), e);
 
-        final var title = exception.getClass().getSimpleName();
-        final var message = exception.getMessage() != null ? exception.getMessage() : "An unexpected error occurred";
+        final var title = e.getClass().getSimpleName();
+        final var message = e.getMessage() != null ? e.getMessage() : "An unexpected error occurred";
 
         final var uri = UriBuilder.fromPath("/kcal/error")
                 .queryParam("title", title)

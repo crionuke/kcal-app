@@ -1,4 +1,4 @@
-package app.starters.kcal.error;
+package app.starters.kcal.page.errorPage;
 
 import io.quarkus.qute.i18n.Message;
 import io.quarkus.qute.i18n.MessageBundle;

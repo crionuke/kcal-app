@@ -1,4 +1,4 @@
-package app.starters.kcal.error;
+package app.starters.kcal.page.errorPage;
 
 import app.starters.kcal.page.PageData;
 

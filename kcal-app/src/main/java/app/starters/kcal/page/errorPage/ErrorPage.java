@@ -1,4 +1,4 @@
-package app.starters.kcal.error;
+package app.starters.kcal.page.errorPage;
 
 import app.starters.kcal.branding.BrandingConfig;
 import app.starters.kcal.security.UserIdentity;
@@ -19,8 +19,8 @@ import lombok.extern.slf4j.Slf4j;
 @AllArgsConstructor
 public class ErrorPage {
 
-    final UserIdentity userIdentity;
     final BrandingConfig brandingConfig;
+    final UserIdentity userIdentity;
 
     @CheckedTemplate
     public static class Templates {
@@ -29,9 +29,8 @@ public class ErrorPage {
 
     @GET
     @Produces(MediaType.TEXT_HTML)
-    public TemplateInstance get(
-            @QueryParam("title") final String title,
-            @QueryParam("message") final String message) {
+    public TemplateInstance get(@QueryParam("title") final String title,
+                                @QueryParam("message") final String message) {
         final var data = new ErrorData();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
