@@ -16,7 +16,7 @@ public class ProductSearchRepository implements PanacheRepository<Product> {
 
     final TsQueryService tsQueryService;
 
-    public PageResponse<Product> search(final ProductSearch search) {
+    public PageResponse<Product> search(final String userId, final ProductSearch search) {
         final int pageSize = Objects.requireNonNullElse(search.size, 100);
 
         final var query = tsQueryService.buildTsQuery(search.phrase);
@@ -25,19 +25,23 @@ public class ProductSearchRepository implements PanacheRepository<Product> {
                 select count(*) from kcal_product
                 where search_vector @@ to_tsquery('simple', :query)
                 and deleted = false
+                and (published = true or created_by = :userId)
                 """;
         final var countQuery = getEntityManager().createNativeQuery(countSql, Long.class);
         countQuery.setParameter("query", query);
+        countQuery.setParameter("userId", userId);
         final var totalItems = (Long) countQuery.getSingleResult();
 
         final var itemsSql = """
                 select * from kcal_product
                 where search_vector @@ to_tsquery('simple', :query)
                 and deleted = false
+                and (published = true or created_by = :userId)
                 order by ts_rank(search_vector, to_tsquery('simple', :query)) desc, id asc
                 """;
         final var itemsQuery = getEntityManager().createNativeQuery(itemsSql, Product.class);
         itemsQuery.setParameter("query", query);
+        itemsQuery.setParameter("userId", userId);
         itemsQuery.setMaxResults(pageSize);
         @SuppressWarnings("unchecked")
         final var items = (List<Product>) itemsQuery.getResultList();

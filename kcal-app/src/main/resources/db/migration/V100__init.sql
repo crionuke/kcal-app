@@ -17,6 +17,7 @@ create table kcal_product (
     proteins numeric(21, 4),
     fats numeric(21, 4),
     icon text not null,
+    published boolean not null,
     search_vector tsvector generated always as (to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(brand, ''))) stored
 );
 

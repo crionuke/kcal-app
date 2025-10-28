@@ -38,6 +38,7 @@ public class ProductService {
         product.setProteins(newProduct.proteins);
         product.setFats(newProduct.fats);
         product.setIcon(newProduct.icon != null ? newProduct.icon : getRandomIcon());
+        product.setPublished(false);
 
         productRepository.persist(product);
         log.info("Created new product: {}", product);
@@ -50,8 +51,8 @@ public class ProductService {
         return icons[randomIndex];
     }
 
-    public PageResponse<Product> search(final ProductSearch search) {
-        return productSearchRepository.search(search);
+    public PageResponse<Product> search(final String userId, final ProductSearch search) {
+        return productSearchRepository.search(userId, search);
     }
 
     public PageResponse<Product> filter(final String createdBy, final ProductFilter filter) {

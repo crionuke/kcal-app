@@ -53,7 +53,7 @@ public class SearchProductsPage {
             search.phrase = phrase.trim();
             search.size = 50;
 
-            final var results = productService.search(search);
+            final var results = productService.search(userIdentity.getUserId(), search);
 
             data.products = results.items.stream()
                     .map(product -> {

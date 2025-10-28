@@ -25,4 +25,5 @@ public class ProductDto {
     public BigDecimal proteins;
     public BigDecimal fats;
     public ProductIcon icon;
+    public Boolean published;
 }

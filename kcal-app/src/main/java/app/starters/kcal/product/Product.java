@@ -52,6 +52,9 @@ public class Product extends BaseEntity {
     @Column(nullable = false)
     private ProductIcon icon;
 
+    @Column(nullable = false)
+    private Boolean published;
+
     public ProductDto toDto() {
         final var dto = new ProductDto();
         dto.id = getId();
@@ -67,6 +70,7 @@ public class Product extends BaseEntity {
         dto.proteins = proteins;
         dto.fats = fats;
         dto.icon = icon;
+        dto.published = published;
 
         return dto;
     }
