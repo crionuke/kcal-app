@@ -1,5 +1,6 @@
 package app.starters.kcal.page.recentRecords;
 
+import app.starters.kcal.branding.BrandingConfig;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.EnergyCalculationService;
@@ -30,6 +31,7 @@ public class RecentRecordsPage {
     final RecordService recordService;
     final UserIdentity userIdentity;
     final EnergyCalculationService energyCalculationService;
+    final BrandingConfig brandingConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -46,6 +48,7 @@ public class RecentRecordsPage {
         data.meal = meal;
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
+        data.kcalFitBranding = brandingConfig.kcalFit();
 
         final var filter = new RecordFilter();
         filter.deleted = false;

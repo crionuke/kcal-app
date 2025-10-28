@@ -1,5 +1,6 @@
 package app.starters.kcal.page.newProduct;
 
+import app.starters.kcal.branding.BrandingConfig;
 import app.starters.kcal.product.ProductService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.CacheService;
@@ -42,6 +43,7 @@ public class NewProductPage {
     final ProductService productService;
     final CacheService cacheService;
     final UserIdentity userIdentity;
+    final BrandingConfig brandingConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -62,6 +64,7 @@ public class NewProductPage {
         data.selectedEnergyBase = EnergyBase.PER_100G;
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
+        data.kcalFitBranding = brandingConfig.kcalFit();
 
         final var cachedForm = cacheService.getFormDraft(userIdentity.getUserId(), FormType.NEW_PRODUCT,
                 NewProductForm.class);

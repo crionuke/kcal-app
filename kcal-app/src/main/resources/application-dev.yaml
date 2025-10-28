@@ -26,6 +26,8 @@ quarkus:
     hosts: redis://localhost:6379
     timeout: 10s
 kcal:
+  branding:
+    kcal-fit: true
   guests:
     enabled: true
     cookie:

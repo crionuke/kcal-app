@@ -1,5 +1,6 @@
 package app.starters.kcal.page.changeGoal;
 
+import app.starters.kcal.branding.BrandingConfig;
 import app.starters.kcal.extenstion.BigDecimalExtensions;
 import app.starters.kcal.goal.GoalNotFound;
 import app.starters.kcal.goal.GoalService;
@@ -42,6 +43,7 @@ public class ChangeGoalPage {
 
     final ObjectMapper objectMapper;
     final UserIdentity userIdentity;
+    final BrandingConfig brandingConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -57,6 +59,7 @@ public class ChangeGoalPage {
         final var data = new ChangeGoalData();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
+        data.kcalFitBranding = brandingConfig.kcalFit();
 
         data.date = thisDay.toLocalDate();
         final var existingGoal = goalService.getForDay(userIdentity.getUserId(), data.date);

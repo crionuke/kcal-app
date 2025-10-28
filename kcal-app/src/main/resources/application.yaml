@@ -54,6 +54,8 @@ quarkus:
           paths: /kcal/*
           policy: permit
 kcal:
+  branding:
+    kcal-fit: ${KCAL_FIT_BRANDING:false}
   guests:
     enabled: ${GUEST_ENABLED:true}
     cookie:

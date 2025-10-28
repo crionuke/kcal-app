@@ -1,5 +1,6 @@
 package app.starters.kcal.page.newRecord;
 
+import app.starters.kcal.branding.BrandingConfig;
 import app.starters.kcal.product.ProductService;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
@@ -44,6 +45,7 @@ public class NewRecordPage {
     final CacheService cacheService;
 
     final UserIdentity userIdentity;
+    final BrandingConfig brandingConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -68,6 +70,7 @@ public class NewRecordPage {
         data.meal = meal;
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
+        data.kcalFitBranding = brandingConfig.kcalFit();
 
         if (copyFrom != null) {
             final var record = recordService.getById(copyFrom);

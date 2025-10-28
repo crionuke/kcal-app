@@ -1,5 +1,6 @@
 package app.starters.kcal.page.rootPage;
 
+import app.starters.kcal.branding.BrandingConfig;
 import app.starters.kcal.security.UserIdentity;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
@@ -23,6 +24,7 @@ public class RootPage {
 
     final SecurityIdentity securityIdentity;
     final UserIdentity userIdentity;
+    final BrandingConfig brandingConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -38,6 +40,7 @@ public class RootPage {
         final var data = new RootPageData();
         data.guest = false;
         data.username = "";
+        data.kcalFitBranding = brandingConfig.kcalFit();
         return Response.ok(Templates.rootPage(data)).build();
     }
 }

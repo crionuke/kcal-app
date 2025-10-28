@@ -1,5 +1,6 @@
 package app.starters.kcal.page.mergeGuest;
 
+import app.starters.kcal.branding.BrandingConfig;
 import app.starters.kcal.client.ApiClients;
 import app.starters.kcal.guest.GuestService;
 import app.starters.kcal.product.ProductService;
@@ -35,6 +36,7 @@ public class MergeGuestPage {
     final GuestService guestService;
     final UserIdentity userIdentity;
     final ApiClients apiClients;
+    final BrandingConfig brandingConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -63,6 +65,7 @@ public class MergeGuestPage {
         final var data = new MergeGuestData();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
+        data.kcalFitBranding = brandingConfig.kcalFit();
         data.recordCount = recordCount;
         data.productCount = productCount;
         return Response.ok(Templates.mergeGuest(data)).build();
