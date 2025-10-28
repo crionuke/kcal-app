@@ -24,6 +24,7 @@ public class IdentityAugmentor implements SecurityIdentityAugmentor {
             final var username = jsonWebToken.getClaim(Claims.preferred_username);
 
             final var builder = QuarkusSecurityIdentity.builder(securityIdentity);
+            builder.addAttribute(AttributeConstants.USER_ID, userId);
             builder.addAttribute(AttributeConstants.USERNAME, username);
             builder.addAttribute(AttributeConstants.TIMEZONE, ZoneId.systemDefault());
             return Uni.createFrom().item(builder.build());

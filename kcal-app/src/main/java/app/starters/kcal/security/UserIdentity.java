@@ -28,7 +28,7 @@ public class UserIdentity {
         if (securityIdentity.isAnonymous()) {
             return guestContext.get().uid();
         } else {
-            return securityIdentity.getPrincipal().getName();
+            return securityIdentity.getAttribute(AttributeConstants.USER_ID);
         }
     }
 

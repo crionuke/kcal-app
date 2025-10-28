@@ -1,6 +1,6 @@
 package app.starters.kcal.page.mergeGuest;
 
-import app.starters.kcal.client.GuestApiClient;
+import app.starters.kcal.client.ApiClients;
 import app.starters.kcal.guest.GuestService;
 import app.starters.kcal.product.ProductService;
 import app.starters.kcal.record.RecordService;
@@ -20,7 +20,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.eclipse.microprofile.rest.client.inject.RestClient;
 
 import java.net.URI;
 
@@ -30,13 +29,12 @@ import java.net.URI;
 @Path("/kcal/merge-guest")
 public class MergeGuestPage {
 
-    final GuestService guestService;
-    final RecordService recordService;
-    final ProductService productService;
     final MergeGuestService mergeGuestService;
+    final ProductService productService;
+    final RecordService recordService;
+    final GuestService guestService;
     final UserIdentity userIdentity;
-    @RestClient
-    final GuestApiClient guestApiClient;
+    final ApiClients apiClients;
 
     @CheckedTemplate
     public static class Templates {
@@ -87,7 +85,7 @@ public class MergeGuestPage {
             log.info("User chose not to transfer guest data");
         }
 
-        guestApiClient.delete(guestUid);
+        apiClients.getGuestApiClient().delete(guestUid);
 
         return Response.seeOther(URI.create("/kcal/main-page"))
                 .cookie(guestService.createExpiredCookie())

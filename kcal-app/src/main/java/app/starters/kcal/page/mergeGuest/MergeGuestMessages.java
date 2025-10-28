@@ -17,4 +17,19 @@ public interface MergeGuestMessages {
 
     @Message
     String no();
+
+    @Message
+    String guestDataLabel();
+
+    @Message
+    String recordSingular();
+
+    @Message
+    String recordPlural();
+
+    @Message
+    String productSingular();
+
+    @Message
+    String productPlural();
 }

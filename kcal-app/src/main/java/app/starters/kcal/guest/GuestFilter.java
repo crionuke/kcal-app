@@ -1,6 +1,6 @@
 package app.starters.kcal.guest;
 
-import app.starters.kcal.client.GuestApiClient;
+import app.starters.kcal.client.ApiClients;
 import app.starters.schema.core.guest.GuestDto;
 import app.starters.schema.core.guest.NewGuest;
 import io.quarkus.security.identity.SecurityIdentity;
@@ -14,7 +14,6 @@ import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.Provider;
 import lombok.extern.slf4j.Slf4j;
-import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.jboss.resteasy.reactive.ClientWebApplicationException;
 
 import java.io.IOException;
@@ -27,21 +26,21 @@ import java.util.UUID;
 public class GuestFilter implements ContainerRequestFilter, ContainerResponseFilter {
 
     final SecurityIdentity securityIdentity;
-    final GuestApiClient guestApiClient;
     final GuestService guestService;
     final GuestsConfig guestsConfig;
     final GuestContext guestContext;
+    final ApiClients apiClients;
 
-    public GuestFilter(@RestClient final GuestApiClient guestApiClient,
-                       final SecurityIdentity securityIdentity,
+    public GuestFilter(final SecurityIdentity securityIdentity,
                        final GuestService guestService,
                        final GuestsConfig guestsConfig,
-                       final GuestContext guestContext) {
+                       final GuestContext guestContext,
+                       final ApiClients apiClients) {
         this.guestService = guestService;
         this.securityIdentity = securityIdentity;
-        this.guestApiClient = guestApiClient;
         this.guestsConfig = guestsConfig;
         this.guestContext = guestContext;
+        this.apiClients = apiClients;
     }
 
     @Override
@@ -102,7 +101,7 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
 
     GuestDto getGuest(final String uid) {
         try {
-            return guestApiClient.get(uid);
+            return apiClients.getGuestApiClient().get(uid);
         } catch (ClientWebApplicationException e) {
             if (e.getResponse().getStatus() == Response.Status.NOT_FOUND.getStatusCode()) {
                 log.info("No guest found for the provided uid: {}", uid);
@@ -120,6 +119,6 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
         final var newGuest = new NewGuest();
         newGuest.uid = newUid;
         newGuest.timezone = ZoneId.systemDefault();
-        return guestApiClient.create(newGuest);
+        return apiClients.getGuestApiClient().create(newGuest);
     }
 }
