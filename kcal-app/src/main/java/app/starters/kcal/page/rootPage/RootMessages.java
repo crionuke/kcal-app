@@ -10,7 +10,13 @@ public interface RootMessages {
     String pageTitle();
 
     @Message
+    String pageTitleKcalFit();
+
+    @Message
     String heading();
+
+    @Message
+    String headingKcalFit();
 
     @Message
     String subtitle();

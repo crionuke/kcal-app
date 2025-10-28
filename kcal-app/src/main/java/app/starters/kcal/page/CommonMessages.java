@@ -14,10 +14,16 @@ public interface CommonMessages {
     String appName();
 
     @Message
+    String appNameKcalFit();
+
+    @Message
     String logout();
 
     @Message
     String footerText();
+
+    @Message
+    String footerTextKcalFit();
 
     @Message
     String previous();
