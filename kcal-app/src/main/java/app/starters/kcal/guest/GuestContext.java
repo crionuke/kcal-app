@@ -28,7 +28,6 @@ public class GuestContext {
     @Builder
     public record Context(String username,
                           ZoneId timezone,
-                          String uid,
-                          boolean newlyCreated) {
+                          String uid) {
     }
 }

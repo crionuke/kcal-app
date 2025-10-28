@@ -1,6 +1,8 @@
 package app.starters.core.guest;
 
-public class GuestNotFound extends RuntimeException {
+import app.starters.core.error.NotFound;
+
+public class GuestNotFound extends NotFound {
 
     public GuestNotFound(final String uid) {
         super("Guest not found for uid: " + uid);

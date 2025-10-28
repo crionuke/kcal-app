@@ -9,10 +9,13 @@ import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
 import jakarta.ws.rs.container.ContainerResponseContext;
 import jakarta.ws.rs.container.ContainerResponseFilter;
+import jakarta.ws.rs.core.Cookie;
 import jakarta.ws.rs.core.HttpHeaders;
+import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.Provider;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
+import org.jboss.resteasy.reactive.ClientWebApplicationException;
 
 import java.io.IOException;
 import java.time.ZoneId;
@@ -48,32 +51,22 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
         }
 
         final GuestDto guest;
-        final boolean newlyCreated;
 
         final var guestUid = getGuestUid(requestContext);
         if (guestUid != null) {
-            guest = guestApiClient.get(guestUid);
-            newlyCreated = false;
+            guest = getGuest(guestUid);
         } else {
             if (!securityIdentity.isAnonymous()) {
                 return;
             }
 
-            final var newUid = UUID.randomUUID().toString();
-            log.info("Generated new guests uid: {}", newUid);
-
-            final var newGuest = new NewGuest();
-            newGuest.uid = newUid;
-            newGuest.timezone = ZoneId.systemDefault();
-            guest = guestApiClient.create(newGuest);
-            newlyCreated = true;
+            guest = createGuest();
         }
 
         guestContext.set(new GuestContext.Context.ContextBuilder()
                 .uid(guest.uid)
                 .username("Guest")
                 .timezone(guest.timezone)
-                .newlyCreated(newlyCreated)
                 .build());
     }
 
@@ -81,16 +74,19 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
     public void filter(final ContainerRequestContext requestContext,
                        final ContainerResponseContext responseContext) throws IOException {
         final var context = guestContext.get();
-        if (context != null && context.newlyCreated()) {
+        if (context != null && !context.uid().equals(getGuestUid(requestContext))) {
             final var guestCookie = guestService.createGuestCookie(context.uid());
             responseContext.getHeaders().add(HttpHeaders.SET_COOKIE, guestCookie);
         }
     }
 
-    String getGuestUid(final ContainerRequestContext requestContext) {
+    Cookie getCookie(final ContainerRequestContext requestContext) {
         final var requestCookies = requestContext.getCookies();
+        return requestCookies.get(guestsConfig.cookie().name());
+    }
 
-        final var cookie = requestCookies.get(guestsConfig.cookie().name());
+    String getGuestUid(final ContainerRequestContext requestContext) {
+        final var cookie = getCookie(requestContext);
         if (cookie == null) {
             return null;
         }
@@ -102,5 +98,28 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
             log.warn("Failed to verify cookie. {}", e.getMessage());
             return null;
         }
+    }
+
+    GuestDto getGuest(final String uid) {
+        try {
+            return guestApiClient.get(uid);
+        } catch (ClientWebApplicationException e) {
+            if (e.getResponse().getStatus() == Response.Status.NOT_FOUND.getStatusCode()) {
+                log.info("No guest found for the provided uid: {}", uid);
+                return createGuest();
+            } else {
+                throw e;
+            }
+        }
+    }
+
+    GuestDto createGuest() {
+        final var newUid = UUID.randomUUID().toString();
+        log.info("Generated new guests uid: {}", newUid);
+
+        final var newGuest = new NewGuest();
+        newGuest.uid = newUid;
+        newGuest.timezone = ZoneId.systemDefault();
+        return guestApiClient.create(newGuest);
     }
 }
