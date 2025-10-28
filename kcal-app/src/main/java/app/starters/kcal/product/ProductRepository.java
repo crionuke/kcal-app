@@ -27,4 +27,12 @@ public class ProductRepository implements PanacheRepository<Product> {
         return findByIdNotDeleted(id)
                 .orElseThrow(() -> new ProductNotFound(id));
     }
+
+    public long countByCreatedBy(final String createdBy) {
+        return count("createdBy = ?1 and deleted = false", createdBy);
+    }
+
+    public int updateCreatedBy(final String oldCreatedBy, final String newCreatedBy) {
+        return update("createdBy = ?1 where createdBy = ?2", newCreatedBy, oldCreatedBy);
+    }
 }

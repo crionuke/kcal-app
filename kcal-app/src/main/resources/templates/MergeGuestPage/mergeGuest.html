@@ -9,7 +9,21 @@
         </div>
 
         <div class="pt-3">
-            <p class="mb-4">{mergeGuest:question}</p>
+            <p class="mb-3">{mergeGuest:question}</p>
+
+            {#if data.recordCount > 0 || data.productCount > 0}
+            <div class="mb-4">
+                <p class="mb-2"><strong>{mergeGuest:guestDataLabel}</strong></p>
+                <ul class="mb-0">
+                    {#if data.recordCount > 0}
+                    <li>{data.recordCount} {data.recordCount == 1 ? mergeGuest:recordSingular : mergeGuest:recordPlural}</li>
+                    {/if}
+                    {#if data.productCount > 0}
+                    <li>{data.productCount} {data.productCount == 1 ? mergeGuest:productSingular : mergeGuest:productPlural}</li>
+                    {/if}
+                </ul>
+            </div>
+            {/if}
 
             <form action="/kcal/merge-guest" method="post">
                 <div class="d-flex justify-content-end gap-2">

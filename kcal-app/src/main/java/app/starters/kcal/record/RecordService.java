@@ -80,4 +80,14 @@ public class RecordService {
         recordRepository.persist(record);
         log.info("Deleted record: {}", record);
     }
+
+    public long countByCreatedBy(final String createdBy) {
+        return recordRepository.countByCreatedBy(createdBy);
+    }
+
+    public int transferOwnership(final String fromUserId, final String toUserId) {
+        final var count = recordRepository.updateCreatedBy(fromUserId, toUserId);
+        log.info("Transferred {} records from {} to {}", count, fromUserId, toUserId);
+        return count;
+    }
 }

@@ -16,4 +16,12 @@ public class RecordRepository implements PanacheRepository<Record> {
                 .singleResultOptional()
                 .orElseThrow(() -> new RecordNotFound(id));
     }
+
+    public long countByCreatedBy(final String createdBy) {
+        return count("createdBy", createdBy);
+    }
+
+    public int updateCreatedBy(final String oldCreatedBy, final String newCreatedBy) {
+        return update("createdBy = ?1 where createdBy = ?2", newCreatedBy, oldCreatedBy);
+    }
 }

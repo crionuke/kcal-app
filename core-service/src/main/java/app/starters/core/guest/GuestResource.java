@@ -30,4 +30,10 @@ public class GuestResource implements GuestApi {
     public GuestDto get(final String uid) {
         return guestService.getByUid(uid).toDto();
     }
+
+    @Override
+    @RolesAllowed(RoleConstants.STARTERS_APP)
+    public void delete(final String uid) {
+        guestService.deleteByUid(uid);
+    }
 }

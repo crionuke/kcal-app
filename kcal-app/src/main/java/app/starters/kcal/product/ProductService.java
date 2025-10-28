@@ -59,4 +59,14 @@ public class ProductService {
         authorizationFilter.createdBy = createdBy;
         return productFilterRepository.filter(filter, authorizationFilter);
     }
+
+    public long countByCreatedBy(final String createdBy) {
+        return productRepository.countByCreatedBy(createdBy);
+    }
+
+    public int transferOwnership(final String fromUserId, final String toUserId) {
+        final var count = productRepository.updateCreatedBy(fromUserId, toUserId);
+        log.info("Transferred {} products from {} to {}", count, fromUserId, toUserId);
+        return count;
+    }
 }

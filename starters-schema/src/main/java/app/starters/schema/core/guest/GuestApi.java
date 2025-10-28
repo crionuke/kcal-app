@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -24,4 +25,8 @@ public interface GuestApi {
     @Path("/{uid}")
     @Produces(MediaType.APPLICATION_JSON)
     GuestDto get(@PathParam("uid") @NotBlank @Size(max = 36) String uid);
+
+    @DELETE
+    @Path("/{uid}")
+    void delete(@PathParam("uid") @NotBlank @Size(max = 36) String uid);
 }

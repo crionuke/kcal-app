@@ -1,6 +1,9 @@
 package app.starters.kcal.page.mergeGuest;
 
+import app.starters.kcal.client.GuestApiClient;
 import app.starters.kcal.guest.GuestService;
+import app.starters.kcal.product.ProductService;
+import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
@@ -17,6 +20,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
 
 import java.net.URI;
 
@@ -27,7 +31,12 @@ import java.net.URI;
 public class MergeGuestPage {
 
     final GuestService guestService;
+    final RecordService recordService;
+    final ProductService productService;
+    final MergeGuestService mergeGuestService;
     final UserIdentity userIdentity;
+    @RestClient
+    final GuestApiClient guestApiClient;
 
     @CheckedTemplate
     public static class Templates {
@@ -43,19 +52,42 @@ public class MergeGuestPage {
             return Response.seeOther(URI.create("/kcal/main-page")).build();
         }
 
+        final var guestUid = guestContext.uid();
+        final var recordCount = recordService.countByCreatedBy(guestUid);
+        final var productCount = productService.countByCreatedBy(guestUid);
+
+        if (recordCount == 0 && productCount == 0) {
+            return Response.seeOther(URI.create("/kcal/main-page"))
+                    .cookie(guestService.createExpiredCookie())
+                    .build();
+        }
+
         final var data = new MergeGuestData();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
+        data.recordCount = recordCount;
+        data.productCount = productCount;
         return Response.ok(Templates.mergeGuest(data)).build();
     }
 
     @POST
     public Response post(@Valid @NotNull @BeanParam final MergeGuestForm form) {
+        final var guestContext = userIdentity.getGuestContext().get();
+        if (guestContext == null) {
+            return Response.seeOther(URI.create("/kcal/main-page")).build();
+        }
+
+        final var guestUid = guestContext.uid();
+        final var userId = userIdentity.getUserId();
+
         if (form.isTransfer()) {
-            log.info("User chose to transfer guest data");
+            log.info("User chose to transfer guest data from {} to {}", guestUid, userId);
+            mergeGuestService.mergeGuestData(guestUid, userId);
         } else {
             log.info("User chose not to transfer guest data");
         }
+
+        guestApiClient.delete(guestUid);
 
         return Response.seeOther(URI.create("/kcal/main-page"))
                 .cookie(guestService.createExpiredCookie())

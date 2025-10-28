@@ -36,4 +36,11 @@ public class GuestService {
         log.info("Created new guest for uid: {}", uid);
         return guest;
     }
+
+    public void deleteByUid(final String uid) {
+        final var guest = guestRepository.findByUidRequired(uid);
+        guest.setDeleted(true);
+        guestRepository.persist(guest);
+        log.info("Deleted guest with uid: {}", uid);
+    }
 }
