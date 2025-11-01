@@ -7,4 +7,4 @@
 
 ## Scripts
 
-./localtesting.sh - runs the local testing environment using Docker Compose 
+./docker_compose.sh - runs the local environment using Docker Compose 
