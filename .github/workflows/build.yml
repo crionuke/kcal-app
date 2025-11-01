@@ -34,10 +34,14 @@ jobs:
           path: ~/.m2
           key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
           restore-keys: ${{ runner.os }}-m2
+      - name: Run test environment
+        run: ./docker_up.sh && sleep 10
       - name: Build project
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: ./mvnw -B install
+      - name: Stop test environment
+        run: ./docker_down.sh
 
   push-images:
     runs-on: ubuntu-24.04
