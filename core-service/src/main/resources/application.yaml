@@ -4,6 +4,7 @@ quarkus:
   log:
     level: ${LOG_LEVEL:INFO}
   container-image:
+    registry: ghcr.io
     group: crionuke
     name: starters-core-service
     build: true

@@ -6,6 +6,7 @@ quarkus:
   default-locale: en
   locales: en,ru
   container-image:
+    registry: ghcr.io
     group: crionuke
     name: starters-kcal-app
     build: true
