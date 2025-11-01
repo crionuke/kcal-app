@@ -6,8 +6,8 @@ quarkus:
   default-locale: en
   locales: en,ru
   container-image:
-    group: starters
-    name: kcal-app
+    group: crionuke
+    name: starters-kcal-app
     build: true
   datasource:
     db-kind: postgresql
