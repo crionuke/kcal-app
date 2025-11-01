@@ -1,0 +1,11 @@
+---
+- name: Initialize
+  hosts: default_server
+  become: true
+  roles:
+    - role: init_server
+    - role: init_swapfile
+    - role: set_hostnames
+    - role: install_docker
+    - role: use_volume
+    - role: create_user

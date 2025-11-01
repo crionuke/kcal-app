@@ -1,0 +1,21 @@
+---
+- name: Ensure the user exists
+  ansible.builtin.user:
+    name: "{{ server_username }}"
+    generate_ssh_key: true
+    password_lock: true
+    groups: "sudo, docker"
+    shell: "/bin/bash"
+    state: present
+
+- name: Ensure .ssh directory exists for the new user
+  ansible.builtin.file:
+    path: "/home/{{ server_username }}/.ssh"
+    state: directory
+    owner: "{{ server_username }}"
+    group: "{{ server_username }}"
+    mode: "0755"
+
+- name: Copy SSH key from root to the new user
+  ansible.builtin.command:
+    cmd: rsync --archive --chown={{ server_username }}:{{ server_username }} /root/.ssh/authorized_keys /home/{{ server_username }}/.ssh/authorized_keys

@@ -1,0 +1,4 @@
+---
+- name: Prune Docker system
+  ansible.builtin.command:
+    cmd: docker system prune -af --volumes

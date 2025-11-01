@@ -1,0 +1,8 @@
+---
+- name: Reset containers
+  community.docker.docker_compose_v2:
+    project_name: "starters"
+    project_src: "/home/{{ server_username }}/starters"
+    remove_orphans: true
+    remove_volumes: true
+    state: absent

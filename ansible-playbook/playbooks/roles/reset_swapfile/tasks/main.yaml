@@ -1,0 +1,15 @@
+---
+- name: Disable the current swap file if active
+  command: swapoff /swapfile
+  ignore_errors: yes
+
+- name: Remove the current swap file if it exists
+  file:
+    path: /swapfile
+    state: absent
+
+- name: Remove the swap file entry from the fstab configuration
+  ansible.builtin.lineinfile:
+    path: /etc/fstab
+    line: "/swapfile none swap sw 0 0"
+    state: absent

@@ -9,10 +9,11 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>ansible-playbook</module>
         <module>core-service</module>
+        <module>docker-compose</module>
         <module>kcal-app</module>
         <module>starters-schema</module>
-        <module>docker-compose</module>
     </modules>
 
     <properties>

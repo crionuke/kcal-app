@@ -1,0 +1,7 @@
+---
+- name: Down containers
+  community.docker.docker_compose_v2:
+    project_name: "starters"
+    project_src: "/home/{{ server_username }}/starters"
+    remove_orphans: true
+    state: absent
