@@ -39,7 +39,7 @@ jobs:
       - name: Build project
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: ./mvnw -B install -Dquarkus.container-image.registry=ghcr.io
+        run: ./mvnw -B -Dquarkus.container-image.registry=ghcr.io install
       - name: Stop test environment
         run: ./docker_down.sh
 
@@ -71,8 +71,8 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Push image for core-service
         run: |
-          ./mvnw -B install -DskipTests -Dquarkus.container-image.push=true -pl core-service -am
+          ./mvnw -B -Dquarkus.container-image.registry=ghcr.io -Dquarkus.container-image.push=true install -DskipTests -pl core-service -am
       - name: Push image for kcal-app
         run: |
-          ./mvnw -B install -DskipTests -Dquarkus.container-image.push=true -pl kcal-app -am
+          ./mvnw -B -Dquarkus.container-image.registry=ghcr.io -Dquarkus.container-image.push=true install -DskipTests -pl kcal-app -am
           
