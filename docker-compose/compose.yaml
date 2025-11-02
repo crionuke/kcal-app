@@ -1,3 +1,9 @@
+# postgres - localhost:5432
+# redis - localhost:6379
+# keycloak - localhost:8001
+# core-service - localhost:8002
+# kcal-app - localhost:8003
+
 name: starters
 
 services:

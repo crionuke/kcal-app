@@ -23,7 +23,7 @@ Wait a moment for the services to start, then open:
 - `./psql_core.sh` - instantly opens a psql session as the **core** user
 - `./psql_kcal.sh` - instantly opens a psql session as the **kcal** user
 
-`## Deployment (available in ./ansible-playbook)`
+## Deployment (available in ./ansible-playbook)
 
 - `./connect.sh` - connects to the server via SSH
 - `./init.sh` - initializes the server from scratch
