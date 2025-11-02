@@ -6,7 +6,6 @@ quarkus:
   default-locale: en
   locales: en,ru
   container-image:
-    registry: ghcr.io
     group: crionuke
     name: starters-kcal-app
     build: true
@@ -43,7 +42,7 @@ quarkus:
     core-service:
       url: ${CORE_SERVICE_URL}
   redis:
-    hosts: ${REDIS_HOST:redis://localhost:6379}
+    hosts: ${REDIS_HOST}
     timeout: ${REDIS_TIMEOUT:10s}
   http:
     auth:
@@ -57,10 +56,10 @@ quarkus:
 kcal:
   branding:
     kcal-fit: ${KCAL_FIT_BRANDING:false}
-  guests:
+  guest:
     enabled: ${GUEST_ENABLED:true}
     cookie:
-      name: ${GUESTS_COOKIE_NAME:guest-session}
-      max-age: ${GUESTS_COOKIE_MAX_AGE:2592000}
-      secure: ${GUESTS_COOKIE_SECURE:true}
-      secret: ${GUESTS_COOKIE_SECRET}
+      name: ${GUEST_COOKIE_NAME:kcal-session}
+      max-age: ${GUEST_COOKIE_MAX_AGE:2592000}
+      secure: ${GUEST_COOKIE_SECURE:true}
+      secret: ${GUEST_COOKIE_SECRET}

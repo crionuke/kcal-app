@@ -28,10 +28,10 @@ quarkus:
 kcal:
   branding:
     kcal-fit: true
-  guests:
+  guest:
     enabled: true
     cookie:
-      name: guest-session
+      name: kcal-dev-session
       max-age: 2592000
       secure: false
       secret: dev-secret

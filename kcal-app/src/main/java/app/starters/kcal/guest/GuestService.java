@@ -17,7 +17,7 @@ public class GuestService {
     private static final String HMAC_ALGORITHM = "HmacSHA256";
     private static final String DELIMITER = ".";
 
-    final GuestsConfig config;
+    final GuestConfig config;
 
     public NewCookie createGuestCookie(final String guestUid) {
         final var draftCookie = createDraftCookie();

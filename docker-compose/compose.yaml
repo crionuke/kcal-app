@@ -6,8 +6,8 @@ services:
     container_name: "postgres"
     restart: unless-stopped
     profiles:
-      - localtesting
-      - standalone
+      - test
+      - prod
     environment:
       POSTGRES_USER: "starters"
       POSTGRES_PASSWORD: "starters"
@@ -24,8 +24,8 @@ services:
     container_name: "redis"
     restart: unless-stopped
     profiles:
-      - localtesting
-      - standalone
+      - test
+      - prod
     ports:
       - "6379:6379"
     networks:
@@ -34,11 +34,14 @@ services:
     image: "keycloak/keycloak:26.2"
     container_name: "keycloak"
     restart: unless-stopped
-    entrypoint: /opt/keycloak/bin/kc.sh start-dev --import-realm --features="docker,recovery-codes"
+    entrypoint: /opt/keycloak/bin/kc.sh start-dev --import-realm
     profiles:
-      - localtesting
-      - standalone
+      - test
+      - prod
     environment:
+      KC_HTTP_ENABLED: true
+      KC_HOSTNAME: http://localhost:8001
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: true
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://postgres:5432/starters
       KC_DB_USERNAME: keycloak
@@ -55,6 +58,55 @@ services:
       - starters
     volumes:
       - ./starters-realm.json:/opt/keycloak/data/import/starters-realm.json:r
+  core-service:
+    image: "crionuke/starters-core-service:${STARTERS_VERSION}"
+    container_name: "core-service"
+    restart: unless-stopped
+    pull_policy: never
+    depends_on:
+      - postgres
+      - redis
+      - keycloak
+    profiles:
+      - prod
+    environment:
+      DB_USERNAME: "core"
+      DB_PASSWORD: "core"
+      DB_URL: "jdbc:postgresql://postgres:5432/starters"
+      AUTH_SERVER_URL: "http://keycloak:8080"
+      AUTH_REALM: "starters"
+      AUTH_CLIENT_ID: "core-service"
+      AUTH_CLIENT_SECRET: "core-service"
+    ports:
+      - "8002:8080"
+    networks:
+      - starters
+  kcal-app:
+    image: "crionuke/starters-kcal-app:${STARTERS_VERSION}"
+    container_name: "kcal-app"
+    restart: unless-stopped
+    pull_policy: never
+    depends_on:
+      - postgres
+      - redis
+      - keycloak
+    profiles:
+      - prod
+    environment:
+      DB_USERNAME: "kcal"
+      DB_PASSWORD: "kcal"
+      DB_URL: "jdbc:postgresql://postgres:5432/starters"
+      AUTH_SERVER_URL: "http://keycloak:8080"
+      AUTH_REALM: "starters"
+      AUTH_CLIENT_ID: "kcal-app"
+      AUTH_CLIENT_SECRET: "kcal-app"
+      CORE_SERVICE_URL: "http://core-service:8080"
+      REDIS_HOST: "redis://redis:6379"
+      GUEST_COOKIE_SECRET: "prod-secret"
+    ports:
+      - "8003:8080"
+    networks:
+      - starters
 networks:
   starters:
     name: starters

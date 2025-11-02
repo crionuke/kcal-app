@@ -3,8 +3,8 @@ package app.starters.kcal.guest;
 import io.smallrye.config.ConfigMapping;
 import jakarta.validation.constraints.NotBlank;
 
-@ConfigMapping(prefix = "kcal.guests")
-public interface GuestsConfig {
+@ConfigMapping(prefix = "kcal.guest")
+public interface GuestConfig {
 
     boolean enabled();
 

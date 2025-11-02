@@ -27,25 +27,25 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
 
     final SecurityIdentity securityIdentity;
     final GuestService guestService;
-    final GuestsConfig guestsConfig;
+    final GuestConfig guestConfig;
     final GuestContext guestContext;
     final ApiClients apiClients;
 
     public GuestFilter(final SecurityIdentity securityIdentity,
                        final GuestService guestService,
-                       final GuestsConfig guestsConfig,
+                       final GuestConfig guestConfig,
                        final GuestContext guestContext,
                        final ApiClients apiClients) {
         this.guestService = guestService;
         this.securityIdentity = securityIdentity;
-        this.guestsConfig = guestsConfig;
+        this.guestConfig = guestConfig;
         this.guestContext = guestContext;
         this.apiClients = apiClients;
     }
 
     @Override
     public void filter(final ContainerRequestContext requestContext) throws IOException {
-        if (!guestsConfig.enabled()) {
+        if (!guestConfig.enabled()) {
             return;
         }
 
@@ -81,7 +81,7 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
 
     Cookie getCookie(final ContainerRequestContext requestContext) {
         final var requestCookies = requestContext.getCookies();
-        return requestCookies.get(guestsConfig.cookie().name());
+        return requestCookies.get(guestConfig.cookie().name());
     }
 
     String getGuestUid(final ContainerRequestContext requestContext) {

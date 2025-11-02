@@ -24,10 +24,12 @@ quarkus:
     hosts: redis://localhost:6379
     timeout: 10s
 kcal:
-  guests:
+  branding:
+    kcal-fit: false
+  guest:
     enabled: true
     cookie:
-      name: guest-session
+      name: kcal-test-session
       max-age: 2592000
       secure: false
       secret: test-secret
