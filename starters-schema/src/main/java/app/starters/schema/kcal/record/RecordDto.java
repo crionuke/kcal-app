@@ -19,8 +19,10 @@ public class RecordDto {
     public String createdBy;
     public OffsetDateTime updatedAt;
     public Boolean deleted;
-    public ProductDto product;
-    public BigDecimal quantity;
     public LocalDate dayDate;
     public MealType mealType;
+    public String title;
+    public ProductDto product;
+    public BigDecimal quantity;
+    public BigDecimal energy;
 }

@@ -39,18 +39,30 @@ public class RecordService {
     public Record create(final String createdBy,
                          final Long productId,
                          final NewRecord newRecord) {
-        final var product = productRepository.findByIdNotDeletedRequired(productId);
-
-        final var record = new Record();
-        record.setCreatedBy(createdBy);
-        record.setProduct(product);
-        record.setQuantity(newRecord.quantity);
-        record.setDayDate(newRecord.dayDate);
-        record.setMealType(newRecord.mealType);
-
-        recordRepository.persist(record);
-        log.info("Created new record: {}", record);
-        return record;
+        if (productId != null && newRecord.quantity != null) {
+            final var product = productRepository.findByIdNotDeletedRequired(productId);
+            final var record = new Record();
+            record.setCreatedBy(createdBy);
+            record.setProduct(product);
+            record.setQuantity(newRecord.quantity);
+            record.setDayDate(newRecord.dayDate);
+            record.setMealType(newRecord.mealType);
+            recordRepository.persist(record);
+            log.info("Created new record: {}", record);
+            return record;
+        } else if (newRecord.title != null && newRecord.energy != null) {
+            final var record = new Record();
+            record.setCreatedBy(createdBy);
+            record.setTitle(newRecord.title);
+            record.setEnergy(newRecord.energy);
+            record.setDayDate(newRecord.dayDate);
+            record.setMealType(newRecord.mealType);
+            recordRepository.persist(record);
+            log.info("Created new instant record: {}", record);
+            return record;
+        } else {
+            throw new IllegalArgumentException("Either product+quantity or title+energy must be provided");
+        }
     }
 
     public Record create(final String createdBy,
@@ -68,8 +80,25 @@ public class RecordService {
         return record;
     }
 
+    public Record createInstant(final String createdBy, final NewRecord newRecord) {
+        final var record = new Record();
+        record.setCreatedBy(createdBy);
+        record.setTitle(newRecord.title);
+        record.setEnergy(newRecord.energy);
+        record.setDayDate(newRecord.dayDate);
+        record.setMealType(newRecord.mealType);
+
+        recordRepository.persist(record);
+        log.info("Created new instant record: {}", record);
+        return record;
+    }
+
     public Record updateById(final Record record, final UpdateRecord updateRecord) {
-        record.setQuantity(updateRecord.quantity);
+        if (record.getProduct() != null) {
+            record.setQuantity(updateRecord.quantity);
+        } else {
+            record.setEnergy(updateRecord.energy);
+        }
         recordRepository.persist(record);
         log.info("Updated record: {}", record);
         return record;

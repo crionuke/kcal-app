@@ -28,13 +28,6 @@ public class Record extends BaseEntity {
     @Column(name = "created_by", nullable = false)
     private String createdBy;
 
-    @ManyToOne
-    @JoinColumn(name = "product_id", nullable = false)
-    private Product product;
-
-    @Column(nullable = false, precision = 21, scale = 4)
-    private BigDecimal quantity;
-
     @ToString.Include
     @Column(name = "day_date", nullable = false)
     private LocalDate dayDate;
@@ -44,6 +37,19 @@ public class Record extends BaseEntity {
     @Column(name = "meal_type", nullable = false)
     private MealType mealType;
 
+    @Column(name = "title", nullable = true)
+    private String title;
+
+    @ManyToOne
+    @JoinColumn(name = "product_id", nullable = true)
+    private Product product;
+
+    @Column(nullable = true, precision = 21, scale = 4)
+    private BigDecimal quantity;
+
+    @Column(name = "energy", precision = 21, scale = 4, nullable = true)
+    private BigDecimal energy;
+
     public RecordDto toDto() {
         final var dto = new RecordDto();
         dto.id = getId();
@@ -51,10 +57,12 @@ public class Record extends BaseEntity {
         dto.createdBy = getCreatedBy();
         dto.updatedAt = getUpdatedAt();
         dto.deleted = getDeleted();
-        dto.product = product.toDto();
-        dto.quantity = quantity;
-        dto.dayDate = dayDate;
         dto.mealType = mealType;
+        dto.dayDate = dayDate;
+        dto.title = title;
+        dto.product = product != null ? product.toDto() : null;
+        dto.quantity = quantity;
+        dto.energy = energy;
 
         return dto;
     }

@@ -99,4 +99,7 @@ public interface CommonMessages {
 
     @Message
     String display(MealType mealType);
+
+    @Message
+    String instantRecord();
 }

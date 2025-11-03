@@ -16,7 +16,7 @@ public class RecentRecordsData extends PageData {
 
     public static class RecordData {
         public Long id;
-        public String product;
+        public String title;
         public String brand;
         public BigDecimal quantity;
         public BigDecimal energy;

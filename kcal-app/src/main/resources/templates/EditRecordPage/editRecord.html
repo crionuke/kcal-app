@@ -29,9 +29,10 @@
 
             <form class="needs-validation" novalidate action="/kcal/edit-record/{data.recordId}/update" method="post">
                 <div class="row g-3">
+                    {#if data.isInstant}
                     <div class="col-12">
-                        <label class="form-label" for="product">{common:product}</label>
-                        <input id="product" type="text" class="form-control" value="{data.product}" disabled />
+                        <label class="form-label" for="title">{common:title}</label>
+                        <input id="title" type="text" class="form-control" value="{data.title}" disabled />
                     </div>
 
                     <div class="col-6">
@@ -46,7 +47,34 @@
 
                     <div class="col-6">
                         <label class="form-label" for="energy">{common:energy}</label>
-                        <input id="energy" type="text" class="form-control" value="{data.energy.display()}" disabled />
+                        <input id="energy" name="energy" type="text" class="form-control" value="{data.energy}"/>
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label" for="base">{common:base}</label>
+                        <input id="base" type="text" class="form-control" value="{enum:energyBase(data.base)}" disabled />
+                    </div>
+
+                    {#else}
+
+                    <div class="col-12">
+                        <label class="form-label" for="title">{common:product}</label>
+                        <input id="title" type="text" class="form-control" value="{data.title}" disabled />
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label" for="date">{common:date}</label>
+                        <input id="date" type="text" class="form-control" value="{data.date}" disabled />
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label" for="meal">{common:meal}</label>
+                        <input id="meal" type="text" class="form-control" value="{enum:mealType(data.meal)}" disabled />
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label" for="energy">{common:energy}</label>
+                        <input id="energy" type="text" class="form-control" value="{data.energy}" disabled/>
                     </div>
 
                     <div class="col-6">
@@ -59,6 +87,7 @@
                         <input id="quantity" name="quantity" type="text" class="form-control" value="{data.quantity}" required />
                         <div class="invalid-feedback">{common:quantityRequired}</div>
                     </div>
+                    {/if}
                 </div>
 
                 <div class="d-flex justify-content-between gap-2 mt-3">

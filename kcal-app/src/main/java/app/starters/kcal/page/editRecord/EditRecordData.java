@@ -10,11 +10,12 @@ import java.util.List;
 
 public class EditRecordData extends PageData {
 
-    public LocalDate date;
     public Long recordId;
-    public String product;
+    public LocalDate date;
     public MealType meal;
-    public BigDecimal energy;
+    public boolean isInstant;
+    public String title;
+    public String energy;
     public EnergyBase base;
     public String quantity;
     public List<EditRecordError> errors;

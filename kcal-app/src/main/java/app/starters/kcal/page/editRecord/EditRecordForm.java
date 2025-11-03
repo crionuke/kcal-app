@@ -8,4 +8,7 @@ public class EditRecordForm {
 
     @FormParam("quantity")
     private String quantity;
+
+    @FormParam("energy")
+    private String energy;
 }

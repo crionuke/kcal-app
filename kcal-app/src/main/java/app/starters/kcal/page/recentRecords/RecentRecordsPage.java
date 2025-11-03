@@ -4,6 +4,7 @@ import app.starters.kcal.branding.BrandingConfig;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.EnergyCalculationService;
+import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.record.MealType;
 import app.starters.schema.kcal.record.RecordFilter;
 import app.starters.schema.kcal.record.RecordSortBy;
@@ -19,6 +20,7 @@ import jakarta.ws.rs.core.MediaType;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -62,16 +64,27 @@ public class RecentRecordsPage {
                     final var product = record.getProduct();
                     final var recordData = new RecentRecordsData.RecordData();
                     recordData.id = record.getId();
-                    recordData.product = product.getTitle();
-                    recordData.brand = product.getBrand();
-                    recordData.quantity = record.getQuantity();
-                    recordData.energy = product.getEnergy();
-                    recordData.base = product.getBase();
-                    recordData.total = energyCalculationService.calculateEnergy(
-                            record.getQuantity(),
-                            product.getEnergy(),
-                            product.getBase()
-                    );
+
+                    if (product != null) {
+                        recordData.title = product.getTitle();
+                        recordData.brand = product.getBrand();
+                        recordData.quantity = record.getQuantity();
+                        recordData.energy = product.getEnergy();
+                        recordData.base = product.getBase();
+                        recordData.total = energyCalculationService.calculateEnergy(
+                                record.getQuantity(),
+                                product.getEnergy(),
+                                product.getBase()
+                        );
+                    } else {
+                        recordData.title = record.getTitle();
+                        recordData.brand = null;
+                        recordData.quantity = BigDecimal.ONE;
+                        recordData.energy = record.getEnergy();
+                        recordData.base = EnergyBase.TOTAL;
+                        recordData.total = record.getEnergy();
+                    }
+
                     recordData.dayDate = record.getDayDate();
                     recordData.mealType = record.getMealType();
                     return recordData;

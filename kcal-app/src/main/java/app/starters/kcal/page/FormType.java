@@ -10,7 +10,8 @@ public enum FormType {
     NEW_PRODUCT("new-product"),
     CHANGE_GOAL("change-goal"),
     NEW_RECORD("new-record"),
-    EDIT_RECORD("edit-record");
+    EDIT_RECORD("edit-record"),
+    NEW_INSTANT_RECORD("new-instant-record");
 
     private final String key;
 

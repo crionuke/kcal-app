@@ -6,6 +6,7 @@ import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.CacheService;
 import app.starters.kcal.page.FormType;
+import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.record.UpdateRecord;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
@@ -61,16 +62,28 @@ public class EditRecordPage {
 
         data.date = record.getDayDate();
         data.recordId = record.getId();
-        data.product = record.getProduct().getTitle();
         data.meal = record.getMealType();
-        data.energy = record.getProduct().getEnergy();
-        data.base = record.getProduct().getBase();
-        data.quantity = BigDecimalExtensions.display(record.getQuantity());
+        data.isInstant = record.getProduct() == null;
+
+        if (data.isInstant) {
+            data.title = record.getTitle();
+            data.energy = BigDecimalExtensions.display(record.getEnergy());
+            data.base = EnergyBase.TOTAL;
+        } else {
+            data.title = record.getProduct().getTitle();
+            data.energy = BigDecimalExtensions.display(record.getProduct().getEnergy());
+            data.base = record.getProduct().getBase();
+            data.quantity = BigDecimalExtensions.display(record.getQuantity());
+        }
 
         final var cachedForm = cacheService.getFormDraft(userIdentity.getUserId(), FormType.EDIT_RECORD,
                 String.valueOf(id), EditRecordForm.class);
         cachedForm.ifPresent(form -> {
-            data.quantity = form.getQuantity();
+            if (data.isInstant) {
+                data.energy = form.getEnergy();
+            } else {
+                data.quantity = form.getQuantity();
+            }
         });
 
         final var responseBuilder = Response.ok(Templates.editRecord(data));
@@ -85,17 +98,22 @@ public class EditRecordPage {
     @POST
     @Path("/{id}/update")
     public Object update(@NotNull @PathParam("id") final Long id,
-                          @Valid @BeanParam final EditRecordForm form) {
+                         @Valid @BeanParam final EditRecordForm form) {
         final var userId = userIdentity.getUserId();
         cacheService.putFormDraft(userId, FormType.EDIT_RECORD, String.valueOf(id), form, Duration.ofHours(1));
 
+        final var record = recordService.getByIdAndCreatedByRequired(id, userId);
         final var errors = new ArrayList<EditRecordError>();
-        final var quantity = editRecordService.parseQuantityValue(form, errors);
+        final var updateRecord = new UpdateRecord();
+
+        if (record.getProduct() != null) {
+            updateRecord.quantity = editRecordService.parseQuantityValue(form, errors);
+        } else {
+            updateRecord.energy = editRecordService.parseEnergyValue(form, errors);
+        }
 
         if (errors.isEmpty()) {
-            final var updateRecord = new UpdateRecord();
-            updateRecord.quantity = quantity;
-            final var record = editRecordService.update(id, userId, updateRecord);
+            editRecordService.update(id, userId, updateRecord);
             cacheService.deleteFormDraft(userId, FormType.EDIT_RECORD, String.valueOf(id));
             final var mainPageUri = UriBuilder.fromPath("/kcal/main-page")
                     .queryParam("date", record.getDayDate())

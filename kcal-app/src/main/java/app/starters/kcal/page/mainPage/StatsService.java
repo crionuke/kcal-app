@@ -54,12 +54,16 @@ public class StatsService {
     private BigDecimal calculateTotalEnergy(final List<Record> records) {
         return records.stream()
                 .map(record -> {
-                    final var product = record.getProduct();
-                    return energyCalculationService.calculateEnergy(
-                            record.getQuantity(),
-                            product.getEnergy(),
-                            product.getBase()
-                    );
+                    if (record.getProduct() != null) {
+                        final var product = record.getProduct();
+                        return energyCalculationService.calculateEnergy(
+                                record.getQuantity(),
+                                product.getEnergy(),
+                                product.getBase()
+                        );
+                    } else {
+                        return record.getEnergy();
+                    }
                 })
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
@@ -67,6 +71,7 @@ public class StatsService {
     private BigDecimal calculateTotalMacro(final List<Record> records,
                                            final Function<Record, BigDecimal> macroExtractor) {
         return records.stream()
+                .filter(record -> record.getProduct() != null)
                 .map(record -> {
                     final var product = record.getProduct();
                     return energyCalculationService.calculateMacro(

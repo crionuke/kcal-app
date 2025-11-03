@@ -65,6 +65,28 @@ public class EditRecordService {
         return null;
     }
 
+    public BigDecimal parseEnergyValue(final EditRecordForm form,
+                                        final List<EditRecordError> errors) {
+        final BigDecimal energy;
+
+        if (form.getEnergy() == null || form.getEnergy().isBlank()) {
+            errors.add(EditRecordError.ENERGY_REQUIRED);
+        } else {
+            try {
+                energy = new BigDecimal(form.getEnergy().trim());
+                if (energy.compareTo(BigDecimal.ZERO) <= 0) {
+                    errors.add(EditRecordError.ENERGY_MUST_BE_POSITIVE);
+                }
+
+                return energy;
+            } catch (NumberFormatException e) {
+                errors.add(EditRecordError.ENERGY_INVALID_NUMBER);
+            }
+        }
+
+        return null;
+    }
+
     @SneakyThrows
     public NewCookie encodeErrorCookie(final List<EditRecordError> errors) {
         final var value = objectMapper.writeValueAsString(errors);

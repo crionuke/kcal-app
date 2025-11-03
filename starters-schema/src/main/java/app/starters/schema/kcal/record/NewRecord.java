@@ -14,9 +14,13 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class NewRecord {
 
-    @NotNull
     @Positive
     public BigDecimal quantity;
+
+    public String title;
+
+    @Positive
+    public BigDecimal energy;
 
     @NotNull
     public LocalDate dayDate;

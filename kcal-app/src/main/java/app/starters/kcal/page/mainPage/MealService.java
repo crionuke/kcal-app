@@ -2,6 +2,8 @@ package app.starters.kcal.page.mainPage;
 
 import app.starters.kcal.record.Record;
 import app.starters.kcal.service.EnergyCalculationService;
+import app.starters.schema.kcal.product.EnergyBase;
+import app.starters.schema.kcal.product.ProductIcon;
 import app.starters.schema.kcal.record.MealType;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.AllArgsConstructor;
@@ -45,20 +47,31 @@ public class MealService {
     }
 
     MainData.RecordData buildMealRecord(final Record record) {
-        final var product = record.getProduct();
         final var mealRecord = new MainData.RecordData();
         mealRecord.id = record.getId();
-        mealRecord.product = product.getTitle();
-        mealRecord.brand = product.getBrand();
-        mealRecord.quantity = record.getQuantity();
-        mealRecord.energy = product.getEnergy();
-        mealRecord.base = product.getBase();
-        mealRecord.total = energyCalculationService.calculateEnergy(
-                mealRecord.quantity,
-                product.getEnergy(),
-                product.getBase()
-        );
-        mealRecord.icon = product.getIcon();
+
+        final var product = record.getProduct();
+        if (product != null) {
+            mealRecord.title = product.getTitle();
+            mealRecord.brand = product.getBrand();
+            mealRecord.quantity = record.getQuantity();
+            mealRecord.energy = product.getEnergy();
+            mealRecord.base = product.getBase();
+            mealRecord.total = energyCalculationService.calculateEnergy(
+                    mealRecord.quantity,
+                    product.getEnergy(),
+                    product.getBase()
+            );
+            mealRecord.icon = product.getIcon();
+        } else {
+            mealRecord.title = record.getTitle();
+            mealRecord.brand = null;
+            mealRecord.quantity = BigDecimal.ONE;
+            mealRecord.energy = record.getEnergy();
+            mealRecord.base = EnergyBase.TOTAL;
+            mealRecord.total = record.getEnergy();
+            mealRecord.icon = ProductIcon.PIZZA;
+        }
 
         return mealRecord;
     }
