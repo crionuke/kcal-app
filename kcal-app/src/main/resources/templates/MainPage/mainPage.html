@@ -7,7 +7,7 @@
             <a class="nav-link" href="/kcal/main-page?date={data.prevDay}">{common:previous}</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link active" href="/kcal/main-page">{data.thisDay}</a>
+            <a class="nav-link {#if data.isToday}active{/if}" href="/kcal/main-page">{data.thisDay}</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href="/kcal/main-page?date={data.nextDay}">{common:next}</a>

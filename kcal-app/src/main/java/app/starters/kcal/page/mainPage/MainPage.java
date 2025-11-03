@@ -55,6 +55,7 @@ public class MainPage {
         data.prevDay = thisDay.minusDays(1).toLocalDate();
         data.thisDay = thisDay.toLocalDate();
         data.nextDay = thisDay.plusDays(1).toLocalDate();
+        data.isToday = data.thisDay.equals(LocalDate.now(userIdentity.getZone()));
 
         final var filter = new RecordFilter();
         filter.deleted = false;
