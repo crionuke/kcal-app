@@ -15,6 +15,7 @@ quarkus:
 kcal:
   app:
     standalone: false
+    log-headers: false
   guest:
     enabled: true
     cookie:

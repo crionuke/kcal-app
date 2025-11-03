@@ -20,10 +20,15 @@ import java.io.IOException;
 public class UserFilter implements ContainerRequestFilter {
 
     final UserIdentity userIdentity;
+    final AppConfig appConfig;
 
     @Override
     public void filter(final ContainerRequestContext requestContext) throws IOException {
         MDC.put("user", userIdentity.getUsername());
         log.info("Requested, {}", requestContext.getUriInfo().getRequestUri().toString());
+
+        if (appConfig.logHeaders()) {
+            log.info("Headers, {}", requestContext.getHeaders());
+        }
     }
 }

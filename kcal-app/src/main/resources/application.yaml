@@ -47,6 +47,7 @@ quarkus:
 kcal:
   app:
     standalone: ${STANDALONE_APP:false}
+    log-headers: ${LOG_HEADERS:false}
   guest:
     enabled: ${GUEST_ENABLED:true}
     cookie:

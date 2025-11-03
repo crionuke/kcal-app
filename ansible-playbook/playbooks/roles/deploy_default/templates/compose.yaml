@@ -2,7 +2,7 @@ name: starters
 
 services:
   envoy:
-    image: "envoyproxy/envoy:v1.28-latest"
+    image: "envoyproxy/envoy:v1.33-latest"
     container_name: "envoy"
     restart: unless-stopped
     deploy:
@@ -93,7 +93,7 @@ services:
       AUTH_CLIENT_SECRET: "${KCAL_AUTH_CLIENT_SECRET}"
       REDIS_HOST: "redis://redis:6379"
       GUEST_COOKIE_SECRET: "${KCAL_GUEST_COOKIE_SECRET}"
-      JAVA_OPTS_APPEND: "-XshowSettings:properties -Dquarkus.http.proxy.proxy-address-forwarding=true -Dquarkus.http.proxy.allow-x-forwarded=true -Dquarkus.http.proxy.enable-forwarded-host=true -Dquarkus.http.proxy.enable-forwarded-prefix=true"
+      JAVA_OPTS_APPEND: "-XshowSettings:properties -Dquarkus.http.proxy.proxy-address-forwarding=true -Dquarkus.http.proxy.allow-x-forwarded=true"
     networks:
       - starters
 networks:
