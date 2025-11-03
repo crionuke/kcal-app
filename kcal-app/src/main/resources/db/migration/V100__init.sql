@@ -2,6 +2,17 @@ create sequence kcal_slow_seq start with 1 increment by 1;
 
 create sequence kcal_fast_seq start with 1 increment by 50;
 
+create table kcal_guest (
+    id bigint primary key default nextval('kcal_slow_seq'),
+    revision bigint not null,
+    created_at timestamp with time zone not null,
+    updated_at timestamp with time zone not null,
+    deleted boolean not null,
+    uid text not null,
+    timezone text not null,
+    unique(uid)
+);
+
 create table kcal_product (
     id bigint primary key default nextval('kcal_slow_seq'),
     revision bigint not null,
@@ -12,12 +23,12 @@ create table kcal_product (
     energy numeric(21, 4) not null,
     base text not null,
     title text not null,
+    icon text not null,
+    published boolean not null,
     brand text,
     carbs numeric(21, 4),
     proteins numeric(21, 4),
     fats numeric(21, 4),
-    icon text not null,
-    published boolean not null,
     search_vector tsvector generated always as (to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(brand, ''))) stored
 );
 
@@ -46,15 +57,4 @@ create table kcal_goal (
     day_date date not null,
     goal_value numeric(21, 4) not null,
     constraint kcal_goal_created_by_day_date_unique unique (created_by, day_date)
-);
-
-create table kcal_guest (
-    id bigint primary key default nextval('kcal_slow_seq'),
-    revision bigint not null,
-    created_at timestamp with time zone not null,
-    updated_at timestamp with time zone not null,
-    deleted boolean not null,
-    uid text not null,
-    timezone text not null,
-    unique(uid)
 );

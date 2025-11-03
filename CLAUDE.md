@@ -20,11 +20,7 @@ The project uses Lombok for reducing boilerplate code.
 
 ### Modules
 
-- **core-service**: Backend service providing core functionality. Manages Guest entities for anonymous users, uses
-  Flyway for database migrations, Panache for ORM, and OIDC-secured endpoints with role-based access control (
-  `starters_app` role required)
-- **kcal-app**: A calorie tracking application with web UI (Qute templates), OIDC authentication via Keycloak, and REST
-  client integration with core-service
+- **kcal-app**: A calorie tracking application with web UI (Qute templates), OIDC authentication via Keycloak
 - **starters-schema**: Shared schema/models module used by applications, defining DTOs and API interfaces
 
 ## Development Commands

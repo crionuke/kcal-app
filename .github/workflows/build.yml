@@ -69,9 +69,6 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Push image for core-service
-        run: |
-          ./mvnw -B install -DskipTests -Dquarkus.container-image.registry=ghcr.io -Dquarkus.container-image.push=true -pl core-service -am
       - name: Push image for kcal-app
         run: |
           ./mvnw -B install -DskipTests -Dquarkus.container-image.registry=ghcr.io -Dquarkus.container-image.push=true -pl kcal-app -am

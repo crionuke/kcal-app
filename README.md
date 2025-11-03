@@ -2,7 +2,6 @@
 
 ## Applications
 
-- core-service - core logic that supports the apps 
 - kcal-app - everyday calorie tracker
 
 ## How to run it locally?
@@ -28,4 +27,6 @@ Wait a moment for the services to start, then open:
 - `./connect.sh` - connects to the server via SSH
 - `./init.sh` - initializes the server from scratch
 - `./deploy.sh` - deploys or redeploys the Docker Compose project
-- `./reset.sh` - fully resets Docker Compose containers on the server (including volumes)  
+- `./reset.sh` - fully resets Docker Compose containers on the server (including volumes)
+
+## Setup Keycloak Realm
