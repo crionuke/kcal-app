@@ -26,7 +26,6 @@ static_resources:
                   virtual_hosts:
                     - name: auth_kcal_fit
                       domains:
-                        - "auth.starters.app"
                         - "auth.kcal.fit"
                       routes:
                         - match:
@@ -38,17 +37,14 @@ static_resources:
                         - "kcal.fit"
                       routes:
                         - match:
-                            prefix: "/"
-                          route:
-                            cluster: kcal_fit
-                    - name: starters_app
-                      domains:
-                        - "starters.app"
-                      routes:
+                            path: "/"
+                          redirect:
+                            path_redirect: "/kcal"
+                            response_code: MOVED_PERMANENTLY
                         - match:
                             prefix: "/kcal"
                           route:
-                            cluster: kcal_app
+                            cluster: kcal_fit
                 http_filters:
                   - name: envoy.filters.http.router
                     typed_config:
@@ -91,16 +87,4 @@ static_resources:
                   address:
                     socket_address:
                       address: kcal-fit
-                      port_value: 8080
-    - name: kcal_app
-      type: STRICT_DNS
-      lb_policy: ROUND_ROBIN
-      load_assignment:
-        cluster_name: kcal_app
-        endpoints:
-          - lb_endpoints:
-              - endpoint:
-                  address:
-                    socket_address:
-                      address: kcal-app
                       port_value: 8080

@@ -24,7 +24,7 @@ quarkus:
   oidc:
     roles:
       role-claim-path: realm_access/roles
-    auth-server-url: ${AUTH_SERVER_URL}/realms/${AUTH_REALM}
+    auth-server-url: ${AUTH_SERVER_HOST}/realms/${AUTH_REALM}
     client-id: ${AUTH_CLIENT_ID}
     credentials:
       secret: ${AUTH_CLIENT_SECRET}

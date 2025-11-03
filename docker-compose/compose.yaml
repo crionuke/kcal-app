@@ -78,7 +78,7 @@ services:
       DB_USERNAME: "kcal"
       DB_PASSWORD: "kcal"
       DB_URL: "jdbc:postgresql://postgres:5432/kcal"
-      AUTH_SERVER_URL: "http://keycloak:8080"
+      AUTH_SERVER_HOST: "http://keycloak:8080"
       AUTH_REALM: "starters"
       AUTH_CLIENT_ID: "kcal-app"
       AUTH_CLIENT_SECRET: "kcal-app"
