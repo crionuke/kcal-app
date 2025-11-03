@@ -9,24 +9,9 @@ import java.util.Optional;
 @ApplicationScoped
 public class GoalRepository implements PanacheRepository<Goal> {
 
-    public Optional<Goal> findByIdOptional(final Long id) {
-        return find("id", id)
+    public Optional<Goal> findByIdOptional(final Long id, final String createdBy) {
+        return find("id = ?1 and createdBy = ?2", id, createdBy)
                 .singleResultOptional();
-    }
-
-    public Optional<Goal> findByIdNotDeleted(final Long id) {
-        return find("id = ?1 and deleted = false", id)
-                .singleResultOptional();
-    }
-
-    public Goal findByIdRequired(final Long id) {
-        return findByIdOptional(id)
-                .orElseThrow(() -> new GoalNotFound(id));
-    }
-
-    public Goal findByIdNotDeletedRequired(final Long id) {
-        return findByIdNotDeleted(id)
-                .orElseThrow(() -> new GoalNotFound(id));
     }
 
     public Optional<Goal> findByCreatedByAndDayDate(final String createdBy, final LocalDate dayDate) {

@@ -8,7 +8,6 @@ import app.starters.schema.kcal.record.RecordFilter;
 import app.starters.schema.kcal.record.UpdateRecord;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
-import jakarta.ws.rs.ForbiddenException;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -18,16 +17,12 @@ import lombok.extern.slf4j.Slf4j;
 @AllArgsConstructor
 public class RecordService {
 
-    final RecordRepository recordRepository;
     final RecordFilterRepository recordFilterRepository;
     final ProductRepository productRepository;
+    final RecordRepository recordRepository;
 
-    public Record getById(final Long id) {
-        return recordRepository.findByIdRequired(id);
-    }
-
-    public Record getByIdAndCreatedByRequired(final Long id, final String createdBy) {
-        return recordRepository.findByIdAndCreatedByRequired(id, createdBy);
+    public Record getByIdRequired(final Long id, final String createdBy) {
+        return recordRepository.findByIdRequired(id, createdBy);
     }
 
     public PageResponse<Record> filter(final String createdBy, final RecordFilter filter) {
@@ -40,7 +35,7 @@ public class RecordService {
                          final Long productId,
                          final NewRecord newRecord) {
         if (productId != null && newRecord.quantity != null) {
-            final var product = productRepository.findByIdNotDeletedRequired(productId);
+            final var product = productRepository.findByIdNotDeletedRequired(productId, createdBy);
             final var record = new Record();
             record.setCreatedBy(createdBy);
             record.setProduct(product);

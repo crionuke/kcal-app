@@ -53,7 +53,7 @@ public class EditRecordPage {
     @Produces(MediaType.TEXT_HTML)
     public Response get(@NotNull @QueryParam("id") final Long id,
                         @CookieParam(EditRecordCookie.ERROR_COOKIE) final Cookie errors) {
-        final var record = recordService.getByIdAndCreatedByRequired(id, userIdentity.getUserId());
+        final var record = recordService.getByIdRequired(id, userIdentity.getUserId());
 
         final var data = new EditRecordData();
         data.guest = userIdentity.isGuest();
@@ -102,7 +102,7 @@ public class EditRecordPage {
         final var userId = userIdentity.getUserId();
         cacheService.putFormDraft(userId, FormType.EDIT_RECORD, String.valueOf(id), form, Duration.ofHours(1));
 
-        final var record = recordService.getByIdAndCreatedByRequired(id, userId);
+        final var record = recordService.getByIdRequired(id, userId);
         final var errors = new ArrayList<EditRecordError>();
         final var updateRecord = new UpdateRecord();
 

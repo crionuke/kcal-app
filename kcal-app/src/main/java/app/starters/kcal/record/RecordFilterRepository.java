@@ -18,10 +18,6 @@ import java.util.Objects;
 @ApplicationScoped
 public class RecordFilterRepository implements PanacheRepository<Record> {
 
-    public PageResponse<Record> filter(final RecordFilter filter) {
-        return filter(filter, null);
-    }
-
     public PageResponse<Record> filter(final RecordFilter filter,
                                        final RecordAuthorizationFilter authorizationFilter) {
         final var entityManager = Record.getEntityManager();

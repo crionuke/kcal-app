@@ -1,7 +1,5 @@
 package app.starters.kcal.page.editRecord;
 
-import app.starters.kcal.page.changeGoal.ChangeGoalError;
-import app.starters.kcal.page.changeGoal.ChangeGoalForm;
 import app.starters.kcal.record.Record;
 import app.starters.kcal.record.RecordService;
 import app.starters.schema.kcal.record.UpdateRecord;
@@ -32,13 +30,13 @@ public class EditRecordService {
     public Record update(final Long id,
                          final String userId,
                          final UpdateRecord updateRecord) {
-        final var record = recordService.getByIdAndCreatedByRequired(id, userId);
+        final var record = recordService.getByIdRequired(id, userId);
         recordService.updateById(record, updateRecord);
         return record;
     }
 
     public Record delete(final Long id, final String userId) {
-        final var record = recordService.getByIdAndCreatedByRequired(id, userId);
+        final var record = recordService.getByIdRequired(id, userId);
         recordService.deleteById(record);
         return record;
     }

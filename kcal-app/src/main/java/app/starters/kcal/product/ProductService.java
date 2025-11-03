@@ -22,8 +22,8 @@ public class ProductService {
     final ProductSearchRepository productSearchRepository;
     final ProductFilterRepository productFilterRepository;
 
-    public Product getById(final Long id) {
-        return productRepository.findByIdRequired(id);
+    public Product getByIdAndCreatedByRequired(final Long id, final String createdBy) {
+        return productRepository.findByIdRequired(id, createdBy);
     }
 
     public Product create(final String createdBy,

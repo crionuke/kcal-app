@@ -8,23 +8,23 @@ import java.util.Optional;
 @ApplicationScoped
 public class ProductRepository implements PanacheRepository<Product> {
 
-    public Optional<Product> findByIdOptional(final Long id) {
-        return find("id", id)
+    public Optional<Product> findByIdOptional(final Long id, final String createdBy) {
+        return find("id = ?1 and createdBy = ?2", id, createdBy)
                 .singleResultOptional();
     }
 
-    public Optional<Product> findByIdNotDeleted(final Long id) {
-        return find("id = ?1 and deleted = false", id)
-                .singleResultOptional();
-    }
-
-    public Product findByIdRequired(final Long id) {
-        return findByIdOptional(id)
+    public Product findByIdRequired(final Long id, final String createdBy) {
+        return findByIdOptional(id, createdBy)
                 .orElseThrow(() -> new ProductNotFound(id));
     }
 
-    public Product findByIdNotDeletedRequired(final Long id) {
-        return findByIdNotDeleted(id)
+    public Optional<Product> findByIdNotDeleted(final Long id, final String createdBy) {
+        return find("id = ?1 and createdBy = ?2 and deleted = false", id, createdBy)
+                .singleResultOptional();
+    }
+
+    public Product findByIdNotDeletedRequired(final Long id, final String createdBy) {
+        return findByIdNotDeleted(id, createdBy)
                 .orElseThrow(() -> new ProductNotFound(id));
     }
 

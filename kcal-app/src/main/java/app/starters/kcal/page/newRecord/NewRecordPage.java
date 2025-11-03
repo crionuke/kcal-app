@@ -66,21 +66,39 @@ public class NewRecordPage {
         final var thisDay = date.atStartOfDay(userIdentity.getZone()).toOffsetDateTime();
 
         final var data = new NewRecordData();
-        data.date = thisDay.toLocalDate();
-        data.meal = meal;
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
         data.kcalFitBranding = brandingConfig.kcalFit();
 
+        data.date = thisDay.toLocalDate();
+        data.meal = meal;
+
         if (copyFrom != null) {
-            final var record = recordService.getById(copyFrom);
-            data.product = record.getProduct().getTitle();
-            data.productId = record.getProduct().getId();
-            data.energy = record.getProduct().getEnergy();
-            data.base = record.getProduct().getBase();
-            data.quantity = record.getQuantity().toPlainString();
+            final var record = recordService.getByIdRequired(copyFrom, userIdentity.getUserId());
+
+            if (record.getProduct() == null) {
+                final var newRecord = new NewRecord();
+                newRecord.energy = record.getEnergy();
+                newRecord.title = record.getTitle();
+                newRecord.dayDate = thisDay.toLocalDate();
+                newRecord.mealType = meal;
+
+                recordService.createInstant(userIdentity.getUserId(), newRecord);
+
+                final var mainPageUri = UriBuilder.fromPath("/kcal/main-page")
+                        .queryParam("date", thisDay.toLocalDate())
+                        .build();
+                return Response.seeOther(mainPageUri).build();
+            } else {
+                data.product = record.getProduct().getTitle();
+                data.productId = record.getProduct().getId();
+                data.energy = record.getProduct().getEnergy();
+                data.base = record.getProduct().getBase();
+                data.quantity = record.getQuantity().toPlainString();
+            }
+
         } else {
-            final var product = productService.getById(productId);
+            final var product = productService.getByIdAndCreatedByRequired(productId, userIdentity.getUserId());
             data.product = product.getTitle();
             data.productId = product.getId();
             data.energy = product.getEnergy();
