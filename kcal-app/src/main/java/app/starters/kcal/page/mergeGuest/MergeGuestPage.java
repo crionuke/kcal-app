@@ -1,7 +1,7 @@
 package app.starters.kcal.page.mergeGuest;
 
 import app.starters.kcal.branding.BrandingConfig;
-import app.starters.kcal.client.ApiClients;
+import app.starters.kcal.guest.GuestCookieService;
 import app.starters.kcal.guest.GuestService;
 import app.starters.kcal.product.ProductService;
 import app.starters.kcal.record.RecordService;
@@ -34,8 +34,8 @@ public class MergeGuestPage {
     final ProductService productService;
     final RecordService recordService;
     final GuestService guestService;
+    final GuestCookieService guestCookieService;
     final UserIdentity userIdentity;
-    final ApiClients apiClients;
     final BrandingConfig brandingConfig;
 
     @CheckedTemplate
@@ -58,7 +58,7 @@ public class MergeGuestPage {
 
         if (recordCount == 0 && productCount == 0) {
             return Response.seeOther(URI.create("/kcal/main-page"))
-                    .cookie(guestService.createExpiredCookie())
+                    .cookie(guestCookieService.createExpiredCookie())
                     .build();
         }
 
@@ -88,10 +88,10 @@ public class MergeGuestPage {
             log.info("User chose not to transfer guest data");
         }
 
-        apiClients.getGuestApiClient().delete(guestUid);
+        guestService.deleteByUid(guestUid);
 
         return Response.seeOther(URI.create("/kcal/main-page"))
-                .cookie(guestService.createExpiredCookie())
+                .cookie(guestCookieService.createExpiredCookie())
                 .build();
     }
 }

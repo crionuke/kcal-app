@@ -1,8 +1,6 @@
 package app.starters.kcal.guest;
 
-import app.starters.kcal.client.ApiClients;
-import app.starters.schema.core.guest.GuestDto;
-import app.starters.schema.core.guest.NewGuest;
+import app.starters.schema.kcal.guest.GuestDto;
 import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.ws.rs.container.ContainerRequestContext;
@@ -11,10 +9,8 @@ import jakarta.ws.rs.container.ContainerResponseContext;
 import jakarta.ws.rs.container.ContainerResponseFilter;
 import jakarta.ws.rs.core.Cookie;
 import jakarta.ws.rs.core.HttpHeaders;
-import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.Provider;
 import lombok.extern.slf4j.Slf4j;
-import org.jboss.resteasy.reactive.ClientWebApplicationException;
 
 import java.io.IOException;
 import java.time.ZoneId;
@@ -27,20 +23,20 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
 
     final SecurityIdentity securityIdentity;
     final GuestService guestService;
+    final GuestCookieService guestCookieService;
     final GuestConfig guestConfig;
     final GuestContext guestContext;
-    final ApiClients apiClients;
 
     public GuestFilter(final SecurityIdentity securityIdentity,
                        final GuestService guestService,
+                       final GuestCookieService guestCookieService,
                        final GuestConfig guestConfig,
-                       final GuestContext guestContext,
-                       final ApiClients apiClients) {
-        this.guestService = guestService;
+                       final GuestContext guestContext) {
         this.securityIdentity = securityIdentity;
+        this.guestService = guestService;
+        this.guestCookieService = guestCookieService;
         this.guestConfig = guestConfig;
         this.guestContext = guestContext;
-        this.apiClients = apiClients;
     }
 
     @Override
@@ -74,7 +70,7 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
                        final ContainerResponseContext responseContext) throws IOException {
         final var context = guestContext.get();
         if (context != null && !context.uid().equals(getGuestUid(requestContext))) {
-            final var guestCookie = guestService.createGuestCookie(context.uid());
+            final var guestCookie = guestCookieService.createGuestCookie(context.uid());
             responseContext.getHeaders().add(HttpHeaders.SET_COOKIE, guestCookie);
         }
     }
@@ -92,7 +88,7 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
 
         final var signedValue = cookie.getValue();
         try {
-            return guestService.verifyCookie(signedValue);
+            return guestCookieService.verifyCookie(signedValue);
         } catch (IllegalArgumentException e) {
             log.warn("Failed to verify cookie. {}", e.getMessage());
             return null;
@@ -101,24 +97,16 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
 
     GuestDto getGuest(final String uid) {
         try {
-            return apiClients.getGuestApiClient().get(uid);
-        } catch (ClientWebApplicationException e) {
-            if (e.getResponse().getStatus() == Response.Status.NOT_FOUND.getStatusCode()) {
-                log.info("No guest found for the provided uid: {}", uid);
-                return createGuest();
-            } else {
-                throw e;
-            }
+            return guestService.getByUid(uid).toDto();
+        } catch (GuestNotFound e) {
+            log.info("No guest found for the provided uid: {}", uid);
+            return createGuest();
         }
     }
 
     GuestDto createGuest() {
         final var newUid = UUID.randomUUID().toString();
         log.info("Generated new guests uid: {}", newUid);
-
-        final var newGuest = new NewGuest();
-        newGuest.uid = newUid;
-        newGuest.timezone = ZoneId.systemDefault();
-        return apiClients.getGuestApiClient().create(newGuest);
+        return guestService.create(newUid, ZoneId.systemDefault()).toDto();
     }
 }

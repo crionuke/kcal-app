@@ -30,17 +30,6 @@ quarkus:
     logout:
       path: /kcal/logout
       post-logout-path: /kcal
-  oidc-client:
-    kcal-app:
-      auth-server-url: ${AUTH_SERVER_URL}/realms/${AUTH_REALM}
-      client-id: ${AUTH_CLIENT_ID}
-      credentials:
-        secret: ${AUTH_CLIENT_SECRET}
-      grant:
-        type: client
-  rest-client:
-    core-service:
-      url: ${CORE_SERVICE_URL}
   redis:
     hosts: ${REDIS_HOST}
     timeout: ${REDIS_TIMEOUT:10s}

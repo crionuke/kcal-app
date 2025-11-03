@@ -47,3 +47,14 @@ create table kcal_goal (
     goal_value numeric(21, 4) not null,
     constraint kcal_goal_created_by_day_date_unique unique (created_by, day_date)
 );
+
+create table kcal_guest (
+    id bigint primary key default nextval('kcal_slow_seq'),
+    revision bigint not null,
+    created_at timestamp with time zone not null,
+    updated_at timestamp with time zone not null,
+    deleted boolean not null,
+    uid text not null,
+    timezone text not null,
+    unique(uid)
+);

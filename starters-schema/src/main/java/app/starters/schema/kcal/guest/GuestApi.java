@@ -1,4 +1,4 @@
-package app.starters.schema.core.guest;
+package app.starters.schema.kcal.guest;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

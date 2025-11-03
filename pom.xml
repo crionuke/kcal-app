@@ -11,7 +11,6 @@
 
     <modules>
         <module>ansible-playbook</module>
-        <module>core-service</module>
         <module>docker-compose</module>
         <module>kcal-app</module>
         <module>starters-schema</module>

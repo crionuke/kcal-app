@@ -1,4 +1,4 @@
-package app.starters.schema.core.guest;
+package app.starters.schema.kcal.guest;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -14,7 +14,6 @@ public class GuestDto {
 
     public Long id;
     public OffsetDateTime createdAt;
-    public String createdBy;
     public OffsetDateTime updatedAt;
     public Boolean deleted;
     public ZoneId timezone;
