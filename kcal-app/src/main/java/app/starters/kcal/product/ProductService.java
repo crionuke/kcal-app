@@ -1,5 +1,6 @@
 package app.starters.kcal.product;
 
+import app.starters.kcal.service.IconService;
 import app.starters.schema.common.PageResponse;
 import app.starters.schema.kcal.product.NewProduct;
 import app.starters.schema.kcal.product.ProductFilter;
@@ -18,18 +19,18 @@ import java.util.concurrent.ThreadLocalRandom;
 @AllArgsConstructor
 public class ProductService {
 
-    final ProductRepository productRepository;
-    final ProductSearchRepository productSearchRepository;
     final ProductFilterRepository productFilterRepository;
+    final ProductSearchRepository productSearchRepository;
+    final ProductRepository productRepository;
+    final IconService iconService;
 
-    public Product getByIdAndCreatedByRequired(final Long id, final String createdBy) {
-        return productRepository.findByIdRequired(id, createdBy);
+    public Product getUserProductById(final Long id, final String userId) {
+        return productRepository.findByIdNotDeletedRequired(id, userId);
     }
 
-    public Product create(final String createdBy,
-                          final NewProduct newProduct) {
+    public Product createNewProduct(final NewProduct newProduct, final String userId) {
         final var product = new Product();
-        product.setCreatedBy(createdBy);
+        product.setCreatedBy(userId);
         product.setTitle(newProduct.title);
         product.setBrand(newProduct.brand);
         product.setEnergy(newProduct.energy);
@@ -37,7 +38,7 @@ public class ProductService {
         product.setCarbs(newProduct.carbs);
         product.setProteins(newProduct.proteins);
         product.setFats(newProduct.fats);
-        product.setIcon(newProduct.icon != null ? newProduct.icon : getRandomIcon());
+        product.setIcon(newProduct.icon != null ? newProduct.icon : iconService.getRandomIcon());
         product.setPublished(false);
 
         productRepository.persist(product);
@@ -45,24 +46,18 @@ public class ProductService {
         return product;
     }
 
-    ProductIcon getRandomIcon() {
-        final var icons = ProductIcon.values();
-        final var randomIndex = ThreadLocalRandom.current().nextInt(icons.length);
-        return icons[randomIndex];
-    }
-
-    public PageResponse<Product> search(final String userId, final ProductSearch search) {
+    public PageResponse<Product> searchUserProducts(final ProductSearch search, final String userId) {
         return productSearchRepository.search(userId, search);
     }
 
-    public PageResponse<Product> filter(final String createdBy, final ProductFilter filter) {
+    public PageResponse<Product> filterUserProducts(final ProductFilter filter, final String userId) {
         final var authorizationFilter = new ProductAuthorizationFilter();
-        authorizationFilter.createdBy = createdBy;
+        authorizationFilter.createdBy = userId;
         return productFilterRepository.filter(filter, authorizationFilter);
     }
 
-    public long countByCreatedBy(final String createdBy) {
-        return productRepository.countByCreatedBy(createdBy);
+    public long countByUser(final String userId) {
+        return productRepository.countByCreatedBy(userId);
     }
 
     public int transferOwnership(final String fromUserId, final String toUserId) {

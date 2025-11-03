@@ -53,8 +53,8 @@ public class MergeGuestPage {
         }
 
         final var guestUid = guestContext.uid();
-        final var recordCount = recordService.countByCreatedBy(guestUid);
-        final var productCount = productService.countByCreatedBy(guestUid);
+        final var recordCount = recordService.countByUser(guestUid);
+        final var productCount = productService.countByUser(guestUid);
 
         if (recordCount == 0 && productCount == 0) {
             return Response.seeOther(URI.create("/kcal/main-page"))

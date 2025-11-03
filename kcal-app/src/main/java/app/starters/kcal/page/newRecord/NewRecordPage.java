@@ -1,13 +1,14 @@
 package app.starters.kcal.page.newRecord;
 
 import app.starters.kcal.branding.BrandingConfig;
+import app.starters.kcal.page.FormType;
 import app.starters.kcal.product.ProductService;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.CacheService;
-import app.starters.kcal.page.FormType;
 import app.starters.schema.kcal.product.EnergyBase;
 import app.starters.schema.kcal.record.MealType;
+import app.starters.schema.kcal.record.NewInstantRecord;
 import app.starters.schema.kcal.record.NewRecord;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
@@ -74,16 +75,16 @@ public class NewRecordPage {
         data.meal = meal;
 
         if (copyFrom != null) {
-            final var record = recordService.getByIdRequired(copyFrom, userIdentity.getUserId());
+            final var record = recordService.getUserRecordById(copyFrom, userIdentity.getUserId());
 
             if (record.getProduct() == null) {
-                final var newRecord = new NewRecord();
-                newRecord.energy = record.getEnergy();
-                newRecord.title = record.getTitle();
-                newRecord.dayDate = thisDay.toLocalDate();
-                newRecord.mealType = meal;
+                final var newInstantRecord = new NewInstantRecord();
+                newInstantRecord.dayDate = thisDay.toLocalDate();
+                newInstantRecord.mealType = meal;
+                newInstantRecord.energy = record.getEnergy();
+                newInstantRecord.title = record.getTitle();
 
-                recordService.createInstant(userIdentity.getUserId(), newRecord);
+                recordService.createInstantRecord(newInstantRecord, userIdentity.getUserId());
 
                 final var mainPageUri = UriBuilder.fromPath("/kcal/main-page")
                         .queryParam("date", thisDay.toLocalDate())
@@ -98,7 +99,7 @@ public class NewRecordPage {
             }
 
         } else {
-            final var product = productService.getByIdAndCreatedByRequired(productId, userIdentity.getUserId());
+            final var product = productService.getUserProductById(productId, userIdentity.getUserId());
             data.product = product.getTitle();
             data.productId = product.getId();
             data.energy = product.getEnergy();
@@ -142,11 +143,12 @@ public class NewRecordPage {
         }
 
         final var newRecord = new NewRecord();
-        newRecord.quantity = quantity;
         newRecord.dayDate = form.getDate();
         newRecord.mealType = form.getMeal();
+        newRecord.productId = form.getProductId();
+        newRecord.quantity = quantity;
 
-        recordService.create(userId, form.getProductId(), newRecord);
+        recordService.createNewRecord(newRecord, userId);
 
         cacheService.deleteFormDraft(userId, FormType.NEW_RECORD);
 

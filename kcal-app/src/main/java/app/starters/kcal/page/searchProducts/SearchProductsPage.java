@@ -3,10 +3,10 @@ package app.starters.kcal.page.searchProducts;
 import app.starters.kcal.branding.BrandingConfig;
 import app.starters.kcal.product.ProductService;
 import app.starters.kcal.security.UserIdentity;
-import app.starters.schema.kcal.record.MealType;
 import app.starters.schema.kcal.product.ProductFilter;
 import app.starters.schema.kcal.product.ProductSearch;
 import app.starters.schema.kcal.product.ProductSortBy;
+import app.starters.schema.kcal.record.MealType;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
 import jakarta.enterprise.context.RequestScoped;
@@ -56,7 +56,7 @@ public class SearchProductsPage {
             search.phrase = phrase.trim();
             search.size = 50;
 
-            final var results = productService.search(userIdentity.getUserId(), search);
+            final var results = productService.searchUserProducts(search, userIdentity.getUserId());
 
             data.products = results.items.stream()
                     .map(product -> {
@@ -74,7 +74,7 @@ public class SearchProductsPage {
             filter.sortBy = List.of(ProductSortBy.CREATED_AT_DESC);
             filter.size = 50;
 
-            final var results = productService.filter(userIdentity.getUserId(), filter);
+            final var results = productService.filterUserProducts(filter, userIdentity.getUserId());
 
             data.products = results.items.stream()
                     .map(product -> {

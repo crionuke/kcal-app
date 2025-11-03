@@ -62,7 +62,7 @@ public class MainPage {
         filter.fromDay = data.thisDay;
         filter.toDay = data.thisDay;
         filter.sortBy = List.of(RecordSortBy.MEAL_TYPE_ASC, RecordSortBy.CREATED_AT_ASC);
-        final var records = recordService.filter(userIdentity.getUserId(), filter);
+        final var records = recordService.filterUserRecords(userIdentity.getUserId(), filter);
         data.meals = mealService.buildMealList(records.items);
 
         final BigDecimal dailyGoal;

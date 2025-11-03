@@ -6,7 +6,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 @ApplicationScoped
 public class RecordRepository implements PanacheRepository<Record> {
 
-    public Record findByIdRequired(final Long id, final String createdBy) {
+    public Record findByIdAndCreatedByRequired(final Long id, final String createdBy) {
         return find("id = ?1 and createdBy = ?2", id, createdBy)
                 .singleResultOptional()
                 .orElseThrow(() -> new RecordNotFound(id));

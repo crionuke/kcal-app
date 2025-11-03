@@ -57,7 +57,7 @@ public class RecentRecordsPage {
         filter.sortBy = List.of(RecordSortBy.CREATED_AT_DESC);
         filter.size = 50;
 
-        final var records = recordService.filter(userIdentity.getUserId(), filter);
+        final var records = recordService.filterUserRecords(userIdentity.getUserId(), filter);
 
         data.records = records.items.stream()
                 .map(record -> {

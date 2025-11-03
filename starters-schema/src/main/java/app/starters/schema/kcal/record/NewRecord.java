@@ -14,17 +14,15 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class NewRecord {
 
-    @Positive
-    public BigDecimal quantity;
-
-    public String title;
-
-    @Positive
-    public BigDecimal energy;
-
     @NotNull
     public LocalDate dayDate;
 
     @NotNull
     public MealType mealType;
+
+    @NotNull
+    public Long productId;
+
+    @Positive
+    public BigDecimal quantity;
 }

@@ -2,8 +2,8 @@ package app.starters.kcal.page.mainPage;
 
 import app.starters.kcal.record.Record;
 import app.starters.kcal.service.EnergyCalculationService;
+import app.starters.kcal.service.IconService;
 import app.starters.schema.kcal.product.EnergyBase;
-import app.starters.schema.kcal.product.ProductIcon;
 import app.starters.schema.kcal.record.MealType;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.AllArgsConstructor;
@@ -18,6 +18,7 @@ import java.util.stream.Collectors;
 public class MealService {
 
     final EnergyCalculationService energyCalculationService;
+    final IconService iconService;
 
     public List<MainData.MealData> buildMealList(final List<Record> records) {
         final var recordsByMealType = records.stream()
@@ -70,7 +71,7 @@ public class MealService {
             mealRecord.energy = record.getEnergy();
             mealRecord.base = EnergyBase.TOTAL;
             mealRecord.total = record.getEnergy();
-            mealRecord.icon = ProductIcon.PIZZA;
+            mealRecord.icon = iconService.getRandomIcon();
         }
 
         return mealRecord;

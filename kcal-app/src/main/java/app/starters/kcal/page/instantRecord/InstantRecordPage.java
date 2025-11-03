@@ -1,12 +1,12 @@
 package app.starters.kcal.page.instantRecord;
 
 import app.starters.kcal.branding.BrandingConfig;
+import app.starters.kcal.page.FormType;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.kcal.service.CacheService;
-import app.starters.kcal.page.FormType;
 import app.starters.schema.kcal.record.MealType;
-import app.starters.schema.kcal.record.NewRecord;
+import app.starters.schema.kcal.record.NewInstantRecord;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
 import jakarta.enterprise.context.RequestScoped;
@@ -102,13 +102,13 @@ public class InstantRecordPage {
                     .build();
         }
 
-        final var newRecord = new NewRecord();
-        newRecord.title = form.getTitle().trim();
-        newRecord.energy = energy;
-        newRecord.dayDate = form.getDate();
-        newRecord.mealType = form.getMeal();
+        final var newInstantRecord = new NewInstantRecord();
+        newInstantRecord.title = form.getTitle().trim();
+        newInstantRecord.energy = energy;
+        newInstantRecord.dayDate = form.getDate();
+        newInstantRecord.mealType = form.getMeal();
 
-        recordService.createInstant(userId, newRecord);
+        recordService.createInstantRecord(newInstantRecord, userId);
 
         cacheService.deleteFormDraft(userId, FormType.NEW_INSTANT_RECORD);
 
