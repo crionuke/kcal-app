@@ -30,3 +30,8 @@ Wait a moment for the services to start, then open:
 - `./reset.sh` - fully resets Docker Compose containers on the server (including volumes)
 
 ## Setup Keycloak Realm
+
+- Manage realms -> Create realm, name=starters
+- Clients -> Create client, `Client Id`=kcal-fit, `Name`=KCAL.FIT
+    - `Client authentication`=On, `Standard Flow`=Enabled Service accounts roles=Enabled
+    - `Valid redirect URIs`=https://kcal.fit/*

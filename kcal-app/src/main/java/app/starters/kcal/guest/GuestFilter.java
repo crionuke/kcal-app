@@ -2,6 +2,7 @@ package app.starters.kcal.guest;
 
 import app.starters.schema.kcal.guest.GuestDto;
 import io.quarkus.security.identity.SecurityIdentity;
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
@@ -11,14 +12,16 @@ import jakarta.ws.rs.core.Cookie;
 import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.ext.Provider;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.MDC;
 
 import java.io.IOException;
 import java.time.ZoneId;
 import java.util.UUID;
 
 @Slf4j
-@RequestScoped
 @Provider
+@Priority(200)
+@RequestScoped
 public class GuestFilter implements ContainerRequestFilter, ContainerResponseFilter {
 
     final SecurityIdentity securityIdentity;
@@ -60,7 +63,7 @@ public class GuestFilter implements ContainerRequestFilter, ContainerResponseFil
 
         guestContext.set(new GuestContext.Context.ContextBuilder()
                 .uid(guest.uid)
-                .username("Guest")
+                .username("Guest" + guest.id)
                 .timezone(guest.timezone)
                 .build());
     }

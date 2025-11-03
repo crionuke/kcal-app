@@ -61,48 +61,6 @@ The project uses Lombok for reducing boilerplate code.
 ./mvnw verify
 ```
 
-## Local Development Environment
-
-The project uses Docker Compose for local infrastructure. Two profiles are available:
-
-### Localtesting Profile
-
-Starts all dependent infrastructure services (PostgreSQL, Redis, Keycloak) for running applications locally:
-
-```bash
-./localtesting.sh
-```
-
-This runs:
-
-- PostgreSQL on port 5432 (user: starters, db: starters)
-- Redis on port 6379
-- Keycloak on port 8001 (admin/admin)
-
-### Standalone Profile
-
-Similar to localtesting but it starts all starters.app applications together with all dependent services:
-
-```bash
-./standalone.sh
-```
-
-### Database Access
-
-Connect to PostgreSQL:
-
-```bash
-./psql_core.sh
-./psql_kcal.sh
-```
-
-### Stopping Services
-
-```bash
-docker compose -f local-compose/compose.yaml --profile localtesting down -v
-docker compose -f local-compose/compose.yaml --profile standalone down -v
-```
-
 ## Architecture Notes
 
 ### Configuration Management

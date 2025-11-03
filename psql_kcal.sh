@@ -1,2 +1,2 @@
 #!/bin/bash
-docker exec -it postgres psql -d starters -U kcal
+docker exec -it postgres psql -d kcal -U kcal

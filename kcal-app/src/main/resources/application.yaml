@@ -3,6 +3,8 @@ quarkus:
     name: kcal-app
   log:
     level: ${LOG_LEVEL:INFO}
+    console:
+      format: "%d{yyyy-MM-dd HH:mm:ss,SSS} %-5p [%c{3.}] (%t) {%X{user}/%X{mdcId}} %s%e%n"
   default-locale: en
   locales: en,ru
   container-image:

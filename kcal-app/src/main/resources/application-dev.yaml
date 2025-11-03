@@ -5,7 +5,7 @@ quarkus:
     username: kcal
     password: kcal
     jdbc:
-      url: jdbc:postgresql://localhost:5432/starters?currentSchema=kcal
+      url: jdbc:postgresql://localhost:5432/kcal?currentSchema=kcal
   oidc:
     auth-server-url: http://localhost:8001/realms/starters
     client-id: kcal-app

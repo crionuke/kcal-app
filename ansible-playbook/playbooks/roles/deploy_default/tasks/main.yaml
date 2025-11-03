@@ -64,9 +64,16 @@
     - { src: "01-init.sql", dest: "/home/{{ server_username }}/starters/01-init.sql", mode: "0644" }
     - { src: "envoy_config.yaml", dest: "/home/{{ server_username }}/starters/envoy_config.yaml", mode: "0644" }
     - { src: "compose.yaml", dest: "/home/{{ server_username }}/starters/compose.yaml", mode: "0644" }
-    - { src: "psql_core.sh", dest: "/home/{{ server_username }}/starters/psql_core.sh", mode: "0755" }
-    - { src: "psql_kcal.sh", dest: "/home/{{ server_username }}/starters/psql_kcal.sh", mode: "0755" }
+    - { src: "psql_kcal.sh", dest: "/home/{{ server_username }}/starters/psql_kcal.sh", mode: "0700" }
+    - { src: "docker_login.sh", dest: "/home/{{ server_username }}/starters/docker_login.sh", mode: "0700" }
   notify: Restart
+
+- name: Log in to GHCR
+  community.docker.docker_login:
+    registry_url: ghcr.io
+    username: "crionuke"
+    password: "{{ ghcr_token }}"
+    reauthorize: yes
 
 - name: Start containers
   community.docker.docker_compose_v2:

@@ -48,7 +48,7 @@ services:
       KC_HOSTNAME: http://localhost:8001
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: true
       KC_DB: postgres
-      KC_DB_URL: jdbc:postgresql://postgres:5432/starters
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
       KC_DB_USERNAME: keycloak
       KC_DB_PASSWORD: keycloak
       KC_DB_SCHEMA: keycloak
@@ -77,7 +77,7 @@ services:
     environment:
       DB_USERNAME: "kcal"
       DB_PASSWORD: "kcal"
-      DB_URL: "jdbc:postgresql://postgres:5432/starters"
+      DB_URL: "jdbc:postgresql://postgres:5432/kcal"
       AUTH_SERVER_URL: "http://keycloak:8080"
       AUTH_REALM: "starters"
       AUTH_CLIENT_ID: "kcal-app"

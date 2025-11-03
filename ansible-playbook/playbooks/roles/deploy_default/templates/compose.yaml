@@ -61,10 +61,8 @@ services:
     environment:
       KC_HTTP_ENABLED: true
       KC_HOSTNAME_STRICT: false
-      KC_HOSTNAME_ADMIN: https://keycloak:8443
-      KC_PROXY: edge
       KC_PROXY_HEADERS: xforwarded
-      KC_DB_URL: jdbc:postgresql://postgres:5432/starters
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
       KC_DB_USERNAME: keycloak
       KC_DB_PASSWORD: "${KC_DB_PASSWORD}"
       KC_DB_SCHEMA: keycloak
@@ -75,6 +73,29 @@ services:
       - starters
     volumes:
       - keycloak:/opt/keycloak/data
+  kcal-fit:
+    image: "ghcr.io/crionuke/starters-kcal-app:1.0.0-snapshot"
+    container_name: "kcal-fit"
+    restart: unless-stopped
+    pull_policy: always
+    depends_on:
+      - postgres
+      - redis
+      - keycloak
+    environment:
+      STANDALONE_APP: true
+      DB_USERNAME: "kcal"
+      DB_PASSWORD: "{{ kcal_db_password }}"
+      DB_URL: "jdbc:postgresql://postgres:5432/kcal"
+      AUTH_SERVER_URL: "http://keycloak:8080"
+      AUTH_REALM: "starters"
+      AUTH_CLIENT_ID: "kcal-fit"
+      AUTH_CLIENT_SECRET: "${KCAL_AUTH_CLIENT_SECRET}"
+      REDIS_HOST: "redis://redis:6379"
+      GUEST_COOKIE_SECRET: "${KCAL_GUEST_COOKIE_SECRET}"
+      JAVA_OPTS_APPEND: "-XshowSettings:properties -Dquarkus.http.proxy.proxy-address-forwarding=true -Dquarkus.http.proxy.allow-x-forwarded=true -Dquarkus.http.proxy.enable-forwarded-host=true -Dquarkus.http.proxy.enable-forwarded-prefix=true"
+    networks:
+      - starters
 networks:
   starters:
     name: starters
