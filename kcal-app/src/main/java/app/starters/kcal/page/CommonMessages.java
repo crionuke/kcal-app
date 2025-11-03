@@ -80,7 +80,7 @@ public interface CommonMessages {
     String title();
 
     @Message
-    String addProduct();
+    String addRecord();
 
     @Message
     String required();

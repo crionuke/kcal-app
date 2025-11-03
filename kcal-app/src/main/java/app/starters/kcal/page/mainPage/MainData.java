@@ -16,8 +16,6 @@ public class MainData extends PageData {
     public LocalDate nextDay;
     public boolean isToday;
 
-    public BigDecimal dailyGoal;
-
     public List<MealData> meals;
     public StatsData stats;
 
