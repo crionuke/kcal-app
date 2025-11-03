@@ -13,8 +13,8 @@ quarkus:
     hosts: redis://localhost:6379
     timeout: 10s
 kcal:
-  branding:
-    kcal-fit: false
+  app:
+    standalone: false
   guest:
     enabled: true
     cookie:

@@ -1,6 +1,6 @@
 package app.starters.kcal.page.mainPage;
 
-import app.starters.kcal.branding.BrandingConfig;
+import app.starters.kcal.config.AppConfig;
 import app.starters.kcal.goal.GoalService;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
@@ -34,7 +34,7 @@ public class MainPage {
     final UserIdentity userIdentity;
     final MealService mealService;
     final GoalService goalService;
-    final BrandingConfig brandingConfig;
+    final AppConfig appConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -50,7 +50,7 @@ public class MainPage {
         final var data = new MainData();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
-        data.kcalFitBranding = brandingConfig.kcalFit();
+        data.standalone = appConfig.standalone();
 
         data.prevDay = thisDay.minusDays(1).toLocalDate();
         data.thisDay = thisDay.toLocalDate();

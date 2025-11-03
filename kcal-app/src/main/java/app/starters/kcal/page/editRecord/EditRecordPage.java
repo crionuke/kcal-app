@@ -1,6 +1,6 @@
 package app.starters.kcal.page.editRecord;
 
-import app.starters.kcal.branding.BrandingConfig;
+import app.starters.kcal.config.AppConfig;
 import app.starters.kcal.extenstion.BigDecimalExtensions;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
@@ -42,7 +42,7 @@ public class EditRecordPage {
     final RecordService recordService;
     final UserIdentity userIdentity;
     final CacheService cacheService;
-    final BrandingConfig brandingConfig;
+    final AppConfig appConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -58,7 +58,7 @@ public class EditRecordPage {
         final var data = new EditRecordData();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
-        data.kcalFitBranding = brandingConfig.kcalFit();
+        data.standalone = appConfig.standalone();
 
         data.date = record.getDayDate();
         data.recordId = record.getId();

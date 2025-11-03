@@ -1,6 +1,6 @@
 package app.starters.kcal.page.searchProducts;
 
-import app.starters.kcal.branding.BrandingConfig;
+import app.starters.kcal.config.AppConfig;
 import app.starters.kcal.product.ProductService;
 import app.starters.kcal.security.UserIdentity;
 import app.starters.schema.kcal.product.ProductFilter;
@@ -30,7 +30,7 @@ public class SearchProductsPage {
 
     final ProductService productService;
     final UserIdentity userIdentity;
-    final BrandingConfig brandingConfig;
+    final AppConfig appConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -49,7 +49,7 @@ public class SearchProductsPage {
         data.phrase = phrase;
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
-        data.kcalFitBranding = brandingConfig.kcalFit();
+        data.standalone = appConfig.standalone();
 
         if (phrase != null && !phrase.isBlank()) {
             final var search = new ProductSearch();

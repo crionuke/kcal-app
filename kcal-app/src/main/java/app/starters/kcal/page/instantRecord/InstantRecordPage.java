@@ -1,6 +1,6 @@
 package app.starters.kcal.page.instantRecord;
 
-import app.starters.kcal.branding.BrandingConfig;
+import app.starters.kcal.config.AppConfig;
 import app.starters.kcal.page.FormType;
 import app.starters.kcal.record.RecordService;
 import app.starters.kcal.security.UserIdentity;
@@ -41,7 +41,7 @@ public class InstantRecordPage {
     final RecordService recordService;
     final CacheService cacheService;
     final UserIdentity userIdentity;
-    final BrandingConfig brandingConfig;
+    final AppConfig appConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -56,11 +56,12 @@ public class InstantRecordPage {
         final var thisDay = date.atStartOfDay(userIdentity.getZone()).toOffsetDateTime();
 
         final var data = new InstantRecordData();
-        data.date = thisDay.toLocalDate();
-        data.meal = meal;
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
-        data.kcalFitBranding = brandingConfig.kcalFit();
+        data.standalone = appConfig.standalone();
+
+        data.date = thisDay.toLocalDate();
+        data.meal = meal;
 
         final var cachedForm = cacheService.getFormDraft(userIdentity.getUserId(), FormType.NEW_INSTANT_RECORD,
                 InstantRecordForm.class);

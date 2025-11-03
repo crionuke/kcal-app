@@ -43,8 +43,8 @@ quarkus:
           paths: /kcal/*
           policy: permit
 kcal:
-  branding:
-    kcal-fit: ${KCAL_FIT_BRANDING:false}
+  app:
+    standalone: ${STANDALONE_APP:false}
   guest:
     enabled: ${GUEST_ENABLED:true}
     cookie:

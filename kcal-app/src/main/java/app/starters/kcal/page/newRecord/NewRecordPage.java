@@ -1,6 +1,6 @@
 package app.starters.kcal.page.newRecord;
 
-import app.starters.kcal.branding.BrandingConfig;
+import app.starters.kcal.config.AppConfig;
 import app.starters.kcal.page.FormType;
 import app.starters.kcal.product.ProductService;
 import app.starters.kcal.record.RecordService;
@@ -46,7 +46,7 @@ public class NewRecordPage {
     final CacheService cacheService;
 
     final UserIdentity userIdentity;
-    final BrandingConfig brandingConfig;
+    final AppConfig appConfig;
 
     @CheckedTemplate
     public static class Templates {
@@ -69,7 +69,7 @@ public class NewRecordPage {
         final var data = new NewRecordData();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
-        data.kcalFitBranding = brandingConfig.kcalFit();
+        data.standalone = appConfig.standalone();
 
         data.date = thisDay.toLocalDate();
         data.meal = meal;

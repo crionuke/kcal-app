@@ -1,6 +1,6 @@
 package app.starters.kcal.page.errorPage;
 
-import app.starters.kcal.branding.BrandingConfig;
+import app.starters.kcal.config.AppConfig;
 import app.starters.kcal.security.UserIdentity;
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
@@ -19,7 +19,7 @@ import lombok.extern.slf4j.Slf4j;
 @AllArgsConstructor
 public class ErrorPage {
 
-    final BrandingConfig brandingConfig;
+    final AppConfig appConfig;
     final UserIdentity userIdentity;
 
     @CheckedTemplate
@@ -34,7 +34,8 @@ public class ErrorPage {
         final var data = new ErrorData();
         data.guest = userIdentity.isGuest();
         data.username = userIdentity.getUsername();
-        data.kcalFitBranding = brandingConfig.kcalFit();
+        data.standalone = appConfig.standalone();
+
         data.errorTitle = title != null ? title : "Error";
         data.errorMessage = message != null ? message : "An unexpected error occurred";
 

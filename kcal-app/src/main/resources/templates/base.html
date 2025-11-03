@@ -48,7 +48,7 @@
 <!-- Header -->
 <header class="navbar navbar-expand-lg bg-body-tertiary shadow-sm">
     <div class="container-lg align-items-center">
-        <a class="navbar-brand fw-bold" href="/kcal">{#if data.kcalFitBranding}{common:appNameKcalFit}{#else}{common:appName}{/if}</a>
+        <a class="navbar-brand fw-bold" href="/kcal">{#if data.standalone}{common:appNameKcalFit}{#else}{common:appName}{/if}</a>
         <div class="ms-auto">
             <ul class="navbar-nav">
                 {#if data.guest }
@@ -75,7 +75,7 @@
 
 <footer class="mt-auto text-center text-secondary small mt-4 mb-2">
     <a class="link-secondary text-decoration-none"
-       href="https://{#if data.kcalFitBranding}kcal.fit{#else}starters.app{/if}" target="_blank" rel="noopener">{#if data.kcalFitBranding}{common:footerTextKcalFit}{#else}{common:footerText}{/if}</a>
+       href="https://{#if data.standalone}kcal.fit{#else}starters.app{/if}" target="_blank" rel="noopener">{#if data.standalone}{common:footerTextKcalFit}{#else}{common:footerText}{/if}</a>
 </footer>
 
 </body>
