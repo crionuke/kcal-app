@@ -36,7 +36,7 @@ import java.util.Arrays;
 @Slf4j
 @RequestScoped
 @AllArgsConstructor
-@Path("/kcal/add-product/new-product")
+@Path("/kcal/new-product")
 public class NewProductPage {
 
     final NewProductService newProductService;
@@ -104,7 +104,7 @@ public class NewProductPage {
         final var fats = newProductService.parseFats(form, errors);
 
         if (!errors.isEmpty()) {
-            final var redirectUri = UriBuilder.fromPath("/kcal/add-product/new-product")
+            final var redirectUri = UriBuilder.fromPath("/kcal/new-product")
                     .queryParam("date", form.getDate())
                     .queryParam("meal", form.getMeal())
                     .build();
@@ -127,7 +127,7 @@ public class NewProductPage {
 
         cacheService.deleteFormDraft(userId, FormType.NEW_PRODUCT);
 
-        final var redirectUrl = "/kcal/add-product/new-record?date=%s&meal=%s&productId=%d"
+        final var redirectUrl = "/kcal/new-record?date=%s&meal=%s&productId=%d"
                 .formatted(form.getDate(), form.getMeal(), product.getId());
         return Response.seeOther(URI.create(redirectUrl)).build();
     }

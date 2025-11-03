@@ -27,7 +27,7 @@ import java.util.List;
 @Slf4j
 @RequestScoped
 @AllArgsConstructor
-@Path("/kcal/add-product/recent-records")
+@Path("/kcal/recent-records")
 public class RecentRecordsPage {
 
     final RecordService recordService;

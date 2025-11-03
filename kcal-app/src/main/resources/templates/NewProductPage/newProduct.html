@@ -18,16 +18,16 @@
 
         <ul class="nav nav-tabs" id="addItemTabs">
             <li class="nav-item">
-                <a class="nav-link" href="/kcal/add-product/instant-record?date={data.date}&meal={data.meal}">{common:instantRecord}</a>
+                <a class="nav-link" href="/kcal/instant-record?date={data.date}&meal={data.meal}">{common:instantRecord}</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link active disabled" href="/kcal/add-product/new-product">{common:newProduct}</a>
+                <a class="nav-link active disabled" href="/kcal/new-product">{common:newProduct}</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/kcal/add-product/recent-records?date={data.date}&meal={data.meal}">{common:recent}</a>
+                <a class="nav-link" href="/kcal/recent-records?date={data.date}&meal={data.meal}">{common:recent}</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/kcal/add-product/search-products?date={data.date}&meal={data.meal}">{common:search}</a>
+                <a class="nav-link" href="/kcal/search-products?date={data.date}&meal={data.meal}">{common:search}</a>
             </li>
         </ul>
 
@@ -42,7 +42,7 @@
             </div>
             {/if}
 
-            <form class="needs-validation" novalidate action="/kcal/add-product/new-product" method="post">
+            <form class="needs-validation" novalidate action="/kcal/new-product" method="post">
                     <input type="hidden" name="date" value="{data.date}">
                     <input type="hidden" name="meal" value="{data.meal}">
 

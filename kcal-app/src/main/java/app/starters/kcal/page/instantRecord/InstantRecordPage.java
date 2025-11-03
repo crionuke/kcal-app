@@ -34,7 +34,7 @@ import java.util.ArrayList;
 @Slf4j
 @RequestScoped
 @AllArgsConstructor
-@Path("/kcal/add-product/instant-record")
+@Path("/kcal/instant-record")
 public class InstantRecordPage {
 
     final InstantRecordService instantRecordService;
@@ -92,7 +92,7 @@ public class InstantRecordPage {
         final var energy = instantRecordService.parseEnergyValue(form, errors);
 
         if (!errors.isEmpty()) {
-            final var redirectUri = UriBuilder.fromPath("/kcal/add-product/instant-record")
+            final var redirectUri = UriBuilder.fromPath("/kcal/instant-record")
                     .queryParam("date", form.getDate())
                     .queryParam("meal", form.getMeal())
                     .build();

@@ -37,7 +37,7 @@ import java.util.ArrayList;
 @Slf4j
 @RequestScoped
 @AllArgsConstructor
-@Path("/kcal/add-product/new-record")
+@Path("/kcal/new-record")
 public class NewRecordPage {
 
     final NewRecordService newRecordService;
@@ -131,7 +131,7 @@ public class NewRecordPage {
         final var quantity = newRecordService.parseQuantityValue(form, errors);
 
         if (!errors.isEmpty()) {
-            final var redirectUri = UriBuilder.fromPath("/kcal/add-product/new-record")
+            final var redirectUri = UriBuilder.fromPath("/kcal/new-record")
                     .queryParam("date", form.getDate())
                     .queryParam("meal", form.getMeal())
                     .queryParam("productId", form.getProductId())

@@ -25,7 +25,7 @@ import java.util.List;
 @Slf4j
 @RequestScoped
 @AllArgsConstructor
-@Path("/kcal/add-product/search-products")
+@Path("/kcal/search-products")
 public class SearchProductsPage {
 
     final ProductService productService;
