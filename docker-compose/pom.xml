@@ -7,7 +7,7 @@
     <parent>
         <groupId>app.starters</groupId>
         <artifactId>starters-app</artifactId>
-        <version>1.0.0-SNAPSHOT</version>
+        <version>1.0.1-SNAPSHOT</version>
     </parent>
     <packaging>pom</packaging>
 
