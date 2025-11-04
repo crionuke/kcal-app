@@ -20,6 +20,9 @@ public interface CommonMessages {
     String logout();
 
     @Message
+    String signIn();
+
+    @Message
     String footerText();
 
     @Message
