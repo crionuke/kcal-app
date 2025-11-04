@@ -75,6 +75,8 @@ services:
     profiles:
       - prod
     environment:
+      STANDALONE_APP: true
+      LOG_HEADERS: false
       DB_USERNAME: "kcal"
       DB_PASSWORD: "kcal"
       DB_URL: "jdbc:postgresql://postgres:5432/kcal"

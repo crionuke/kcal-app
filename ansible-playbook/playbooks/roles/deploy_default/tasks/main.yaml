@@ -59,13 +59,22 @@
     owner: "{{ server_username }}"
     group: "{{ server_username }}"
   loop:
+    - { src: "compose.yaml", dest: "/home/{{ server_username }}/starters/compose.yaml", mode: "0644" }
+    - { src: "psql_kcal.sh", dest: "/home/{{ server_username }}/starters/psql_kcal.sh", mode: "0700" }
+    - { src: "docker_login.sh", dest: "/home/{{ server_username }}/starters/docker_login.sh", mode: "0700" }
+
+- name: Generating docker compose configs
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    mode: "{{ item.mode }}"
+    owner: "{{ server_username }}"
+    group: "{{ server_username }}"
+  loop:
     - { src: ".env", dest: "/home/{{ server_username }}/starters/.env", mode: "0600" }
     - { src: "Dockerfile_keycloak", dest: "/home/{{ server_username }}/starters/Dockerfile_keycloak", mode: "0600" }
     - { src: "01-init.sql", dest: "/home/{{ server_username }}/starters/01-init.sql", mode: "0644" }
     - { src: "envoy_config.yaml", dest: "/home/{{ server_username }}/starters/envoy_config.yaml", mode: "0644" }
-    - { src: "compose.yaml", dest: "/home/{{ server_username }}/starters/compose.yaml", mode: "0644" }
-    - { src: "psql_kcal.sh", dest: "/home/{{ server_username }}/starters/psql_kcal.sh", mode: "0700" }
-    - { src: "docker_login.sh", dest: "/home/{{ server_username }}/starters/docker_login.sh", mode: "0700" }
   notify: Restart
 
 - name: Log in to GHCR

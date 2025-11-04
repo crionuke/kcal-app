@@ -13,6 +13,7 @@
         <module>ansible-playbook</module>
         <module>docker-compose</module>
         <module>kcal-app</module>
+        <module>products-database</module>
         <module>starters-schema</module>
     </modules>
 
