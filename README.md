@@ -25,8 +25,8 @@ Wait a moment for the services to start, then open:
 ## Release
 
 - `mvn versions:set -DremoveSnapshot versions:commit` - to remove -SNAPSHOT from a Maven project version
-- `mvn versions:set -DnextSnapshot=true versions:commit` - To set the next snapshot version automatically 
-- `mvn versions:set -DnewVersion=1.1.0-SNAPSHOT versions:commit` - To set specific snapshot version
+- `mvn versions:set -DnextSnapshot=true versions:commit` - to set the next snapshot version automatically 
+- `mvn versions:set -DnewVersion=1.1.0-SNAPSHOT versions:commit` - to set specific snapshot version
 
 ## Deployment (available in ./ansible-playbook)
 
