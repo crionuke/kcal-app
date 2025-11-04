@@ -74,7 +74,7 @@ services:
     volumes:
       - keycloak:/opt/keycloak/data
   kcal-fit:
-    image: "ghcr.io/crionuke/starters-kcal-app:1.0.0-snapshot"
+    image: "ghcr.io/crionuke/starters-kcal-app:1.0.0"
     container_name: "kcal-fit"
     restart: unless-stopped
     pull_policy: always
@@ -96,7 +96,6 @@ services:
       GUEST_COOKIE_SECRET: "${KCAL_GUEST_COOKIE_SECRET}"
       QUARKUS_HTTP_PROXY_PROXY_ADDRESS_FORWARDING: true
       QUARKUS_HTTP_PROXY_ALLOW_X_FORWARDED: true
-#      QUARKUS_OIDC_AUTHENTICATION_EXTRA_PARAMS_KC_IDP_HINT: "google"
       JAVA_OPTS_APPEND: "-XshowSettings:properties -Dquarkus.oidc.authentication.extra-params.kc_idp_hint=google"
     networks:
       - starters
