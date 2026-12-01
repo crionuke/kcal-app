@@ -10,7 +10,6 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>ansible-playbook</module>
         <module>docker-compose</module>
         <module>kcal-app</module>
         <module>products-database</module>

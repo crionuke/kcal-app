@@ -1,6 +1,0 @@
----
-- name: Deploy
-  hosts: default_server
-  become: true
-  roles:
-    - role: deploy_default
