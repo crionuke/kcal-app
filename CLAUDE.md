@@ -83,7 +83,7 @@ The project uses Flyway for database schema migrations:
 
 - Migration files are located in `src/main/resources/db/migration/`
 - **IMPORTANT**: Unless explicitly asked to create a new migration file, always update the latest existing migration file
-- Only create a new migration file when specifically requested or when the latest migration has already been applied to production
+- Only create a new migration file when specifically requested or when the latest migration is already in a released version
 - Migration files follow the naming pattern: `V{version}__{description}.sql`
 - During development, it's preferred to iterate on the latest migration rather than creating many small migrations
 
@@ -94,7 +94,7 @@ The application supports two authentication modes:
 #### OIDC Authentication (Default)
 
 - OIDC authentication via Keycloak
-- Keycloak realm configuration in `local-compose/starters-realm.json`
+- Keycloak realm configuration in `docker-compose/starters-realm.json`
 - Role-based access using `realm_access/roles` claim path
 - Protected paths require authentication (e.g., `/kcal/*`)
 - Management endpoints (`/q/*`) are publicly accessible
