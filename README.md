@@ -37,12 +37,12 @@ Browser ──HTML forms──▶ kcal-app (Quarkus REST + Qute) ──JDBC─�
   templates with Bootstrap 5. No SPA framework.
 - `starters-schema` – shared DTOs, filters and enums.
 - `products-database` – the sources of the product data.
-- `docker-compose` – local stack and the Keycloak dev realm. `ansible-playbook` – production deploy.
+- `docker-compose` – local stack and the Keycloak dev realm.
 
 ## Stack
 
 Java 21, Quarkus 3.28, Hibernate ORM Panache, Qute, Quarkus OIDC, Flyway, Lombok, PostgreSQL 17, Redis 8, Keycloak 26,
-Bootstrap 5, Maven, Docker Compose, GitHub Actions, Ansible, Envoy.
+Bootstrap 5, Maven, Docker Compose, GitHub Actions.
 
 ## Run locally
 
@@ -55,10 +55,9 @@ Bootstrap 5, Maven, Docker Compose, GitHub Actions, Ansible, Envoy.
 Open <http://localhost:8002/kcal> and click "Try as Guest" (the guest cookie is `Secure`: use a browser that accepts it
 on `localhost` over HTTP, such as Chrome or Firefox). Keycloak is on <http://localhost:8001>. `./docker_down.sh` stops
 the stack. For dev mode, run `./docker_test.sh` (no app container) and `./mvnw quarkus:dev -pl kcal-app`. More scripts
-and the release and deploy steps are in [docs/operations.md](docs/operations.md).
+and the release steps are in [docs/operations.md](docs/operations.md).
 
-## Release and deploy
+## Build and release
 
 GitHub Actions builds each push and runs the tests with PostgreSQL, Redis and Keycloak in Docker Compose. For `main`,
-`release/*` and tags, it pushes the image to GHCR. An Ansible playbook deploys one Docker Compose stack to a server:
-Envoy (TLS), Keycloak, PostgreSQL, Redis and kcal-app. Ansible Vault keeps the secrets.
+`release/*` and tags, it pushes the image to GHCR.

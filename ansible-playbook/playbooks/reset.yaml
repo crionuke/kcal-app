@@ -1,6 +1,0 @@
----
-- name: Reset
-  hosts: default_server
-  become: true
-  roles:
-    - role: reset_containers

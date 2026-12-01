@@ -1,6 +1,0 @@
----
-- name: Restart
-  community.docker.docker_compose_v2:
-    project_name: "starters"
-    project_src: "/home/{{ server_username }}/starters"
-    state: restarted
